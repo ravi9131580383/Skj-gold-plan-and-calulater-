@@ -51,6 +51,7 @@ main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 .lead .m .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lead .ac{display:flex;gap:6px}.lead .ac a,.lead .ac button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-size:18px;border:1px solid var(--line);background:var(--in);cursor:pointer;color:var(--tx)}
 .lead .ac .wa{background:#1c3b26;border-color:#25d366}
+.gh{margin:16px 2px 4px;font-weight:700;color:var(--gold);font-size:14px;display:flex;justify-content:space-between}.gh span{color:var(--mut);font-weight:500}
 .bdg{display:inline-block;font-size:11px;border-radius:10px;padding:1px 8px;border:1px solid;margin-right:6px}
 .due{color:var(--bad);font-weight:600}.today{color:var(--warn);font-weight:600}
 .fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;font-size:28px;background:linear-gradient(135deg,#f3cf6a,var(--gold2));color:#1a1204;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;z-index:30}
@@ -72,10 +73,11 @@ main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 .bl .bi{border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:var(--in)}
 .bl .bi img,.bl .bi .ph{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;background:#fff}
 .bl .bi div{padding:6px 10px;font-size:13px;display:flex;justify-content:space-between;gap:6px}
-#wb{position:fixed;inset:0;z-index:50;background:#2a2a2a;display:none;flex-direction:column}
-#wb.on{display:flex}
-.wt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:#151515;flex:none}
-@media(max-width:700px){.wt .sep{display:none}.wt button{min-width:36px;height:36px;font-size:16px}.wtitle{width:120px;height:36px}}
+#wb{position:fixed;inset:0;z-index:50;background:#3a3a3a;display:none;overflow:hidden;touch-action:none}
+#wb.on{display:block}
+.wt{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:rgba(21,21,21,.96);box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .25s ease,opacity .25s}
+.wt.hid{transform:translateY(-110%);opacity:0;pointer-events:none}
+@media(max-width:700px){.wt .sep{display:none}.wt button{min-width:36px;height:36px;font-size:16px}.wtitle{width:110px;height:36px}}
 .wt button{flex:none;min-width:40px;height:40px;border-radius:10px;border:1px solid #444;background:#222;color:#eee;font-size:18px;cursor:pointer;padding:0 8px}
 .wt button.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,189,82,.4);background:#3a3020}
 .wt .sw{width:30px;min-width:30px;height:30px;border-radius:50%;padding:0;border:2px solid #555}
@@ -84,11 +86,15 @@ main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 .wt input[type=color]{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;flex:none}
 .wt input[type=range]{width:90px;flex:none;padding:0;border:0;accent-color:var(--gold)}
 #wbst{color:#aaa;font-size:12px;flex:none;padding:0 6px;white-space:nowrap}
-#wbbox{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#wbst2{position:relative}
 #cbg,#cink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
-#cink{cursor:crosshair}
+#cink{cursor:crosshair}#cink.pan{cursor:grab}
 .wtitle{background:#222;border:1px solid #444;color:#eee;border-radius:10px;height:40px;width:150px;flex:none;font-size:14px;padding:0 10px}
+.wfl{position:absolute;z-index:2;display:flex;flex-direction:column;gap:8px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.wfl button{width:46px;height:46px;border-radius:50%;border:1px solid #555;background:rgba(25,25,25,.85);color:#eee;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#wbMenu{position:absolute;z-index:2;top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold2);background:rgba(25,25,25,.85);color:var(--gold);font-size:20px;cursor:pointer;display:none}
+#wbMenu.on{display:block}
+#wbPg{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:rgba(25,25,25,.8);color:#ddd;font-size:12px;padding:4px 12px;border-radius:14px;pointer-events:none;transition:opacity .4s}
+#wbSb{position:absolute;z-index:2;right:3px;width:5px;border-radius:3px;background:rgba(232,189,82,.6);pointer-events:none;transition:opacity .5s}
 </style></head><body>
 
 <div id="auth" class="hide"><div class="card">
@@ -111,24 +117,28 @@ main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
 <div id="md"><div class="sheet" id="sheet"></div></div>
 
 <div id="wb">
+<canvas id="cbg"></canvas><canvas id="cink"></canvas>
 <div class="wt" id="wt">
 <button id="wbBack" type="button" title="वापस">←</button>
 <input class="wtitle" id="wbTitle" maxlength="40">
 <span class="sep"></span>
-<button data-tool="pen" class="on" type="button" title="पेन">✒️</button><button data-tool="hl" type="button" title="हाइलाइटर">🖍️</button><button data-tool="er" type="button" title="रबर">🧽</button>
+<button data-tool="pen" class="on" type="button" title="पेन">✒️</button><button data-tool="hl" type="button" title="हाइलाइटर">🖍️</button><button data-tool="er" type="button" title="रबर">🧽</button><button data-tool="pan" type="button" title="हाथ — सरकाएँ">✋</button>
 <span class="sep"></span>
 <span id="sws"></span><input type="color" id="wbCol" value="#1b2a7a" title="और रंग">
 <input type="range" id="wbSize" min="1" max="40" value="6" title="मोटाई">
 <span class="sep"></span>
 <button id="wbUndo" type="button" title="वापस लें">↶</button><button id="wbRedo" type="button" title="फिर करें">↷</button>
-<button id="wbPen" type="button" title="सिर्फ़ स्टाइलस (हथेली से न लिखे)">🖊️ऑफ़</button>
+<button id="wbPen" type="button" title="सिर्फ़ स्टाइलस से लिखें; उँगली से सरकाएँ">🖊️ऑफ़</button>
 <button id="wbBg" type="button" title="पेज का डिज़ाइन">▦</button>
 <button id="wbClr" type="button" title="सब साफ़">🗑️</button>
-<button id="wbDl" type="button" title="फोटो डाउनलोड">⬇</button>
+<button id="wbDl" type="button" title="यह पेज फोटो में डाउनलोड">⬇</button>
 <button id="wbFs" type="button" title="पूरी स्क्रीन">⛶</button>
+<button id="wbHide" type="button" title="बटन छिपाएँ — बड़ी स्क्रीन">⤒ छिपाएँ</button>
 <span id="wbst"></span>
 </div>
-<div id="wbbox"><div id="wbst2"><canvas id="cbg"></canvas><canvas id="cink"></canvas></div></div>
+<button id="wbMenu" type="button" title="बटन दिखाएँ">☰</button>
+<div class="wfl"><button id="wbUp" type="button" title="ऊपर">▲</button><button id="wbDn" type="button" title="नीचे / अगला पेज">▼</button><button id="wbU2" type="button" title="वापस लें">↶</button></div>
+<div id="wbPg">पेज 1</div><div id="wbSb"></div>
 </div>
 
 <script src="desk-config.js"></script>
@@ -210,17 +220,20 @@ function whenTag(l){if(!l.next||l.status=="join"||l.status=="no")return"";var t=
 function filtered(){var q=F.q.toLowerCase(),t=today();return LEADS.filter(function(l){if(F.st&&l.status!=F.st)return false;
 if(F.when=="today"&&!(l.next&&l.next<=t&&l.status!="join"&&l.status!="no"))return false;
 if(q&&(String(l.name||"")+" "+(l.phone||"")+" "+(l.city||"")+" "+JSON.stringify(l.custom||{})).toLowerCase().indexOf(q)<0)return false;return true}).sort(function(a,b){
-var an=a.next&&a.status!="join"&&a.status!="no"?a.next:"9999",bn=b.next&&b.status!="join"&&b.status!="no"?b.next:"9999";return an<bn?-1:an>bn?1:(b.up||0)-(a.up||0)})}
+var an=a.status=="join"||a.status=="no"?"~":(a.next||"9999"),bn=b.status=="join"||b.status=="no"?"~":(b.next||"9999");return an<bn?-1:an>bn?1:(b.up||0)-(a.up||0)})}
 function listHTML(){var t=today(),cnt={},due=0;ST.forEach(function(s){cnt[s[0]]=0});LEADS.forEach(function(l){cnt[l.status||"new"]=(cnt[l.status||"new"]||0)+1;if(l.next&&l.next<=t&&l.status!="join"&&l.status!="no")due++});
-var L=filtered();
+var L=filtered();LG="";GC={};L.forEach(function(l){var g=grp(l);GC[g]=(GC[g]||0)+1});
 return'<div class="stats"><button data-w="today" class="'+(F.when=="today"?"on":"")+'"><b style="color:var(--warn)">'+due+'</b>आज के काम</button><button data-s="" class="'+(!F.st&&!F.when?"on":"")+'"><b>'+LEADS.length+'</b>सभी</button>'+ST.map(function(s){return'<button data-s="'+s[0]+'" class="'+(F.st==s[0]?"on":"")+'"><b style="color:'+s[2]+'">'+cnt[s[0]]+'</b>'+s[1]+'</button>'}).join("")+'</div>'+
 '<div class="bar"><input id="q" placeholder="🔍 नाम / नंबर / शहर खोजें" value="'+esc(F.q)+'"><div style="flex:0 0 auto;display:flex;gap:6px"><button class="btn o sm" data-a="imp" type="button">📥 कॉन्टैक्ट इंपोर्ट</button><button class="btn o sm" data-a="exp" type="button">📤 Excel</button></div></div>'+
-(L.length?L.map(function(l){var last=(l.log||[])[0];return'<div class="lead"><div class="av">'+esc((l.name||"?").trim().charAt(0).toUpperCase())+'</div><div class="m" data-open="'+l.id+'"><b>'+esc(l.name||"—")+'</b><div class="note">'+bdg(l.status||"new")+whenTag(l)+'</div>'+(last?'<div class="note">💬 '+esc(last.t)+'</div>':(l.phone?'<div class="note">'+esc(l.phone)+'</div>':""))+'</div><div class="ac">'+(l.phone?'<a href="tel:'+esc(l.phone.replace(/[^\d+]/g,""))+'" data-call="'+l.id+'" title="कॉल">📞</a><a class="wa" href="https://wa.me/'+(p10(l.phone).length==10?"91"+p10(l.phone):l.phone.replace(/\D/g,""))+'?text='+encodeURIComponent("नमस्ते "+(l.name||"")+" जी, "+(ME.name||"")+" — SKJ Jewellers की ओर से। "+location.origin+location.pathname.replace(/[^\/]*$/,""))+'" target="_blank" rel="noopener" title="WhatsApp">💬</a>':"")+'</div></div>'}).join(""):
+(L.length?L.map(function(l){var last=(l.log||[])[0],g=grp(l),hd=g!=LG?'<div class="gh">'+GN[g]+' <span>'+GC[g]+'</span></div>':"";LG=g;return hd+'<div class="lead"><div class="av">'+esc((l.name||"?").trim().charAt(0).toUpperCase())+'</div><div class="m" data-open="'+l.id+'"><b>'+esc(l.name||"—")+'</b><div class="note">'+bdg(l.status||"new")+whenTag(l)+'</div>'+(last?'<div class="note">💬 '+esc(last.t)+'</div>':(l.phone?'<div class="note">'+esc(l.phone)+'</div>':""))+'</div><div class="ac">'+((grp(l)=="due"||grp(l)=="today")?'<button type="button" data-done="'+l.id+'" title="काम हो गया" style="background:#1d3a2a;border-color:var(--ok);color:var(--ok)">✓</button>':"")+(l.phone?'<a href="tel:'+esc(l.phone.replace(/[^\d+]/g,""))+'" data-call="'+l.id+'" title="कॉल">📞</a><a class="wa" href="https://wa.me/'+(p10(l.phone).length==10?"91"+p10(l.phone):l.phone.replace(/\D/g,""))+'?text='+encodeURIComponent("नमस्ते "+(l.name||"")+" जी, "+(ME.name||"")+" — SKJ Jewellers की ओर से। "+location.origin+location.pathname.replace(/[^\/]*$/,""))+'" target="_blank" rel="noopener" title="WhatsApp">💬</a>':"")+'</div></div>'}).join(""):
 '<div class="card" style="text-align:center;margin-top:16px"><div style="font-size:40px">📋</div><b>'+(LEADS.length?"इस फ़िल्टर में कोई नहीं":"अभी लिस्ट खाली है")+'</b><p class="note">नीचे ＋ से नाम जोड़ें या फ़ोन के कॉन्टैक्ट इंपोर्ट करें।</p><button class="btn" data-a="imp" type="button">📥 कॉन्टैक्ट इंपोर्ट</button></div>')}
+var LG="",GC={},GN={due:"⏰ छूटे हुए काम",today:"📅 आज करना है",up:"🗓️ आने वाले",none:"📋 बिना तारीख",done:"✅ पूरे (जॉइन / मना)"};
+function grp(l){var t=today();if(l.status=="join"||l.status=="no")return"done";if(!l.next)return"none";if(l.next<t)return"due";if(l.next==t)return"today";return"up"}
 function bindList(){var q=$("q");if(q)q.oninput=function(){F.q=q.value;var p=q.selectionStart;render();var n=$("q");n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
 $("view").addEventListener("click",function(e){var t=e.target;
 var w=t.closest("[data-w]");if(w){F.when=F.when=="today"?"":"today";F.st="";render();return}
 var s=t.closest("[data-s]");if(s){F.st=s.getAttribute("data-s");F.when="";render();return}
+var dn=t.closest("[data-done]");if(dn){openLead(dn.getAttribute("data-done"),"done");return}
 var o=t.closest("[data-open]");if(o){openLead(o.getAttribute("data-open"));return}
 var c=t.closest("[data-call]");if(c){CALLED={id:c.getAttribute("data-call"),ts:Date.now()};return}
 var a=t.closest("[data-a]");if(a){var k=a.getAttribute("data-a");if(k=="imp")importMenu();if(k=="exp")exportX();if(k=="ob")openBoard(a.getAttribute("data-id"));if(k=="nb")newBoard();if(k=="db")delBoard(a.getAttribute("data-id"));if(k=="saveMe")saveMe()}});
@@ -243,7 +256,7 @@ C.Fs.setDoc(D("leads",id),d).catch(function(x){toast(mapErr(x))});closeMd();toas
 
 function openLead(id,afterCall){var l=LEADS.find(function(x){return x.id==id});if(!l)return;var cu=l.custom||{},flds=(ME.fields||[]).slice();Object.keys(cu).forEach(function(k){if(flds.indexOf(k)<0)flds.push(k)});
 modal('<div class="mh"><h3>'+esc(l.name||"—")+'</h3><button class="x" data-close type="button">✕</button></div>'+
-(afterCall?'<div class="card" style="border-color:var(--gold);margin-bottom:8px"><b style="color:var(--gold)">📞 कॉल कैसी रही? नीचे लिखें — उसने क्या कहा।</b></div>':"")+
+(afterCall?'<div class="card" style="border-color:var(--gold);margin-bottom:8px"><b style="color:var(--gold)">'+(afterCall=="done"?"✓ काम पूरा — क्या बात हुई? फिर अगली तारीख चुनें (या जॉइन / मना)।":"📞 कॉल कैसी रही? नीचे लिखें — उसने क्या कहा।")+'</b></div>':"")+
 '<label>उसने क्या कहा / नोट</label><textarea id="l_t" placeholder="जैसे — रविवार को मिलेंगे, 3g पैकेज में रुचि"></textarea>'+
 '<label>स्थिति</label><div class="chips" id="l_st">'+ST.map(function(s){return'<button type="button" data-k="'+s[0]+'" class="'+((l.status||"new")==s[0]?"on":"")+'">'+s[1]+'</button>'}).join("")+'</div>'+
 '<label>अगली बात / फॉलो-अप की तारीख</label><div style="display:flex;gap:8px;align-items:center"><input id="l_nx" type="date" value="'+esc(l.next||"")+'" style="flex:1"><button class="btn o sm" type="button" data-d="">✕</button></div><div class="chips" id="l_q"><button type="button" data-d="0">आज</button><button type="button" data-d="1">कल</button><button type="button" data-d="3">3 दिन</button><button type="button" data-d="7">1 हफ़्ता</button><button type="button" data-d="30">1 महीना</button></div>'+
@@ -264,7 +277,7 @@ if(t||st!=(l.status||"new"))u.log=[{t:t||("स्थिति: "+stOf(st)[1]),ts
 C.Fs.updateDoc(D("leads",id),u).catch(function(x){toast(mapErr(x))});if(!silent){closeMd();toast(st=="join"?"🎉 बधाई — जॉइनिंग दर्ज!":"सेव हो गया ✅")}}
 $("l_save").onclick=function(){saveLead(false)};
 $("l_del").onclick=function(){if(!confirm("'"+(l.name||"")+"' को लिस्ट से हटाएँ?"))return;C.Fs.deleteDoc(D("leads",id)).catch(function(x){toast(mapErr(x))});closeMd()};
-if(afterCall)setTimeout(function(){$("l_t").focus()},200)}
+if(afterCall=="done")$("l_nx").value=today(1);if(afterCall)setTimeout(function(){$("l_t").focus()},200)}
 
 /* कॉन्टैक्ट इंपोर्ट */
 function importMenu(){var api=("contacts" in navigator)&&("select" in navigator.contacts);
@@ -304,71 +317,119 @@ document.addEventListener("click",function(e){if(e.target.id=="me_rp")C.Au.sendP
 
 /* ---------- whiteboards ---------- */
 function boardsHTML(){var L=BOARDS.slice().sort(function(a,b){return(b.up||0)-(a.up||0)});
-return'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">✏️ मेरे व्हाइटबोर्ड</h3><button class="btn sm" data-a="nb" type="button">＋ नया बोर्ड</button></div><p class="note">उँगली, स्टाइलस पेन या माउस से लिखें — प्लान समझाने, हिसाब लगाने या नोट्स के लिए। अपने-आप सेव होता है।</p>'+
+return'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">✏️ मेरे व्हाइटबोर्ड</h3><button class="btn sm" data-a="nb" type="button">＋ नया बोर्ड</button></div><p class="note">उँगली, स्टाइलस पेन या माउस से लिखें। नीचे सरकाते जाएँ — पेज कभी खत्म नहीं होते। <b>2 उँगली</b> से ऊपर-नीचे सरकाएँ; लिखते समय सारे बटन अपने-आप छिप जाते हैं। अपने-आप सेव होता है।</p>'+
 (L.length?'<div class="bl">'+L.map(function(b){return'<div class="bi"><div data-a="ob" data-id="'+b.id+'" style="padding:0">'+(b.thumb?'<img src="'+b.thumb+'" alt="">':'<span class="ph"></span>')+'</div><div><span data-a="ob" data-id="'+b.id+'" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(b.title||"बोर्ड")+'</span><span data-a="db" data-id="'+b.id+'" style="cursor:pointer">🗑</span></div></div>'}).join("")+'</div>':'<div class="card" style="text-align:center;margin-top:14px"><div style="font-size:44px">✏️</div><p>अभी कोई बोर्ड नहीं</p><button class="btn" data-a="nb" type="button">＋ पहला बोर्ड बनाएँ</button></div>')}
-function delBoard(id){var b=BOARDS.find(function(x){return x.id==id});if(!b||!confirm("'"+(b.title||"बोर्ड")+"' हटाएँ?"))return;var bt=C.Fs.writeBatch(C.db);bt.delete(D("boards",id));bt.delete(D("boarddata",id));bt.commit().catch(function(x){toast(mapErr(x))})}
+function delBoard(id){var b=BOARDS.find(function(x){return x.id==id});if(!b||!confirm("'"+(b.title||"बोर्ड")+"' हटाएँ?"))return;var bt=C.Fs.writeBatch(C.db);bt.delete(D("boards",id));bt.delete(D("boarddata",id));for(var i=0;i<(b.chunks||0);i++)bt.delete(D("boarddata",id+"_c"+i));bt.commit().catch(function(x){toast(mapErr(x))})}
 
-var WB={id:null,w:1600,h:1000,bg:"white",strokes:[],redo:[],ink:"",tool:"pen",col:"#1b2a7a",size:6,penOnly:false,dirty:false,timer:0};
+/* ---------- व्हाइटबोर्ड: अनलिमिटेड पेज (नीचे स्क्रॉल), लिखते समय बटन छिप जाते हैं ---------- */
+var PW=1600,PH=2263; /* एक पेज = A4 जैसा (लॉजिकल यूनिट) */
+var WB={id:null,bg:"white",strokes:[],redo:[],tool:"pen",col:"#1b2a7a",size:6,penOnly:false,dirty:false,timer:0,sy:0,k:1,ox:0,vw:0,vh:0,dpr:1,pinHide:false,chunks:0,ink:"",inkH:0};
 var COLS=["#111111","#1b2a7a","#c0392b","#1e8449","#b8862b","#8e44ad","#ffffff"],BGS=["white","lines","grid","dark"];
 var cbg=$("cbg"),cink=$("cink"),xb=cbg.getContext("2d"),xi=cink.getContext("2d"),INKIMG=null;
 $("sws").style.display="contents";$("sws").innerHTML=COLS.map(function(c){return'<button class="sw'+(c==WB.col?" on":"")+'" data-c="'+c+'" style="background:'+c+'" type="button"></button>'}).join("");
-function newBoard(){var land=innerWidth>innerHeight,id=rid(),w=1600,h=land?Math.round(1600*innerHeight/innerWidth*0.92):Math.round(1600*1.5);
-var n=BOARDS.length+1,meta={title:"बोर्ड "+n,w:w,h:Math.max(900,Math.min(3000,h)),bg:"white",thumb:"",up:Date.now()};
-C.Fs.setDoc(D("boards",id),meta).catch(function(x){toast(mapErr(x))});openBoard(id,meta,{strokes:"[]",ink:""})}
+function bbox(s){if(s.b)return s.b;var p=s.p,y0=1e9,y1=-1e9;for(var i=1;i<p.length;i+=3){if(p[i]<y0)y0=p[i];if(p[i]>y1)y1=p[i]}var r=s.w*1.6;s.b=[y0-r,y1+r];return s.b}
+function contentBottom(){var m=WB.inkH||0;WB.strokes.forEach(function(s){var b=bbox(s);if(b[1]>m)m=b[1]});return m}
+function pagesTotal(){return Math.max(1,Math.ceil((contentBottom()+1)/PH))+1} /* हमेशा एक खाली अगला पेज = अनलिमिटेड */
+function maxSY(){return Math.max(0,pagesTotal()*PH-WB.vh/WB.k)}
+function newBoard(){var id=rid(),n=BOARDS.length+1,meta={title:"बोर्ड "+n,bg:"lines",v:2,thumb:"",up:Date.now(),chunks:0};
+C.Fs.setDoc(D("boards",id),meta).catch(function(x){toast(mapErr(x))});openBoard(id,meta,{strokes:"[]"})}
 function openBoard(id,meta,data){meta=meta||BOARDS.find(function(b){return b.id==id});if(!meta)return;
-WB.id=id;WB.w=meta.w||1600;WB.h=meta.h||1000;WB.bg=meta.bg||"white";WB.strokes=[];WB.redo=[];WB.ink="";INKIMG=null;WB.dirty=false;
-$("wbTitle").value=meta.title||"बोर्ड";$("wb").classList.add("on");$("wbst").textContent=data?"":"⏳ लोड…";fit();drawAll();
-var go=function(d){try{WB.strokes=JSON.parse(d.strokes||"[]")}catch(e){WB.strokes=[]}WB.ink=d.ink||"";$("wbst").textContent="";
-if(WB.ink){INKIMG=new Image();INKIMG.onload=drawAll;INKIMG.src=WB.ink}else drawAll()};
-if(data)go(data);else C.Fs.getDoc(D("boarddata",id)).then(function(s){go(s.exists()?s.data():{})}).catch(function(){go({})});history.pushState({wb:1},"")}
-function fit(){var box=$("wbbox"),bw=box.clientWidth-8,bh=box.clientHeight-8,k=Math.min(bw/WB.w,bh/WB.h),el=$("wbst2");
-el.style.width=Math.round(WB.w*k)+"px";el.style.height=Math.round(WB.h*k)+"px";var dpr=Math.min(2,devicePixelRatio||1),rw=Math.round(WB.w*k*dpr),rh=Math.round(WB.h*k*dpr);
-[cbg,cink].forEach(function(c){c.width=rw;c.height=rh});WB.k=rw/WB.w}
+WB.id=id;WB.bg=meta.bg||"white";WB.strokes=[];WB.redo=[];WB.sy=0;WB.dirty=false;WB.chunks=meta.chunks||0;WB.ink="";WB.inkH=0;INKIMG=null;
+$("wbTitle").value=meta.title||"बोर्ड";$("wb").classList.add("on");showBar(true);$("wbst").textContent=data?"":"⏳ लोड…";fit();drawAll();
+var go=function(js,ink,inkH){try{WB.strokes=JSON.parse(js||"[]")}catch(e){WB.strokes=[]}WB.ink=ink||"";WB.inkH=inkH||0;$("wbst").textContent="";
+if(WB.ink){INKIMG=new Image();INKIMG.onload=drawAll;INKIMG.src=WB.ink}drawAll()};
+if(data){go(data.strokes)}else C.Fs.getDoc(D("boarddata",id)).then(function(s){var d=s.exists()?s.data():{},n=+d.n||0;
+var oldInkH=d.ink&&meta.w?Math.round((meta.h||1000)*PW/meta.w):0;
+if(!n){go(d.strokes,d.ink,oldInkH);return}
+var ps=[];for(var i=0;i<n;i++)ps.push(C.Fs.getDoc(D("boarddata",id+"_c"+i)));Promise.all(ps).then(function(a){go(a.map(function(x){return x.exists()?x.data().s:""}).join(""),d.ink,oldInkH)}).catch(function(){go("[]")})}).catch(function(){go("[]")});
+history.pushState({wb:1},"")}
+function fit(){var W=$("wb").clientWidth,H=$("wb").clientHeight,dpr=Math.min(2,devicePixelRatio||1),pw=Math.min(W,1100);
+WB.vw=W;WB.vh=H;WB.dpr=dpr;WB.k=pw/PW;WB.ox=(W-pw)/2;[cbg,cink].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});WB.sy=Math.min(WB.sy,maxSY())}
 addEventListener("resize",function(){if($("wb").classList.contains("on")){fit();drawAll()}});
-function drawBg(){var k=WB.k,W=cbg.width,H=cbg.height,dark=WB.bg=="dark";xb.fillStyle=dark?"#1d2b22":"#ffffff";xb.fillRect(0,0,W,H);
-if(WB.bg=="lines"||WB.bg=="grid"){xb.strokeStyle="#c9d6ea";xb.lineWidth=1;var s=50*k;for(var y=s*2;y<H;y+=s){xb.beginPath();xb.moveTo(0,y);xb.lineTo(W,y);xb.stroke()}if(WB.bg=="grid")for(var x=s;x<W;x+=s){xb.beginPath();xb.moveTo(x,0);xb.lineTo(x,H);xb.stroke()}if(WB.bg=="lines"){xb.strokeStyle="#f2a1a1";xb.beginPath();xb.moveTo(110*k,0);xb.lineTo(110*k,H);xb.stroke()}}}
-function strokePath(ctx,s,k){var p=s.p;ctx.save();ctx.globalCompositeOperation=s.e?"destination-out":"source-over";ctx.globalAlpha=s.h?0.35:1;ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineCap="round";ctx.lineJoin="round";
-if(p.length<=3){ctx.beginPath();ctx.arc(p[0]*k,p[1]*k,Math.max(.5,s.w*(p[2]||1)/2*k),0,7);ctx.fill();ctx.restore();return}
-if(s.h){ctx.lineWidth=s.w*k;ctx.beginPath();ctx.moveTo(p[0]*k,p[1]*k);for(var i=3;i<p.length;i+=3)ctx.lineTo(p[i]*k,p[i+1]*k);ctx.stroke();ctx.restore();return}
-for(var j=3;j<p.length;j+=3){var pr=(p[j+2]+p[j-1])/2;ctx.lineWidth=Math.max(.6,s.w*pr*k);ctx.beginPath();
-var mx0=j>3?(p[j-3]+p[j-6])/2:p[j-3],my0=j>3?(p[j-2]+p[j-5])/2:p[j-2],mx1=(p[j]+p[j-3])/2,my1=(p[j+1]+p[j-2])/2;ctx.moveTo(mx0*k,my0*k);ctx.quadraticCurveTo(p[j-3]*k,p[j-2]*k,mx1*k,my1*k);ctx.stroke()}ctx.restore()}
-function drawAll(){drawBg();xi.clearRect(0,0,cink.width,cink.height);if(INKIMG&&INKIMG.complete)xi.drawImage(INKIMG,0,0,cink.width,cink.height);WB.strokes.forEach(function(s){strokePath(xi,s,WB.k)})}
-/* drawing */
-var CUR=null,PID=null;
-function pt(e){var r=cink.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*WB.w*10)/10,Math.round((e.clientY-r.top)/r.height*WB.h*10)/10,e.pointerType=="pen"&&e.pressure>0?Math.round(Math.min(1.6,0.3+e.pressure*1.4)*100)/100:1]}
-cink.addEventListener("pointerdown",function(e){if(WB.penOnly&&e.pointerType=="touch")return;if(CUR)return;e.preventDefault();PID=e.pointerId;try{cink.setPointerCapture(e.pointerId)}catch(x){}
-var t=WB.tool;CUR={c:t=="er"?"#000":WB.col,w:t=="er"?WB.size*4:(t=="hl"?WB.size*5:WB.size),e:t=="er"?1:0,h:t=="hl"?1:0,p:pt(e)};WB.redo=[];liveDraw()});
-cink.addEventListener("pointermove",function(e){if(!CUR||e.pointerId!==PID)return;e.preventDefault();var ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!ev.length)ev=[e];
-ev.forEach(function(q){var a=pt(q),p=CUR.p,L=p.length;if(Math.abs(a[0]-p[L-3])+Math.abs(a[1]-p[L-2])<1.2)return;p.push(a[0],a[1],a[2])});liveDraw()});
-function endStroke(e){if(!CUR||(e&&e.pointerId!==PID))return;WB.strokes.push(CUR);CUR=null;PID=null;drawAll();markDirty()}
-["pointerup","pointercancel"].forEach(function(n){cink.addEventListener(n,endStroke)});
-var raf=0;function liveDraw(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;if(!CUR)return;if(CUR.h||CUR.e){drawAll();strokePath(xi,CUR,WB.k)}else{var p=CUR.p,n=p.length/3;var tmp={c:CUR.c,w:CUR.w,e:0,h:0,p:p.slice(Math.max(0,(n-4)*3))};if(n<=4)tmp.p=p.slice();strokePath(xi,tmp,WB.k)}})}
-/* toolbar */
+/* स्क्रीन ↔ बोर्ड */
+function tf(ctx){ctx.setTransform(WB.dpr*WB.k,0,0,WB.dpr*WB.k,WB.dpr*WB.ox,-WB.dpr*WB.k*WB.sy)}
+function drawBg(){var d=WB.dpr;xb.setTransform(1,0,0,1,0,0);xb.fillStyle="#3a3a3a";xb.fillRect(0,0,cbg.width,cbg.height);tf(xb);
+var y0=WB.sy,y1=WB.sy+WB.vh/WB.k,dark=WB.bg=="dark",p0=Math.floor(y0/PH),p1=Math.floor(y1/PH),tot=pagesTotal();
+for(var pg=p0;pg<=p1&&pg<tot;pg++){var top=pg*PH;xb.fillStyle=dark?"#1d2b22":"#ffffff";xb.fillRect(0,top,PW,PH-14);
+if(WB.bg=="lines"||WB.bg=="grid"){xb.strokeStyle=dark?"#2f4538":"#c9d6ea";xb.lineWidth=1.6;for(var y=top+120;y<top+PH-30;y+=56){xb.beginPath();xb.moveTo(0,y);xb.lineTo(PW,y);xb.stroke()}
+if(WB.bg=="grid")for(var x=56;x<PW;x+=56){xb.beginPath();xb.moveTo(x,top);xb.lineTo(x,top+PH-14);xb.stroke()}
+if(WB.bg=="lines"){xb.strokeStyle="#f2a1a1";xb.beginPath();xb.moveTo(130,top);xb.lineTo(130,top+PH-14);xb.stroke()}}
+xb.fillStyle=dark?"#7fa08a":"#9aa7b8";xb.font="28px Poppins,sans-serif";xb.textAlign="right";xb.fillText(String(pg+1),PW-30,top+PH-40)}}
+function strokePath(ctx,s){var p=s.p;ctx.save();ctx.globalCompositeOperation=s.e?"destination-out":"source-over";ctx.globalAlpha=s.h?0.35:1;ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineCap="round";ctx.lineJoin="round";
+if(p.length<=3){ctx.beginPath();ctx.arc(p[0],p[1],Math.max(.5,s.w*(p[2]||1)/2),0,7);ctx.fill();ctx.restore();return}
+if(s.h||s.e){ctx.lineWidth=s.w;ctx.beginPath();ctx.moveTo(p[0],p[1]);for(var i=3;i<p.length;i+=3)ctx.lineTo(p[i],p[i+1]);ctx.stroke();ctx.restore();return}
+for(var j=3;j<p.length;j+=3){var pr=(p[j+2]+p[j-1])/2;ctx.lineWidth=Math.max(.6,s.w*pr);ctx.beginPath();
+var mx0=j>3?(p[j-3]+p[j-6])/2:p[j-3],my0=j>3?(p[j-2]+p[j-5])/2:p[j-2],mx1=(p[j]+p[j-3])/2,my1=(p[j+1]+p[j-2])/2;ctx.moveTo(mx0,my0);ctx.quadraticCurveTo(p[j-3],p[j-2],mx1,my1);ctx.stroke()}ctx.restore()}
+function drawInk(){xi.setTransform(1,0,0,1,0,0);xi.clearRect(0,0,cink.width,cink.height);tf(xi);var y0=WB.sy-50,y1=WB.sy+WB.vh/WB.k+50;
+if(INKIMG&&INKIMG.complete&&WB.inkH)xi.drawImage(INKIMG,0,0,PW,WB.inkH);
+WB.strokes.forEach(function(s){var b=bbox(s);if(b[1]<y0||b[0]>y1)return;strokePath(xi,s)})}
+function drawAll(){drawBg();drawInk();ui()}
+var uiT=0;function ui(){var tot=pagesTotal(),cur=Math.min(tot,Math.floor((WB.sy+WB.vh/WB.k/2)/PH)+1),pg=$("wbPg"),sb=$("wbSb"),full=tot*PH,vis=WB.vh/WB.k;
+pg.textContent="पेज "+cur+" / "+tot;pg.style.opacity=1;var h=Math.max(30,WB.vh*vis/full);sb.style.height=h+"px";sb.style.top=((WB.vh-h)*(WB.sy/Math.max(1,full-vis)))+"px";sb.style.opacity=1;
+clearTimeout(uiT);uiT=setTimeout(function(){pg.style.opacity=.35;sb.style.opacity=0},1500)}
+var rq=0;function scrollTo2(y){WB.sy=Math.max(0,Math.min(maxSY(),y));if(!rq)rq=requestAnimationFrame(function(){rq=0;drawAll()})}
+/* बटन छिपाना / दिखाना */
+var barT=0;function showBar(v){$("wt").classList.toggle("hid",!v);$("wbMenu").classList.toggle("on",!v)}
+function drawingStart(){clearTimeout(barT);showBar(false)}
+function drawingEnd(){clearTimeout(barT);if(!WB.pinHide)barT=setTimeout(function(){showBar(true)},1400)}
+$("wbHide").onclick=function(){WB.pinHide=true;showBar(false);toast("बटन छिप गए — ऊपर ☰ दबाकर वापस लाएँ")};
+$("wbMenu").onclick=function(){WB.pinHide=false;showBar(true)};
+/* लिखना + सरकाना (2 उँगली / हाथ / पेन-मोड में उँगली / माउस व्हील) */
+var CUR=null,PID=null,PTS={},PAN=null;
+function pt(e){var r=cink.getBoundingClientRect(),x=(e.clientX-r.left-WB.ox)/WB.k,y=WB.sy+(e.clientY-r.top)/WB.k;return[Math.round(x*10)/10,Math.round(y*10)/10,e.pointerType=="pen"&&e.pressure>0?Math.round(Math.min(1.6,0.3+e.pressure*1.4)*100)/100:1]}
+function panMode(e){return WB.tool=="pan"||(WB.penOnly&&e.pointerType=="touch")}
+cink.addEventListener("pointerdown",function(e){e.preventDefault();PTS[e.pointerId]={x:e.clientX,y:e.clientY};try{cink.setPointerCapture(e.pointerId)}catch(x){}
+var n=Object.keys(PTS).length;
+if(n>=2){if(CUR&&CUR.p.length<30){CUR=null;PID=null;drawAll()}else if(CUR){endStroke()}PAN={y:avgY(),sy:WB.sy};return}
+if(panMode(e)){PAN={y:e.clientY,sy:WB.sy};return}
+if(CUR)return;PID=e.pointerId;var t=WB.tool;CUR={c:t=="er"?"#000":WB.col,w:t=="er"?WB.size*4:(t=="hl"?WB.size*5:WB.size),e:t=="er"?1:0,h:t=="hl"?1:0,p:pt(e)};WB.redo=[];drawingStart();liveDraw()});
+function avgY(){var k=Object.keys(PTS),s=0;k.forEach(function(i){s+=PTS[i].y});return s/k.length}
+cink.addEventListener("pointermove",function(e){if(PTS[e.pointerId])PTS[e.pointerId]={x:e.clientX,y:e.clientY};
+if(PAN){e.preventDefault();var cy=Object.keys(PTS).length>=2?avgY():e.clientY;scrollTo2(PAN.sy-(cy-PAN.y)/WB.k);return}
+if(!CUR||e.pointerId!==PID)return;e.preventDefault();var ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!ev.length)ev=[e];
+ev.forEach(function(q){var a=pt(q),p=CUR.p,L=p.length;if(Math.abs(a[0]-p[L-3])+Math.abs(a[1]-p[L-2])<1.5)return;p.push(a[0],a[1],a[2])});liveDraw()});
+function endStroke(){if(!CUR)return;delete CUR.b;WB.strokes.push(CUR);CUR=null;PID=null;drawAll();markDirty();drawingEnd()}
+function up(e){delete PTS[e.pointerId];if(PAN){if(!Object.keys(PTS).length)PAN=null;else PAN={y:avgY(),sy:WB.sy};return}if(e.pointerId===PID)endStroke()}
+["pointerup","pointercancel","lostpointercapture"].forEach(function(n){cink.addEventListener(n,up)});
+cink.addEventListener("wheel",function(e){e.preventDefault();scrollTo2(WB.sy+e.deltaY/WB.k)},{passive:false});
+var raf=0;function liveDraw(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;if(!CUR)return;if(CUR.h||CUR.e){drawInk();strokePath(xi,CUR)}else{tf(xi);var p=CUR.p,n=p.length/3;strokePath(xi,{c:CUR.c,w:CUR.w,e:0,h:0,p:n<=4?p.slice():p.slice((n-4)*3)})}})}
+/* पेज ऊपर/नीचे */
+$("wbUp").onclick=function(){scrollTo2(WB.sy-(WB.vh/WB.k)*0.85)};
+$("wbDn").onclick=function(){scrollTo2(WB.sy+(WB.vh/WB.k)*0.85)};
+$("wbU2").onclick=function(){$("wbUndo").click()};
+/* टूलबार */
 $("wt").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
-if(b.hasAttribute("data-tool")){WB.tool=b.getAttribute("data-tool");$$("[data-tool]").forEach(function(x){x.classList.toggle("on",x===b)})}
-else if(b.hasAttribute("data-c")){WB.col=b.getAttribute("data-c");$("wbCol").value=WB.col;$$("#sws .sw").forEach(function(x){x.classList.toggle("on",x===b)});if(WB.tool=="er"){WB.tool="pen";$$("[data-tool]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-tool")=="pen")})}}});
+if(b.hasAttribute("data-tool")){WB.tool=b.getAttribute("data-tool");$$("[data-tool]").forEach(function(x){x.classList.toggle("on",x===b)});cink.classList.toggle("pan",WB.tool=="pan")}
+else if(b.hasAttribute("data-c")){WB.col=b.getAttribute("data-c");$("wbCol").value=WB.col;$$("#sws .sw").forEach(function(x){x.classList.toggle("on",x===b)});if(WB.tool!="pen"&&WB.tool!="hl"){WB.tool="pen";cink.classList.remove("pan");$$("[data-tool]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-tool")=="pen")})}}});
 $("wbCol").oninput=function(){WB.col=this.value;$$("#sws .sw").forEach(function(x){x.classList.remove("on")})};
 $("wbSize").oninput=function(){WB.size=+this.value};
 $("wbUndo").onclick=function(){if(!WB.strokes.length)return;WB.redo.push(WB.strokes.pop());drawAll();markDirty()};
 $("wbRedo").onclick=function(){if(!WB.redo.length)return;WB.strokes.push(WB.redo.pop());drawAll();markDirty()};
-$("wbPen").onclick=function(){WB.penOnly=!WB.penOnly;this.textContent=WB.penOnly?"🖊️ऑन":"🖊️ऑफ़";this.classList.toggle("on",WB.penOnly);toast(WB.penOnly?"अब सिर्फ़ स्टाइलस पेन से लिखेगा — हथेली/उँगली से नहीं":"उँगली और पेन दोनों से लिख सकते हैं")};
+$("wbPen").onclick=function(){WB.penOnly=!WB.penOnly;this.textContent=WB.penOnly?"🖊️ऑन":"🖊️ऑफ़";this.classList.toggle("on",WB.penOnly);toast(WB.penOnly?"अब सिर्फ़ स्टाइलस से लिखेगा — उँगली से पेज सरकेगा":"उँगली और पेन दोनों से लिख सकते हैं — 2 उँगली से सरकाएँ")};
 $("wbBg").onclick=function(){WB.bg=BGS[(BGS.indexOf(WB.bg)+1)%BGS.length];drawAll();markDirty(true)};
-$("wbClr").onclick=function(){if(!confirm("पूरा बोर्ड साफ़ करें?"))return;WB.strokes=[];WB.redo=[];WB.ink="";INKIMG=null;drawAll();markDirty(true)};
-$("wbDl").onclick=function(){var c=document.createElement("canvas");c.width=cbg.width;c.height=cbg.height;var x=c.getContext("2d");x.drawImage(cbg,0,0);x.drawImage(cink,0,0);c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=($("wbTitle").value||"board")+".png";document.body.appendChild(a);a.click();a.remove()})};
-$("wbFs").onclick=function(){var el=$("wb");if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().then(function(){setTimeout(function(){fit();drawAll()},200)}).catch(function(){});else if(document.exitFullscreen)document.exitFullscreen().catch(function(){})};
+$("wbClr").onclick=function(){if(!confirm("पूरा बोर्ड (सारे पेज) साफ़ करें?"))return;WB.strokes=[];WB.redo=[];WB.ink="";WB.inkH=0;INKIMG=null;WB.sy=0;drawAll();markDirty(true)};
+function pageCanvas(pg,w){var c=document.createElement("canvas");c.width=w;c.height=Math.round(w*PH/PW);var x=c.getContext("2d"),s=w/PW;
+var sv={sy:WB.sy,k:WB.k,ox:WB.ox,dpr:WB.dpr,vh:WB.vh};WB.sy=pg*PH;WB.k=s;WB.ox=0;WB.dpr=1;WB.vh=c.height;
+var ink=document.createElement("canvas");ink.width=c.width;ink.height=c.height;var xk=ink.getContext("2d");
+var ob=cbg,obx=xb;x.fillStyle=WB.bg=="dark"?"#1d2b22":"#fff";x.fillRect(0,0,c.width,c.height);
+tf(xk);if(INKIMG&&INKIMG.complete&&WB.inkH)xk.drawImage(INKIMG,0,0,PW,WB.inkH);WB.strokes.forEach(function(st){var b=bbox(st);if(b[1]<pg*PH||b[0]>(pg+1)*PH)return;strokePath(xk,st)});
+x.drawImage(ink,0,0);Object.assign(WB,sv);return c}
+$("wbDl").onclick=function(){var pg=Math.floor((WB.sy+WB.vh/WB.k/2)/PH);pageCanvas(pg,1600).toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=($("wbTitle").value||"board")+"_page"+(pg+1)+".png";document.body.appendChild(a);a.click();a.remove()})};
+$("wbFs").onclick=function(){var el=$("wb");if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(function(){});else if(document.exitFullscreen)document.exitFullscreen().catch(function(){})};
 document.addEventListener("fullscreenchange",function(){setTimeout(function(){if($("wb").classList.contains("on")){fit();drawAll()}},200)});
 $("wbTitle").oninput=function(){markDirty(true)};
 function closeBoard(){if(!$("wb").classList.contains("on"))return;saveBoard();$("wb").classList.remove("on");if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}
 $("wbBack").onclick=function(){if(history.state&&history.state.wb)history.back();else closeBoard()};
 addEventListener("popstate",function(){closeBoard()});
-document.addEventListener("keydown",function(e){if(!$("wb").classList.contains("on"))return;if((e.ctrlKey||e.metaKey)&&e.key=="z"){e.preventDefault();(e.shiftKey?$("wbRedo"):$("wbUndo")).click()}});
-/* saving — तेज़: पहले फ़ोन में, फिर पीछे से क्लाउड */
+document.addEventListener("keydown",function(e){if(!$("wb").classList.contains("on"))return;if((e.ctrlKey||e.metaKey)&&e.key=="z"){e.preventDefault();(e.shiftKey?$("wbRedo"):$("wbUndo")).click()}if(e.key=="PageDown")$("wbDn").click();if(e.key=="PageUp")$("wbUp").click()});
+/* सेव — 700KB के टुकड़ों में, ताकि पेज कितने भी हों */
 function markDirty(now){WB.dirty=true;$("wbst").textContent="● बदलाव";clearTimeout(WB.timer);WB.timer=setTimeout(saveBoard,now?300:1500)}
-function saveBoard(){if(!WB.dirty||!WB.id)return;WB.dirty=false;clearTimeout(WB.timer);var id=WB.id,js=JSON.stringify(WB.strokes);
-if(js.length>700000){var c=document.createElement("canvas");c.width=Math.min(cink.width,2000);c.height=Math.round(c.width*WB.h/WB.w);c.getContext("2d").drawImage(cink,0,0,c.width,c.height);WB.ink=c.toDataURL("image/png");if(WB.ink.length>800000)WB.ink=c.toDataURL("image/webp",.85);INKIMG=new Image();INKIMG.src=WB.ink;WB.strokes=[];WB.redo=[];js="[]"}
-var t=document.createElement("canvas");t.width=320;t.height=Math.round(320*WB.h/WB.w);var tx=t.getContext("2d");tx.drawImage(cbg,0,0,t.width,t.height);tx.drawImage(cink,0,0,t.width,t.height);
-var b=C.Fs.writeBatch(C.db);b.set(D("boarddata",id),{strokes:js,ink:WB.ink||""});b.set(D("boards",id),{title:$("wbTitle").value.trim()||"बोर्ड",w:WB.w,h:WB.h,bg:WB.bg,thumb:t.toDataURL("image/jpeg",.6),up:Date.now()},{merge:true});
-$("wbst").textContent="✓ सेव";b.commit().then(function(){if(!WB.dirty)$("wbst").textContent="✓ सेव (क्लाउड)"}).catch(function(x){$("wbst").textContent="⚠️ "+mapErr(x)})}
+function saveBoard(){if(!WB.dirty||!WB.id)return;WB.dirty=false;clearTimeout(WB.timer);var id=WB.id,js=JSON.stringify(WB.strokes.map(function(s){return{c:s.c,w:s.w,e:s.e,h:s.h,p:s.p}})),CH=700000,n=Math.max(1,Math.ceil(js.length/CH)),old=WB.chunks;
+var th=pageCanvas(0,320);var b=C.Fs.writeBatch(C.db);
+for(var i=0;i<n;i++)b.set(D("boarddata",id+"_c"+i),{s:js.slice(i*CH,(i+1)*CH)});for(var j=n;j<old;j++)b.delete(D("boarddata",id+"_c"+j));
+b.set(D("boarddata",id),{n:n,ink:WB.ink||"",strokes:""});WB.chunks=n;
+b.set(D("boards",id),{title:$("wbTitle").value.trim()||"बोर्ड",bg:WB.bg,v:2,chunks:n,pages:pagesTotal()-1,thumb:th.toDataURL("image/jpeg",.6),up:Date.now()},{merge:true});
+$("wbst").textContent="✓ सेव";b.commit().then(function(){if(!WB.dirty)$("wbst").textContent="✓ सेव"}).catch(function(x){$("wbst").textContent="⚠️ "+mapErr(x)})}
 addEventListener("pagehide",saveBoard);document.addEventListener("visibilitychange",function(){if(document.hidden)saveBoard()});
 
 if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});

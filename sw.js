@@ -1,16 +1,18 @@
-const V='skj-v3';
-const CORE=['./','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+const V='skj-v4';
+const CORE=['./','index.html','app.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','logo.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+// सिर्फ़ अपनी साइट, Google Fonts और Firebase SDK फ़ाइलें कैश हों — डेटाबेस/रेट की लाइव कॉल कभी कैश न हों
+const OK_HOSTS=['fonts.googleapis.com','fonts.gstatic.com','www.gstatic.com'];
 self.addEventListener('fetch',e=>{
-  const r=e.request;
-  if(r.method!=='GET'||!/^https?:/.test(r.url))return;
+  const r=e.request;if(r.method!=='GET')return;
+  const u=new URL(r.url);const same=u.origin===self.location.origin;
+  if(!same&&!OK_HOSTS.includes(u.hostname))return;
+  if(same&&/\.mp4$/i.test(u.pathname))return; // वीडियो ब्राउज़र खुद संभाले
   if(r.mode==='navigate'){
-    // पेज: पहले नेटवर्क (नया वर्ज़न), ऑफ़लाइन हो तो सेव्ड कॉपी
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put('./',cp));return res}).catch(()=>caches.match('./')));
+    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(h=>h||caches.match('./'))));
     return;
   }
-  // बाकी फ़ाइलें: सेव्ड कॉपी तुरंत, पीछे से अपडेट
   e.respondWith(caches.match(r).then(hit=>{
     const net=fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>hit);
     return hit||net;
