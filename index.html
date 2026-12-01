@@ -6,10 +6,14 @@
 <meta name="theme-color" content="#0b0907">
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("skj_theme")||"gold");if(localStorage.getItem("skj_lang")=="en")document.documentElement.lang="en"}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png"><meta property="og:logo" content="logo.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="स्वर्ण कला ज्वेलर्स – SKJ">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Suvarna Kala Jewellers Pvt. Ltd. (SKJ)","alternateName":"स्वर्ण कला ज्वेलर्स","url":"https://www.skjewellerspvtltd.com","logo":"logo.png","image":"banner.jpg","description":"BIS HUID हॉलमार्क गोल्ड ज्वेलरी, लाइव गोल्ड रेट, गोल्ड कैलकुलेटर","address":{"@type":"PostalAddress","addressRegion":"Madhya Pradesh","addressCountry":"IN"}}</script><meta property="og:image" content="banner.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SK Jewellers">
+<meta property="og:title" content="SK Jewellers ऐप — स्वर्ण कला ज्वेलर्स">
+<meta property="og:description" content="📈 लाइव गोल्ड रेट · 🧮 कैलकुलेटर · 📖 कैटलॉग · 💰 बिज़नेस प्लान — खोलें और इंस्टॉल करें">
+<meta property="og:url" content="https://ravi9131580383.github.io/Skj-gold-plan-and-calulater-/"><meta property="og:image" content="https://ravi9131580383.github.io/Skj-gold-plan-and-calulater-/og.jpg"><meta property="og:image:secure_url" content="https://ravi9131580383.github.io/Skj-gold-plan-and-calulater-/og.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="SK Jewellers ऐप">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ravi9131580383.github.io/Skj-gold-plan-and-calulater-/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Suvarna Kala Jewellers Pvt. Ltd. (SKJ)","alternateName":"स्वर्ण कला ज्वेलर्स","url":"https://www.skjewellerspvtltd.com","logo":"logo.png","image":"banner.jpg","description":"BIS HUID हॉलमार्क गोल्ड ज्वेलरी, लाइव गोल्ड रेट, गोल्ड कैलकुलेटर","address":{"@type":"PostalAddress","addressRegion":"Madhya Pradesh","addressCountry":"IN"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&family=Tiro+Devanagari+Hindi&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--in:#0d0a05;--c1:#1c150a;--c2:#130e06;--hdr:rgba(11,9,7,.88);--tk1:#2a1d06;--tk2:#120d06;--bg:#0b0907;--bg2:#120d06;--card:#18120a;--gold:#e8bd52;--gold2:#b8862b;--gold3:#fff0b8;--tx:#f6ecd2;--mut:#b3a27c;--line:#33280f;--ok:#5fd08a;--bad:#ff7a7a;--r:18px}
@@ -249,7 +253,59 @@ body.app .fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))}body.app #inst
 body.app [data-sec].tabon{animation:tabIn .28s ease both}@keyframes tabIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 body.app #fbWrap{padding:8px 4px 4px;border-radius:16px}body.app #fbStage{width:100%;max-width:none}
 body.app .wrap{padding:0 12px}
+/* ---- ऐप होम + एक-समान नेटिव लुक ---- */
+#appHome{display:none}
+body.app #appHome.tabon{display:block;padding:calc(112px + env(safe-area-inset-top,0px)) 0 8px!important}
+body.app #appHome.tabon ~ [data-sec].tabon{padding-top:14px}
+.ahHi{display:flex;align-items:center;gap:10px;margin:4px 2px 12px}.ahHi img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--gold2)}.ahHi small{display:block;color:var(--mut);font-size:12px}.ahHi b{font:700 18px Poppins,"Tiro Devanagari Hindi";color:var(--gold)}.ahHi .sp{flex:1}
+.ahIc{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold2);background:var(--in);font-size:20px;cursor:pointer}
+.ahRate{background:linear-gradient(135deg,#3a2a0e,#1a1206 60%,#2a1d08);border:1px solid var(--gold2);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer;color:#fff0b8}
+.ahRate .t{display:flex;justify-content:space-between;font-size:13px;color:#e8d5a0}.ahRate .t i{font-style:normal;font-size:11px}
+.ahRate .b{margin:6px 0 12px}.ahRate .b b{font:800 32px Poppins;color:#ffd66b;letter-spacing:.3px}.ahRate .b small{display:block;font-size:12px;color:#cdbb92}
+.ahRate .r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ahRate .r div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px}.ahRate .r small{display:block;font-size:11px;color:#cdbb92}.ahRate .r b{font:700 14px Poppins;color:#fff0b8}
+.ahH{font:700 13px Poppins,"Tiro Devanagari Hindi";color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:18px 4px 8px}
+.ahG{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ahG button{background:var(--card,rgba(255,255,255,.04));border:1px solid rgba(232,189,82,.22);border-radius:16px;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--txt,#f3e6c4);font:500 11.5px Poppins,"Tiro Devanagari Hindi";cursor:pointer;min-height:78px;line-height:1.2;text-align:center}
+.ahG button i{font-style:normal;font-size:24px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(232,189,82,.12)}
+.ahG button:active,.ahBan:active,.ahDesk:active,.ahRate:active{transform:scale(.97)}
+.ahBan,.ahDesk{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;cursor:pointer;text-decoration:none}
+.ahBan b,.ahDesk b{display:block;font-size:15px}.ahBan small,.ahDesk small{font-size:12px;opacity:.8}.ahBan>div,.ahDesk>div{flex:1}.ahBan>span,.ahDesk>span{font-size:26px}
+.ahDesk{background:var(--card,rgba(255,255,255,.04));border:1px solid rgba(232,189,82,.22);color:inherit}.ahDesk i{font-style:normal;font-size:24px}
+.ahW{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ahW div{border:1px solid rgba(232,189,82,.22);border-radius:16px;padding:12px 6px;text-align:center}.ahW i{font-style:normal;font-size:22px;display:block}.ahW b{display:block;color:var(--gold);font:700 15px Poppins;margin-top:2px}.ahW small{font-size:11px;color:var(--mut)}
+body.app #top{display:none!important}
+body.app{font-size:15px;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+body.app .sh{text-align:left;margin-bottom:12px}body.app .sh h2{font-size:21px!important;line-height:1.3}body.app .sh p{font-size:13.5px}
+body.app h3,body.app .card h3{font-size:17px!important;line-height:1.35}
+body.app .card,body.app .rc{border-radius:18px;padding:14px!important;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+body.app p,body.app li{font-size:14px;line-height:1.55}body.app .note{font-size:12px}
+body.app .btn{min-height:44px;border-radius:14px;font-size:14px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center}
+body.app .btn.sm{min-height:40px;font-size:13px}
+body.app input,body.app select,body.app textarea{min-height:44px;font-size:16px;border-radius:12px}
+body.app .cta{gap:8px}body.app .cta .btn{flex:1 1 140px}
+body.app section+section,body.app .alt{background:none}
+body.app .rv{opacity:1!important;transform:none!important}
+body.app .hb .lg img{height:34px;width:34px}body.app .hbt{width:38px;height:38px;min-width:0;padding:0;font-size:15px;border-radius:50%}body.app .hb{gap:6px}
+body.app #tabbar button{min-height:52px;font-size:10.5px}
+@media (display-mode:standalone){body.app header{padding-top:env(safe-area-inset-top,0px)}}
+#gate{position:fixed;inset:0;z-index:998;background:radial-gradient(circle at 50% 0%,#3a2a0e,#0b0907 65%);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+#gate.on{display:flex}body.gated{overflow:hidden}
+#gate .gc{width:min(400px,100%);background:rgba(23,18,11,.92);border:1px solid var(--gold2);border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#gate img{display:block;margin:0 auto;width:96px;height:96px;border-radius:50%;box-shadow:0 0 0 3px var(--gold2)}#gate h2{font:700 22px Poppins,"Tiro Devanagari Hindi";color:var(--gold);margin:10px 0 2px}
+#gate p{color:#cdbb92;font-size:13.5px;margin:4px 0 14px}#gate label{display:block;text-align:left;font-size:13px;color:#e8d5a0;margin:10px 2px 4px}
+#gate input{width:100%;min-height:48px;font-size:17px;border-radius:12px;padding:10px 12px;background:#0f0c07;border:1px solid #5a4520;color:#fff0b8;box-sizing:border-box}
+#gate .pre{display:flex;gap:6px}#gate .pre span{display:grid;place-items:center;padding:0 12px;border-radius:12px;background:#0f0c07;border:1px solid #5a4520;color:#e8bd52;font-weight:700}
+#gate .btn{width:100%;margin-top:16px;min-height:50px;font-size:16px}#gate .er{color:#ff8a7a;font-size:13px;min-height:18px;margin-top:6px}#gate small{display:block;color:#8d7d5a;font-size:11.5px;margin-top:10px;line-height:1.5}
+#gate .gl{position:absolute;top:12px;right:12px;background:none;border:1px solid var(--gold2);color:var(--gold);border-radius:16px;padding:4px 10px;font:600 12px Poppins}
+#splash{position:fixed;inset:0;z-index:999;background:#0b0907;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s}#splash img{width:120px;height:120px;border-radius:50%;animation:spl 1.2s ease infinite alternate}#splash b{font:700 20px Poppins;color:#e8bd52;letter-spacing:2px}@keyframes spl{from{transform:scale(.94)}to{transform:scale(1.04)}}
 </style></head><body>
+<div id="gate" role="dialog" aria-modal="true"><button type="button" class="gl" id="gLang">EN</button><div class="gc">
+<img src="icon-192.png" alt="SKJ"><h2 id="g_t">SK Jewellers में स्वागत है 🙏</h2><p id="g_p">पहली बार सिर्फ़ नाम और मोबाइल नंबर भरें — अगली बार से वेबसाइट सीधे खुलेगी। कोई पासवर्ड नहीं।</p>
+<label id="g_ln">आपका नाम *</label><input id="g_n" autocomplete="name" maxlength="60">
+<label id="g_lm">मोबाइल नंबर (WhatsApp) *</label><div class="pre"><span>+91</span><input id="g_m" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 अंक"></div>
+<label id="g_lc">शहर</label><input id="g_c" autocomplete="address-level2" maxlength="40">
+<div class="er" id="g_e"></div><button type="button" class="btn" id="g_go">✅ आगे बढ़ें</button>
+<small id="g_s">🔒 आपका नंबर सिर्फ़ SK Jewellers द्वारा रेट, ऑफ़र व आपकी रिक्वेस्ट की जानकारी के लिए इस्तेमाल होगा। किसी और को नहीं दिया जाता।</small></div></div>
+<div id="splash" style="display:none"><img src="icon-192.png" alt=""><b>SK JEWELLERS</b></div>
 
 <header id="hdr"><div class="wrap hb">
 <a class="lg" href="#top"><img id="logo" src="icon-192.png" alt="SK Jewellers" style="border-radius:50%"><span><b>SK JEWELLERS</b><small>SUVARNA KALA</small></span></a><b id="appTitle"></b>
@@ -261,6 +317,27 @@ body.app .wrap{padding:0 12px}
 <div id="thp"><b data-en="🎨 Choose theme">🎨 थीम चुनें</b><div id="thl"></div></div>
 <div class="tk"><div class="tr" id="tick"><span>📈 आज का सोना रेट लोड हो रहा है…</span></div></div>
 
+<section id="appHome" data-sec="apphome"><div class="wrap">
+<div class="ahHi"><img src="icon-192.png" alt=""><div><small>SUVARNA KALA JEWELLERS</small><b id="ahGreet">नमस्ते 🙏</b></div><span class="sp"></span><button type="button" class="ahIc" data-go="more:contact" aria-label="संपर्क">💬</button></div>
+<div class="ahRate" data-go="calc:gold"><div class="t"><span data-en="📈 Today's gold rate">📈 आज का सोना भाव</span><i id="ahTime"></i></div>
+<div class="b"><b id="ah24">—</b><small data-en="24K / 10 g">24K / 10 ग्राम</small></div>
+<div class="r"><div><small>22K /g</small><b id="ah22">—</b></div><div><small>18K /g</small><b id="ah18">—</b></div><div><small data-en="Silver /kg">चाँदी /kg</small><b id="ahAg">—</b></div></div></div>
+<div class="ahH" data-en="Quick actions">तुरंत करें</div>
+<div class="ahG">
+<button type="button" data-go="cat:catalog"><i>📖</i><span data-en="Catalogue">कैटलॉग</span></button>
+<button type="button" data-go="cat:shop"><i>🛍️</i><span data-en="Stock">स्टॉक</span></button>
+<button type="button" data-go="calc:gold"><i>🧮</i><span data-en="Price calc">भाव कैलकुलेटर</span></button>
+<button type="button" data-go="calc:xh"><i>♻️</i><span data-en="Old gold">पुराना सोना</span></button>
+<button type="button" data-go="plan:earn"><i>💰</i><span data-en="Earnings">कमाई</span></button>
+<button type="button" data-go="plan:video"><i>▶️</i><span data-en="Plan video">प्लान वीडियो</span></button>
+<button type="button" data-go="poster"><i>📸</i><span data-en="Status poster">Status पोस्टर</span></button>
+<button type="button" data-go="home:vIn"><i>🧾</i><span data-en="Verify bill">बिल जाँचें</span></button>
+</div>
+<div class="ahBan" data-go="poster"><div><b data-en="📸 Today's new status poster">📸 आज का नया Status पोस्टर</b><small data-en="Ready with your name — share on WhatsApp">आपके नाम के साथ तैयार — WhatsApp पर लगाएँ</small></div><span>›</span></div>
+<div class="ahH" data-en="Why SKJ">क्यों SKJ</div>
+<div class="ahW"><div><i>🏅</i><b>BIS HUID</b><small data-en="Hallmark">हॉलमार्क</small></div><div><i>🎟️</i><b>50%</b><small>Gold Coupon</small></div><div><i>🛡️</i><b>₹5 L</b><small data-en="Insurance*">बीमा*</small></div></div>
+<a class="ahDesk" href="app.html"><i>📋</i><div><b data-en="My Desk">मेरा डेस्क</b><small data-en="Leads · follow-ups · whiteboard">लीड · फॉलो-अप · व्हाइटबोर्ड</small></div><span>›</span></a>
+</div></section>
 <div class="hero" id="top" data-sec="top"><div class="bgi" id="heroBg"></div><canvas id="dust"></canvas>
 <div class="wrap">
 <div class="rv">
@@ -278,7 +355,7 @@ body.app .wrap{padding:0 12px}
 <div class="row"><span>18K (₹/g)</span><b id="r18">—</b></div>
 <div class="row"><span data-en="Silver 999 (₹/kg)">चाँदी 999 (₹/किलो)</span><b id="rag">—</b></div>
 <div class="row"><span data-en="10 grams 24K">10 ग्राम 24K</span><b id="r10">—</b></div>
-<button class="btn o sm" type="button" id="cardBtn" style="margin-top:12px;width:100%" data-en="📸 Today's rate card (WhatsApp Status)">📸 आज का रेट कार्ड (WhatsApp Status)</button>
+<button class="btn o sm" type="button" id="cardBtn" style="margin-top:12px;width:100%" data-en="📸 Today's status poster (new daily)">📸 आज का Status पोस्टर (रोज़ नया)</button>
 <a class="btn sm" href="#gold" style="margin-top:10px;width:100%" data-en="🧮 Price your jewellery">🧮 अपने गहने का दाम निकालें</a>
 </div>
 </div><div class="scr"></div></div>
@@ -410,7 +487,7 @@ body.app .wrap{padding:0 12px}
 </div>
 </div>
 <div class="card rv" style="margin-top:20px">
-<h3 class="gt" style="font-size:22px" data-en="♻️ Exchange your old gold">♻️ पुराना सोना बदलें</h3>
+<h3 class="gt" id="xh" style="font-size:22px" data-en="♻️ Exchange your old gold">♻️ पुराना सोना बदलें</h3>
 <p class="note" data-en="Find your old jewellery's value at today's rate and how much you pay for new jewellery.">अपने पुराने गहने की आज के रेट से कीमत और नया गहना लेने पर कितना देना होगा — खुद देखें।</p>
 <div class="g2" style="gap:0 14px"><div><label data-en="Old jewellery weight (g)">पुराने गहने का वज़न (ग्राम)</label><input id="xW" type="number" inputmode="decimal" value="10" step="0.01"></div>
 <div><label data-en="Purity (karat / touch)">शुद्धता (कैरेट / टच)</label><select id="xP"><option value="99.9">24K (99.9%)</option><option value="91.6" selected>22K (91.6%)</option><option value="83.3">20K (83.3%)</option><option value="75">18K (75%)</option><option value="58.5">14K (58.5%)</option><option value="c">दूसरा टच %…</option></select></div>
@@ -552,7 +629,7 @@ function g24(){if(LV.ig>0)return LV.ig*(1+N(RC.duty)/100)+N(RC.off)/(RC.offu=="1
 function ag(){if(LV.is>0)return LV.is*(1+N(RC.sduty)/100)+N(RC.soff)/(RC.soffu=="kg"?1000:1);return N(RC.sman)}
 function saveLV(){try{localStorage.setItem("skj_lv2",JSON.stringify({LV:LV,RC:RC}))}catch(e){}}
 function drawRates(){var g=g24(),s=ag(),pu=SITE.gold.pu;
-$("r24").textContent=g?inr(g):"—";$("r22").textContent=g?inr(g*N(pu["22"])/100):"—";$("r18").textContent=g?inr(g*N(pu["18"])/100):"—";$("rag").textContent=s?inr(s*1000):"—";$("r10").textContent=g?inr(g*10):"—";
+$("r24").textContent=g?inr(g):"—";$("r22").textContent=g?inr(g*N(pu["22"])/100):"—";$("r18").textContent=g?inr(g*N(pu["18"])/100):"—";$("rag").textContent=s?inr(s*1000):"—";$("r10").textContent=g?inr(g*10):"—";if(typeof ahDraw=="function")ahDraw();
 $("rtTime").textContent=LV.ts?("🟢 "+new Date(LV.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})):(RC.man?"🟠 "+tr("तय रेट"):"");
 var parts=['<span>📈 सोना 24K <b>'+(g?inr(g):"—")+'</b>/g</span>','<span>22K <b>'+(g?inr(g*N(pu["22"])/100):"—")+'</b>/g</span>','<span>18K <b>'+(g?inr(g*N(pu["18"])/100):"—")+'</b>/g</span>','<span>⚪ चाँदी <b>'+(s?inr(s*1000):"—")+'</b>/किलो</span>','<span>🏅 BIS HUID हॉलमार्क गोल्ड</span>','<span>🎟️ 50% Gold Coupon</span>','<span>🛡️ ₹5 लाख तक Accidental Insurance*</span>'];
 if(SITE.notice)parts.unshift('<span>📢 <b>'+esc(SITE.notice)+'</b></span>');$("tick").innerHTML=tr(parts.join(""));
@@ -644,7 +721,7 @@ $("gO0").textContent=inr(r,2);$("gO1").textContent=inr(g);$("gO1l").textContent=
 function drawVideo(){var u=String(SITE.video||"").trim();if(!u)return;var y=/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/.exec(u);
 if(y)$("vidBox").innerHTML='<iframe src="https://www.youtube.com/embed/'+y[1]+'?rel=0" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen title="SKJ Plan"></iframe>';
 else if(/^(https?:\/\/|[\w\-.\/]+\.mp4$)/.test(u)){var v=$("vidEl");if(v){v.querySelector("source").src=u;v.load()}}}
-$("shareSite").onclick=function(){var u=location.origin+location.pathname,t="स्वर्ण कला ज्वेलर्स – SKJ: लाइव गोल्ड रेट, कैलकुलेटर और प्लान";if(navigator.share)navigator.share({title:"SKJ",text:t,url:u}).catch(function(){});else open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank")};
+$("shareSite").onclick=function(){var u=location.origin+location.pathname.replace(/index\.html$/,"")+(ADV&&ADV.w?"?r="+(+String(ADV.w).slice(-10)).toString(36)+(/^[\x20-\x7e]{1,24}$/.test(ADV.n||"")?"&m="+encodeURIComponent(ADV.n):""):""),t="📲 *SK Jewellers ऐप*\n📈 लाइव गोल्ड रेट · 🧮 कैलकुलेटर · 📖 कैटलॉग\n👇 खोलें और इंस्टॉल करें";if(navigator.share)navigator.share({title:"SK Jewellers ऐप",text:t,url:u}).catch(function(){});else open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank")};
 
 /* ---------- contact / brand ---------- */
 function linkify(v){var t=String(v).trim(),s=esc(t);if(/^\+?[\d\s-]{10,15}$/.test(t))return'<a href="tel:'+t.replace(/[^\d+]/g,"")+'">'+s+'</a>';if(/^https?:\/\//.test(t))return'<a href="'+s+'" target="_blank" rel="noopener">'+s+'</a>';if(/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(t))return'<a href="mailto:'+s+'">'+s+'</a>';return s}
@@ -684,8 +761,8 @@ $("vGo").onclick=function(){runVerify($("vIn").value)};
 var qv=new URLSearchParams(location.search).get("v");if(qv){runVerify(qv);history.replaceState(null,"",location.pathname)}
 
 /* ---------- सलाहकार (मेंबर का शेयर लिंक) + WhatsApp पूछताछ ---------- */
-var ADV=null;(function(){var q=new URLSearchParams(location.search),n=q.get("m"),w=(q.get("w")||"").replace(/\D/g,"");
-if(n&&w.length>=10){ADV={n:n.slice(0,40),w:w.slice(-12),ts:Date.now()};try{localStorage.setItem("skj_adv",JSON.stringify(ADV))}catch(e){}q.delete("m");q.delete("w");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}
+var ADV=null;(function(){var q=new URLSearchParams(location.search),n=q.get("m"),w=(q.get("w")||"").replace(/\D/g,""),r=q.get("r");if(r&&/^[0-9a-z]{5,9}$/i.test(r)){var x=parseInt(r,36);if(x>=6e9&&x<1e10){w=String(x);n=n||"SKJ सलाहकार"}}
+if(n&&w.length>=10){q.delete("r");ADV={n:n.slice(0,40),w:w.slice(-12),ts:Date.now()};try{localStorage.setItem("skj_adv",JSON.stringify(ADV))}catch(e){}q.delete("m");q.delete("w");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}
 else{try{var c=JSON.parse(localStorage.getItem("skj_adv")||"null");if(c&&Date.now()-c.ts<90*864e5)ADV=c}catch(e){}}})();
 function adminWa(){var w=String(SITE.wa||"").replace(/\D/g,"");if(!w){var ph=PROF.find(function(x){return/whats|व्हाट्स|मोबाइल|फोन|phone|mobile/i.test(x.l)&&/\d{10}/.test(String(x.v).replace(/\D/g,""))});if(ph)w=String(ph.v).replace(/\D/g,"")}return w}
 function waTo(){var w=ADV?ADV.w:adminWa();if(w&&w.length==10)w="91"+w;return w}
@@ -810,7 +887,7 @@ var io2="IntersectionObserver" in window?new IntersectionObserver(function(es){i
 if(q>0)setTimeout(function(){if(window.appTab)appTab("cat");else $("catalog").scrollIntoView()},600)})();
 fbShow();
 /* ---------- 📱 मोबाइल पर ऐप जैसा, PC/टैब पर वेबसाइट जैसा ---------- */
-var TABS=[["home","🏠","होम","Home",["top","about","truth"]],["cat","📖","कैटलॉग","Catalog",["catalog","shop"]],["calc","🧮","कैलकुलेटर","Calculator",["gold"]],["plan","💰","प्लान","Plan",["plan","earn","video","team"]],["more","☰","और","More",["contact","appMore"]]];
+var TABS=[["home","🏠","होम","Home",["apphome","truth","about"]],["cat","📖","कैटलॉग","Catalog",["catalog","shop"]],["calc","🧮","कैलकुलेटर","Calculator",["gold"]],["plan","💰","प्लान","Plan",["plan","earn","video","team"]],["more","☰","और","More",["contact","appMore"]]];
 var CURTAB="home";
 function wantApp(){var v="";try{v=localStorage.getItem("skj_view")||""}catch(e){}if(v=="pc")return false;if(v=="app")return true;return innerWidth<=820||matchMedia("(display-mode: standalone)").matches}
 function drawTabs(){$("tabbar").innerHTML=TABS.map(function(t){return'<button type="button" data-tab="'+t[0]+'" class="'+(t[0]==CURTAB?"on":"")+'"><span>'+t[1]+'</span>'+(LANG=="en"?t[3]:t[2])+'</button>'}).join("")}
@@ -824,28 +901,83 @@ if(app){var h=(location.hash||"").slice(1);appTab(TABS.some(function(t){return t
 $("tabbar").onclick=function(e){var b=e.target.closest("[data-tab]");if(b)appTab(b.getAttribute("data-tab"))};
 addEventListener("popstate",function(e){if(document.body.classList.contains("app")){var id=(e.state&&e.state.tab)||(location.hash||"").slice(1)||"home";if(TABS.some(function(t){return t[0]==id}))appTab(id,true)}});
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||!document.body.classList.contains("app"))return;var id=a.getAttribute("href").slice(1),t=TABS.find(function(x){return x[4].indexOf(id)>=0});if(t){e.preventDefault();appTab(t[0]);setTimeout(function(){var el=document.getElementById(id);if(el&&id!=t[4][0])el.scrollIntoView()},80)}});
+/* ---------- पहली बार: नाम + मोबाइल रजिस्ट्रेशन ---------- */
+function visSave(me,first){if(!/^[6-9]\d{9}$/.test(me.m||""))return;var d=new Date().toISOString().slice(0,10);if(!first&&me.ld==d&&!me.pend)return;
+fb().then(function(){var o={name:String(me.n||"").slice(0,60),mobile:me.m,city:String(me.c||"").slice(0,40),last:Date.now()};if(first||me.pend){o.ts=me.ts||Date.now();o.ref=ADV?{n:ADV.n,w:ADV.w}:null}
+return C.Fs.setDoc(C.Fs.doc(C.db,"visitors",me.m),o,{merge:true})}).then(function(){me.ld=d;delete me.pend;try{localStorage.setItem("skj_me",JSON.stringify(me))}catch(e){}}).catch(function(){})}
+(function(){var me={};try{me=JSON.parse(localStorage.getItem("skj_me")||"{}")}catch(e){}
+var bot=/bot|crawl|spider|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
+if(me.m&&/^[6-9]\d{9}$/.test(String(me.m).replace(/\D/g,"").slice(-10))&&me.reg){visSave(me,false);return}
+if(bot)return;
+var G=$("gate");G.classList.add("on");document.body.classList.add("gated");$("g_n").value=me.n||"";$("g_m").value=String(me.m||"").replace(/\D/g,"").slice(-10);$("g_c").value=me.c||"";
+function gl(){var e=LANG=="en";$("gLang").textContent=e?"हिं":"EN";$("g_t").textContent=e?"Welcome to SK Jewellers 🙏":"SK Jewellers में स्वागत है 🙏";$("g_p").textContent=e?"Only the first time — enter your name and mobile. Next time the site opens directly. No password.":"पहली बार सिर्फ़ नाम और मोबाइल नंबर भरें — अगली बार से वेबसाइट सीधे खुलेगी। कोई पासवर्ड नहीं।";
+$("g_ln").textContent=e?"Your name *":"आपका नाम *";$("g_lm").textContent=e?"Mobile number (WhatsApp) *":"मोबाइल नंबर (WhatsApp) *";$("g_lc").textContent=e?"City":"शहर";$("g_go").textContent=e?"✅ Continue":"✅ आगे बढ़ें";
+$("g_s").textContent=e?"🔒 Your number is used only by SK Jewellers for rates, offers and your requests. Never shared.":"🔒 आपका नंबर सिर्फ़ SK Jewellers द्वारा रेट, ऑफ़र व आपकी रिक्वेस्ट की जानकारी के लिए इस्तेमाल होगा। किसी और को नहीं दिया जाता।"}
+gl();$("gLang").onclick=function(){$("langBtn").click();gl()};
+$("g_m").oninput=function(){this.value=this.value.replace(/\D/g,"").slice(0,10)};
+$("g_go").onclick=function(){var n=$("g_n").value.trim(),m=$("g_m").value.replace(/\D/g,""),c=$("g_c").value.trim(),e=LANG=="en";
+if(n.length<2){$("g_e").textContent=e?"Please enter your name":"कृपया अपना नाम लिखें";$("g_n").focus();return}
+if(!/^[6-9]\d{9}$/.test(m)||/^(\d)\1{9}$/.test(m)||m=="9876543210"||m=="1234567890"){$("g_e").textContent=e?"Enter a correct 10-digit mobile number":"सही 10 अंकों का मोबाइल नंबर लिखें";$("g_m").focus();return}
+var me2=Object.assign({},me,{n:n,m:m,c:c,reg:1,ts:Date.now(),pend:1});try{localStorage.setItem("skj_me",JSON.stringify(me2))}catch(x){}
+visSave(me2,true);G.classList.remove("on");document.body.classList.remove("gated");toast((e?"Welcome, ":"स्वागत है, ")+n+" 🙏")}})();
+/* ---------- ऐप होम ---------- */
+function ahDraw(){if(!$("ah24"))return;var g=g24(),s=ag(),pu=SITE.gold.pu;$("ah24").textContent=g?"₹"+Math.round(g*10).toLocaleString("en-IN"):"—";$("ah22").textContent=g?"₹"+Math.round(g*N(pu["22"])/100).toLocaleString("en-IN"):"—";$("ah18").textContent=g?"₹"+Math.round(g*N(pu["18"])/100).toLocaleString("en-IN"):"—";$("ahAg").textContent=s?"₹"+Math.round(s*1000).toLocaleString("en-IN"):"—";
+$("ahTime").textContent=LV.ts?"🟢 Live "+new Date(LV.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"}):"";var h=new Date().getHours();$("ahGreet").textContent=(LANG=="en"?(h<12?"Good morning":h<17?"Good afternoon":"Good evening"):(h<12?"सुप्रभात":h<17?"नमस्ते":"शुभ संध्या"))+(ADV?" · "+ADV.n:"")+" 🙏"}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(!b)return;var v=b.getAttribute("data-go");if(v=="poster"){rateCard();return}var p=v.split(":");if(document.body.classList.contains("app"))appTab(p[0]);setTimeout(function(){var el=$(p[1]);if(el){el.scrollIntoView({block:p[1]=="vIn"||p[1]=="xh"?"center":"start"});if(p[1]=="vIn")el.focus()}},90)});
+setInterval(ahDraw,5000);
+if(matchMedia("(display-mode: standalone)").matches&&!sessionStorage.getItem("skj_sp")){try{sessionStorage.setItem("skj_sp",1)}catch(e){}var sp=$("splash");sp.style.display="flex";setTimeout(function(){sp.style.opacity=0;setTimeout(function(){sp.remove()},450)},900)}
 function toggleView(){var app=document.body.classList.contains("app");try{localStorage.setItem("skj_view",app?"pc":"app")}catch(e){}setMode();toast(app?L("PC व्यू चालू","PC view on"):L("ऐप व्यू चालू","App view on"))}
 $("viewBtn").onclick=toggleView;$("viewBtn2").onclick=toggleView;
 addEventListener("resize",function(){var v="";try{v=localStorage.getItem("skj_view")||""}catch(e){}if(!v){clearTimeout(setMode.t);setMode.t=setTimeout(setMode,250)}});
-/* ---------- WhatsApp Status रेट कार्ड ---------- */
-function rateCard(){var g=g24(),s=ag(),pu=SITE.gold.pu;if(!g){toast(L("रेट अभी लोड नहीं हुआ — थोड़ी देर बाद","Rate not loaded yet"));return}
-var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d"),lg=new Image();
-function draw(){var gr=x.createLinearGradient(0,0,0,1920);gr.addColorStop(0,"#1a1206");gr.addColorStop(.5,"#0b0907");gr.addColorStop(1,"#241806");x.fillStyle=gr;x.fillRect(0,0,1080,1920);
-x.strokeStyle="#b8862b";x.lineWidth=6;x.strokeRect(30,30,1020,1860);x.strokeStyle="rgba(232,189,82,.35)";x.lineWidth=2;x.strokeRect(48,48,984,1824);
-if(lg.complete&&lg.naturalWidth){var h=260,w=lg.naturalWidth*h/lg.naturalHeight;x.drawImage(lg,540-w/2,110,w,h)}
-x.textAlign="center";x.fillStyle="#e8bd52";x.font="800 54px Poppins, sans-serif";x.fillText("SUVARNA KALA JEWELLERS",540,450);
-x.fillStyle="#fff0b8";x.font="64px 'Tiro Devanagari Hindi', serif";x.fillText("आज का सोने-चाँदी का भाव",540,560);
-x.fillStyle="#cdbb92";x.font="40px Poppins, sans-serif";x.fillText(new Date().toLocaleDateString("hi-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),540,630);
-var rows=[["सोना 24K (999)",g*10,"10 ग्राम"],["सोना 22K",g*N(pu["22"])/100*10,"10 ग्राम"],["सोना 18K",g*N(pu["18"])/100*10,"10 ग्राम"],["चाँदी 999",s*1000,"1 किलो"]];
-rows.forEach(function(r,i){var y=720+i*200;var bg=x.createLinearGradient(90,y,990,y+170);bg.addColorStop(0,"#2c2010");bg.addColorStop(1,"#17110a");x.fillStyle=bg;x.beginPath();if(x.roundRect)x.roundRect(90,y,900,170,30);else x.rect(90,y,900,170);x.fill();x.strokeStyle="#b8862b";x.lineWidth=3;x.stroke();
+/* ---------- 📸 रोज़ का नया Status पोस्टर (4 डिज़ाइन, हर दिन बदलता है) ---------- */
+var PT=[["rate","📈 आज का भाव","📈 Today's rate"],["item","💍 आज का डिज़ाइन","💍 Design of the day"],["trust","🏅 हॉलमार्क भरोसा","🏅 Hallmark trust"],["opp","✨ अवसर","✨ Opportunity"]];
+function dayNo(){var d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
+function rr(x,X,Y,W,H,R){x.beginPath();if(x.roundRect)x.roundRect(X,Y,W,H,R);else x.rect(X,Y,W,H)}
+function wrapT(x,t,X,Y,maxW,lh){var w=String(t).split(" "),line="",y=Y;w.forEach(function(s){var tt=line?line+" "+s:s;if(x.measureText(tt).width>maxW&&line){x.fillText(line,X,y);line=s;y+=lh}else line=tt});if(line)x.fillText(line,X,y);return y}
+function pickItem(cb){fbLoad();var t=0,iv=setInterval(function(){if(CB.h&&CB.url.filter(Boolean).length>3||++t>40){clearInterval(iv);if(!CB.h){cb(null);return}
+var pages=Object.keys(CB.h.items).filter(function(p){return CB.h.items[p].b.length&&CB.url[p-1]}),dn=dayNo();if(!pages.length){cb(null);return}
+var pg=+pages[dn%pages.length],it=CB.h.items[pg],b=it.b[(dn*7)%it.b.length],im=new Image();im.onload=function(){cb({im:im,b:b,pg:pg,cat:b[4]})};im.onerror=function(){cb(null)};im.src=CB.url[pg-1]}},300)}
+function posterMake(type){var g=g24(),s=ag(),pu=SITE.gold.pu;if(!g&&type!="trust"){toast(L("रेट अभी लोड नहीं हुआ — थोड़ी देर बाद","Rate not loaded yet"));return}
+type=type||PT[dayNo()%PT.length][0];var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d"),lg=new Image(),item=null;
+function frame(){var gr=x.createLinearGradient(0,0,0,1920);gr.addColorStop(0,"#1a1206");gr.addColorStop(.5,"#0b0907");gr.addColorStop(1,"#241806");x.fillStyle=gr;x.fillRect(0,0,1080,1920);
+x.strokeStyle="#b8862b";x.lineWidth=6;x.strokeRect(30,30,1020,1860);x.strokeStyle="rgba(232,189,82,.35)";x.lineWidth=2;x.strokeRect(48,48,984,1824);x.textAlign="center"}
+function logo(y,h){if(lg.complete&&lg.naturalWidth){x.save();x.beginPath();x.arc(540,y+h/2,h/2,0,7);x.clip();x.drawImage(lg,540-h/2,y,h,h);x.restore();x.beginPath();x.arc(540,y+h/2,h/2+4,0,7);x.strokeStyle="#e8bd52";x.lineWidth=8;x.stroke()}x.textAlign="center";x.fillStyle="#e8bd52";x.font="700 "+Math.round(h/6+20)+"px Poppins, sans-serif";x.fillText("SK JEWELLERS",540,y+h+Math.round(h/6+20)+20)}
+function foot(){var who=ADV?ADV.n+"  📞 "+ADV.w.slice(-10):(SITE.phone||"www.skjewellerspvtltd.com");x.textAlign="center";x.fillStyle="#e8bd52";x.font="700 50px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.fillText(who,540,1700);
+x.fillStyle="#cdbb92";x.font="30px Poppins, sans-serif";x.fillText(location.host+location.pathname.replace(/[^\/]*$/,""),540,1760)}
+function draw(){frame();
+if(type=="rate"){logo(80,250);x.fillStyle="#fff0b8";x.font="64px 'Tiro Devanagari Hindi', serif";x.fillText("आज का सोने-चाँदी का भाव",540,520);
+x.fillStyle="#cdbb92";x.font="40px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.fillText(new Date().toLocaleDateString("hi-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),540,590);
+[["सोना 24K (999)",g*10,"10 ग्राम"],["सोना 22K",g*N(pu["22"])/100*10,"10 ग्राम"],["सोना 18K",g*N(pu["18"])/100*10,"10 ग्राम"],["चाँदी 999",s*1000,"1 किलो"]].forEach(function(r,i){var y=660+i*200,bg=x.createLinearGradient(90,y,990,y+170);bg.addColorStop(0,"#2c2010");bg.addColorStop(1,"#17110a");x.fillStyle=bg;rr(x,90,y,900,170,30);x.fill();x.strokeStyle="#b8862b";x.lineWidth=3;x.stroke();
 x.textAlign="left";x.fillStyle="#fff0b8";x.font="52px 'Tiro Devanagari Hindi', serif";x.fillText(r[0],130,y+80);x.fillStyle="#b3a27c";x.font="34px 'Tiro Devanagari Hindi', serif";x.fillText(r[2],130,y+132);
 x.textAlign="right";x.fillStyle="#e8bd52";x.font="800 64px Poppins, sans-serif";x.fillText(r[1]?"₹"+Math.round(r[1]).toLocaleString("en-IN"):"—",950,y+108)});
-x.textAlign="center";x.fillStyle="#fff0b8";x.font="40px 'Tiro Devanagari Hindi', serif";x.fillText("🏅 BIS HUID हॉलमार्क  •  🎟️ 50% Gold Coupon",540,1560);
-var who=ADV?ADV.n+"  📞 "+ADV.w.slice(-10):(SITE.phone||"www.skjewellerspvtltd.com");x.fillStyle="#e8bd52";x.font="700 50px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.fillText(who,540,1680);
-x.fillStyle="#9a8a66";x.font="28px 'Tiro Devanagari Hindi', serif";x.fillText("* अनुमानित रेट; GST व मेकिंग अलग। शोरूम में पुष्टि करें।",540,1790);
-c.toBlob(function(b){var u=URL.createObjectURL(b);$("cardC").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b class="gt" style="font-size:18px">📸 '+L("आज का रेट कार्ड","Today's rate card")+'</b><button class="btn o sm" data-close type="button">✕</button></div><img src="'+u+'" style="width:100%;max-height:60vh;object-fit:contain;border-radius:12px"><div class="cta" style="justify-content:center"><button class="btn" id="cdSh" type="button">📤 '+L("WhatsApp / शेयर","Share")+'</button><a class="btn o" href="'+u+'" download="SKJ_rate_'+new Date().toISOString().slice(0,10)+'.png">⬇ '+L("डाउनलोड","Download")+'</a></div><p class="note">'+L("डाउनलोड करके WhatsApp Status पर लगाएँ।","Download and post as WhatsApp Status.")+'</p>';openOv("ovCard");
-$("cdSh").onclick=function(){var f=new File([b],"SKJ_rate.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"आज का सोने-चाँदी का भाव — SK Jewellers\n"+location.origin+location.pathname.replace(/[^\/]*$/,"")}).catch(function(){});else toast(L("डाउनलोड करके शेयर करें","Download and share"))}},"image/png")}
-lg.onload=lg.onerror=function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(draw)};lg.src="logo.png"}
+x.textAlign="center";x.fillStyle="#fff0b8";x.font="38px 'Tiro Devanagari Hindi', serif";x.fillText("🏅 BIS HUID हॉलमार्क  •  🎟️ 50% Gold Coupon",540,1530);
+x.fillStyle="#9a8a66";x.font="28px 'Tiro Devanagari Hindi', serif";x.fillText("* अनुमानित रेट; GST व मेकिंग अलग। शोरूम में पुष्टि करें।",540,1600)}
+else if(type=="item"&&item){logo(70,170);x.fillStyle="#e8bd52";x.font="70px 'Tiro Devanagari Hindi', serif";x.fillText("आज का डिज़ाइन",540,400);
+var W=item.im.naturalWidth,H=item.im.naturalHeight,b=item.b,p=.015,sx=Math.max(0,(b[0]-p))*W,sy=Math.max(0,(b[1]-p))*H,sw=Math.min(1,b[2]+p*2)*W,sh=Math.min(1,b[3]+p*2)*H,k=Math.min(860/sw,780/sh);
+x.fillStyle="#fff";rr(x,90,450,900,840,36);x.fill();x.save();rr(x,90,450,900,840,36);x.clip();x.drawImage(item.im,sx,sy,sw,sh,540-sw*k/2,870-sh*k/2,sw*k,sh*k);x.restore();x.strokeStyle="#e8bd52";x.lineWidth=5;rr(x,90,450,900,840,36);x.stroke();
+var ws=DZW[item.cat]||[4],w=ws[0],pr=itemPrice({net:w,purity:"22K",metal:"gold"});
+x.fillStyle="#fff0b8";x.font="54px 'Tiro Devanagari Hindi', serif";x.fillText(item.cat+" · P"+item.pg,540,1380);
+x.fillStyle="#e8bd52";x.font="800 60px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.fillText(w+" ग्राम से · 22K ≈ ₹"+(pr?Math.round(pr).toLocaleString("en-IN"):"—")+" से",540,1470);
+x.fillStyle="#cdbb92";x.font="36px 'Tiro Devanagari Hindi', serif";x.fillText("आपके वज़न में ऑर्डर पर बनवाएँ • BIS HUID हॉलमार्क",540,1550);
+x.fillStyle="#9a8a66";x.font="28px 'Tiro Devanagari Hindi', serif";x.fillText("* अनुमानित दाम: आज का रेट + मेकिंग + GST; अंतिम दाम बिल अनुसार।",540,1610)}
+else if(type=="trust"){logo(100,320);x.fillStyle="#e8bd52";x.font="78px 'Tiro Devanagari Hindi', serif";x.fillText("जितना लिखा, उतना शुद्ध",540,650);
+[["🏅","BIS हॉलमार्क — हर गहने पर"],["🔢","6 अंकों का HUID — BIS CARE ऐप पर खुद जाँचें"],["🧾","हर बिल ऑनलाइन QR से सत्यापित"],["🛡️","₹5 लाख तक Accidental Insurance*"]].forEach(function(r,i){var y=740+i*190;x.fillStyle="#1d150a";rr(x,90,y,900,160,30);x.fill();x.strokeStyle="#b8862b";x.lineWidth=3;x.stroke();
+x.textAlign="left";x.font="70px sans-serif";x.fillText(r[0],125,y+105);x.fillStyle="#fff0b8";x.font="44px 'Tiro Devanagari Hindi', serif";wrapT(x,r[1],230,y+72,720,52)});
+x.textAlign="center";x.fillStyle="#9a8a66";x.font="28px 'Tiro Devanagari Hindi', serif";x.fillText("* पॉलिसी की शर्तों के अनुसार",540,1560)}
+else{logo(90,300);x.fillStyle="#e8bd52";x.font="74px 'Tiro Devanagari Hindi', serif";x.fillText("सोना भी + अवसर भी",540,560);
+[["💛","शुद्ध हॉलमार्क गोल्ड पैकेज — 1.5g से"],["🎟️","50% Gold Coupon — अगली खरीद पर"],["🛡️","₹5 लाख तक Accidental Insurance*"],["🤝","टीम बनाएँ, बिक्री पर कमाएँ"]].forEach(function(r,i){var y=650+i*190;x.fillStyle="#1d150a";rr(x,90,y,900,160,30);x.fill();x.strokeStyle="#b8862b";x.lineWidth=3;x.stroke();
+x.textAlign="left";x.font="70px sans-serif";x.fillText(r[0],125,y+105);x.fillStyle="#fff0b8";x.font="44px 'Tiro Devanagari Hindi', serif";wrapT(x,r[1],230,y+72,720,52)});
+x.textAlign="center";x.fillStyle="#cdbb92";x.font="38px 'Tiro Devanagari Hindi', serif";x.fillText("जानकारी के लिए संपर्क करें 👇",540,1500);
+x.fillStyle="#9a8a66";x.font="26px 'Tiro Devanagari Hindi', serif";x.fillText("* आय केवल वास्तविक बिक्री (BV) पर, कोई गारंटी नहीं; नियम व शर्तें लागू।",540,1580)}
+foot();
+c.toBlob(function(bl){var u=URL.createObjectURL(bl);$("cardC").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b class="gt" style="font-size:18px">📸 '+L("आज का Status पोस्टर","Today's status poster")+'</b><button class="btn o sm" data-close type="button">✕</button></div>'+
+'<div class="wch" style="justify-content:center;margin-bottom:8px">'+PT.map(function(t){return'<button type="button" data-pt="'+t[0]+'" class="'+(t[0]==type?"on":"")+'">'+(LANG=="en"?t[2]:t[1])+'</button>'}).join("")+'</div>'+
+'<img src="'+u+'" style="width:100%;max-height:56vh;object-fit:contain;border-radius:12px"><div class="cta" style="justify-content:center"><button class="btn" id="cdSh" type="button">📤 '+L("WhatsApp / शेयर","Share")+'</button><a class="btn o" href="'+u+'" download="SKJ_'+type+'_'+new Date().toISOString().slice(0,10)+'.png">⬇ '+L("डाउनलोड","Download")+'</a></div><p class="note">'+L("हर दिन नया डिज़ाइन अपने-आप आता है। डाउनलोड करके WhatsApp Status पर लगाएँ।","A new design every day. Download and post as WhatsApp Status.")+'</p>';openOv("ovCard");
+$("cdSh").onclick=function(){var f=new File([bl],"SKJ_status.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"SK Jewellers — "+location.origin+location.pathname.replace(/[^\/]*$/,"")}).catch(function(){});else toast(L("डाउनलोड करके शेयर करें","Download and share"))};
+$$("[data-pt]",$("cardC")).forEach(function(b){b.onclick=function(){posterMake(b.getAttribute("data-pt"))}})},"image/png")}
+var go=function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){if(type=="item")pickItem(function(it){item=it;if(!it){type="rate";if(!g){toast(L("थोड़ी देर बाद","Try again"));return}}draw()});else draw()})};
+lg.onload=lg.onerror=go;lg.src="icon-512.png"}
+function rateCard(){posterMake()}
 $("cardBtn").onclick=rateCard;
 if(new URLSearchParams(location.search).get("card"))setTimeout(function(){var t=0,iv=setInterval(function(){if(g24()||++t>20){clearInterval(iv);rateCard()}},500)},800);
 /* ---------- पुराना सोना बदलें ---------- */
