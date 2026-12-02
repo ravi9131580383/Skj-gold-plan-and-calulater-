@@ -153,13 +153,14 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px
 .stage.web.full .app{min-height:calc(100vh - 46px)}
 .stage.web.full .shell{min-height:calc(100vh - 46px)}
 .stage.web.full .main{height:auto}
-.stage.web .card svg{max-height:190px}
 body.fs .demo{display:none}
 body.fs .dtag{display:inline-block}
 body.fs .stage.mob .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
 body.fs .stage.mob .tabbar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 .stage.web .dtag{display:inline-block}
 @media(max-width:700px){.stage.mob .frame{max-width:none}}
+@media print{body.prt *{visibility:hidden!important}body.prt #stmtP,body.prt #stmtP *{visibility:visible!important}body.prt #stmtP{position:fixed;left:0;top:0;width:100%;border:0}body.prt .tw{overflow:visible}}
+.stage.web .card svg{max-height:190px}
 </style>
 </head>
 <body>
@@ -321,8 +322,55 @@ V.biz=function(){var W=ME.W;return'<div class="card"><h3>⚖️ मैचिं�
  '<div class="card"><h3>🏆 टीम बिल्डिंग बोनस — कैसे बनता है</h3><div class="tw"><table><tr><th>पीढ़ी</th><th>लोग</th><th>उनकी कुल इनकम</th><th>%</th><th>आपका बोनस</th></tr>'+[0,1,2].map(function(g){var inc=W.reduce(function(t,w){return t+w.tbp[g]},0);return'<tr><td>'+(g+1)+(g?"री":"ली")+' पीढ़ी</td><td>'+gens(ME,g+1).length+'</td><td>'+inr(inc)+'</td><td>'+PLAN.tb[g]+'%</td><td><b>'+inr(inc*PLAN.tb[g]/100)+'</b></td></tr>'}).join("")+'</table></div>'+
  '<div class="ex" style="margin-top:10px">उदाहरण: <b>रविंद्र माथुर</b> ने <b>सरिता</b> को जोड़ा (1ली पीढ़ी)। सरिता की इनकम ₹10,000 → रविंद्र को '+PLAN.tb[0]+'% = <b>'+inr(10000*PLAN.tb[0]/100)+'</b>।<br>सरिता ने <b>अंश</b> को जोड़ा। अंश की इनकम ₹10,000 → सरिता को '+PLAN.tb[0]+'% = <b>'+inr(10000*PLAN.tb[0]/100)+'</b>, रविंद्र को (2री पीढ़ी) '+PLAN.tb[1]+'% = <b>'+inr(10000*PLAN.tb[1]/100)+'</b>।<br><span class="note">टीम बोनस नीचे वालों की कूपन + लेवल + मैचिंग इनकम पर गिना गया है।</span></div></div>'+
  '<div class="card"><h3>📦 पैकेज और BV</h3><div class="grid g4">'+PLAN.pk.map(function(p,i){var a=sub(0).filter(function(m){return m!==ME&&m.pk==i});return'<div class="kpi"><small>'+p[0]+' ग्राम = BV '+bvf(p[1])+'</small><b>'+a.length+' लोग</b><i>'+bvf(a.length*p[1])+'</i></div>'}).join("")+'</div></div>'};
+/* ---------- 📄 इनकम स्टेटमेंट ---------- */
+var STM={who:0,t:"m",v:""};
+function periods(m,t){var o=[];if(t=="w")m.W.slice().reverse().forEach(function(w){o.push([String(w.w),dt(w.st)+" – "+dt(w.en)+" "+w.en.getFullYear()])});
+ else if(t=="m")Object.keys(months(m)).reverse().forEach(function(k){o.push([k,new Date(k+"-01").toLocaleDateString("hi-IN",{month:"long",year:"numeric"})])});
+ else if(t=="y"){var ys={};m.W.forEach(function(w){var y=w.en.getMonth()>=3?w.en.getFullYear():w.en.getFullYear()-1;ys[y]=1});Object.keys(ys).reverse().forEach(function(y){o.push([y,"वित्त वर्ष "+y+"-"+String(+y+1).slice(-2)+" (अप्रैल–मार्च)"])})}
+ else o.push(["all","शुरू से अब तक"]);return o}
+function stmtRows(m,t,v){return m.W.filter(function(w){if(t=="w")return String(w.w)==v;if(t=="m")return(w.en.getFullYear()+"-"+("0"+(w.en.getMonth()+1)).slice(-2))==v;if(t=="y"){var y=w.en.getMonth()>=3?w.en.getFullYear():w.en.getFullYear()-1;return String(y)==v}return true})}
+function stmtCard(){var m=M[STM.who]||ME,ps=periods(m,STM.t);if(!ps.some(function(p){return p[0]==STM.v}))STM.v=ps[0]?ps[0][0]:"";var o=function(v,t,c){return'<option value="'+v+'"'+(String(c)==String(v)?" selected":"")+'>'+t+'</option>'};
+ return'<div class="card"><h3>📄 इनकम स्टेटमेंट <span class="note">डाउनलोड / शेयर</span></h3><div class="grid g3" style="gap:0 10px">'+
+ '<div><label>किसका</label><select data-s="who">'+[ME].concat(sub(ME.i).filter(function(x){return x!==ME})).map(function(x){return o(x.i,(x===ME?"मेरा — ":"")+x.n+" · "+x.id,STM.who)}).join("")+'</select></div>'+
+ '<div><label>अवधि</label><select data-s="t">'+o("w","हफ़्तेवार",STM.t)+o("m","महीनेवार",STM.t)+o("y","सालाना (वित्त वर्ष)",STM.t)+o("all","कुल (शुरू से)",STM.t)+'</select></div>'+
+ '<div><label>कौन-सा</label><select data-s="v">'+ps.map(function(p){return o(p[0],p[1],STM.v)}).join("")+'</select></div></div><button class="btn w" data-stm>📄 स्टेटमेंट देखें</button></div>'}
+function stmtHTML(m,t,v){var R=stmtRows(m,t,v),T={};["c","l","mi","tb","gross","tds","adm","net"].forEach(function(k){T[k]=R.reduce(function(a,w){return a+w[k]},0)});var pl=(periods(m,t).find(function(p){return p[0]==v})||["",""])[1];
+ return'<div id="stmtP" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:12px"><div style="display:flex;gap:10px;align-items:center;border-bottom:2px solid #0284c7;padding-bottom:8px"><img src="skj-192.png" style="width:44px;height:44px;border-radius:50%" onerror="this.remove()"><div style="flex:1"><b style="font-size:14px;color:#075985">SUVARNA KALA JEWELLERS PVT. LTD.</b><div class="note">इनकम स्टेटमेंट · '+({w:"हफ़्तेवार",m:"महीनेवार",y:"सालाना",all:"कुल"})[t]+'</div></div><div style="text-align:right;font-size:11px">बना: '+new Date().toLocaleDateString("hi-IN")+'</div></div>'+
+ '<div class="prof" style="margin:10px 0;grid-template-columns:1fr 1fr"><div><small>मेंबर</small><b>'+m.n+'</b></div><div><small>ID</small><b>'+m.id+'</b></div><div><small>पैकेज</small><b>'+PLAN.pk[m.pk][0]+' ग्राम · BV '+bvf(m.bv)+'</b></div><div><small>अवधि</small><b>'+pl+'</b></div></div>'+
+ '<div class="tw"><table><tr><th>हफ़्ता</th><th>कूपन</th><th>लेवल</th><th>मैचिंग</th><th>टीम बोनस</th><th>कुल</th><th>TDS</th><th>एडमिन</th><th>Net</th></tr>'+(R.length?R.map(function(w){return'<tr><td>'+dt(w.st)+'–'+dt(w.en)+'</td><td>'+inr(w.c)+'</td><td>'+inr(w.l)+'</td><td>'+inr(w.mi)+'</td><td>'+inr(w.tb)+'</td><td>'+inr(w.gross)+'</td><td>'+inr(w.tds)+'</td><td>'+inr(w.adm)+'</td><td><b>'+inr(w.net)+'</b></td></tr>'}).join(""):'<tr><td colspan="9" style="text-align:center">इस अवधि में कोई इनकम नहीं</td></tr>')+
+ '<tr style="background:#e8f4fd;font-weight:700"><td>कुल</td><td>'+inr(T.c)+'</td><td>'+inr(T.l)+'</td><td>'+inr(T.mi)+'</td><td>'+inr(T.tb)+'</td><td>'+inr(T.gross)+'</td><td>'+inr(T.tds)+'</td><td>'+inr(T.adm)+'</td><td>'+inr(T.net)+'</td></tr></table></div>'+
+ '<div class="grid g3" style="margin-top:10px"><div class="kpi"><small>कुल इनकम (Gross)</small><b>'+inr(T.gross)+'</b></div><div class="kpi"><small>कटौती (TDS '+PLAN.tds+'% + एडमिन '+PLAN.adm+'%)</small><b>'+inr(T.tds+T.adm)+'</b></div><div class="kpi" style="background:#e8f4fd"><small>कुल मिला (Net)</small><b>'+inr(T.net)+'</b></div></div>'+
+ '<p class="note" style="margin:8px 0 0;text-align:center">डेमो स्टेटमेंट — काल्पनिक आँकड़े · SK Jewellers</p></div>'}
+function stmtOpen(){var m=M[STM.who]||ME,s=document.createElement("div");s.className="sheet";s.innerHTML='<div class="in" style="max-width:720px"><div class="hd"><b>📄 इनकम स्टेटमेंट</b><button class="btn o sm" data-x>✕</button></div>'+stmtHTML(m,STM.t,STM.v)+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn sm" data-sh>📤 WhatsApp / शेयर (फ़ोटो)</button><button class="btn o sm" data-img>🖼️ फ़ोटो डाउनलोड</button><button class="btn o sm" data-pdf>📕 PDF</button><button class="btn o sm" data-csv>📊 Excel (CSV)</button></div></div>';
+ $("app").appendChild(s);s.onclick=function(e){if(e.target===s||e.target.closest("[data-x]")){s.remove();return}
+  if(e.target.closest("[data-pdf]")){document.body.classList.add("prt");window.print();setTimeout(function(){document.body.classList.remove("prt")},500)}
+  if(e.target.closest("[data-csv]"))stmtCSV(m);
+  if(e.target.closest("[data-img]"))stmtPNG(m,function(b){dlBlob(b,fname(m)+".png")});
+  if(e.target.closest("[data-sh]"))stmtPNG(m,function(b){var f=new File([b],fname(m)+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"इनकम स्टेटमेंट",text:m.n+" ("+m.id+") — SK Jewellers इनकम स्टेटमेंट"}).catch(function(){});else{dlBlob(b,fname(m)+".png");toast("फ़ोटो डाउनलोड हुई — WhatsApp में भेजें")}})}}
+function fname(m){return"SKJ_Statement_"+m.id+"_"+STM.t+"_"+STM.v}
+function dlBlob(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},300)}
+function stmtCSV(m){var R=stmtRows(m,STM.t,STM.v),h=[["SK Jewellers इनकम स्टेटमेंट"],["मेंबर",m.n,m.id],["अवधि",(periods(m,STM.t).find(function(p){return p[0]==STM.v})||["",""])[1]],[],["हफ़्ता","कूपन","लेवल","मैचिंग","टीम बोनस","कुल","TDS","एडमिन","Net"]];
+ R.forEach(function(w){h.push([dt(w.st)+"-"+dt(w.en),w.c,w.l,w.mi,w.tb,w.gross,w.tds,w.adm,w.net].map(function(x){return typeof x=="number"?Math.round(x):x}))});
+ dlBlob(new Blob(["﻿"+h.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")],{type:"text/csv"}),fname(m)+".csv")}
+function stmtPNG(m,cb){var R=stmtRows(m,STM.t,STM.v),T={};["c","l","mi","tb","gross","tds","adm","net"].forEach(function(k){T[k]=R.reduce(function(a,w){return a+w[k]},0)});
+ var W=1080,rh=46,H=560+(R.length+1)*rh+190,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),F="Poppins, Hind, sans-serif";
+ x.fillStyle="#f2f7fc";x.fillRect(0,0,W,H);x.fillStyle="#fff";x.fillRect(30,30,W-60,H-60);var g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,"#0ea5e9");g.addColorStop(1,"#075985");x.fillStyle=g;x.fillRect(30,30,W-60,150);
+ var lg=new Image();lg.onload=lg.onerror=function(){if(lg.naturalWidth){x.save();x.beginPath();x.arc(120,105,48,0,7);x.clip();x.drawImage(lg,72,57,96,96);x.restore()}
+  x.fillStyle="#fff";x.font="800 34px "+F;x.fillText("SUVARNA KALA JEWELLERS",190,95);x.font="500 26px "+F;x.fillText("इनकम स्टेटमेंट · "+({w:"हफ़्तेवार",m:"महीनेवार",y:"सालाना",all:"कुल"})[STM.t],190,138);
+  x.fillStyle="#0f1e33";x.font="700 30px "+F;x.fillText(m.n+"  ·  "+m.id,70,240);x.font="400 24px "+F;x.fillStyle="#5a6b82";
+  x.fillText("पैकेज: "+PLAN.pk[m.pk][0]+" ग्राम (BV "+bvf(m.bv)+")",70,282);x.fillText("अवधि: "+(periods(m,STM.t).find(function(p){return p[0]==STM.v})||["",""])[1],70,318);x.fillText("बना: "+new Date().toLocaleDateString("hi-IN"),W-330,282);
+  var cols=[["हफ़्ता",64],["कूपन",385],["लेवल",500],["मैचिंग",615],["टीम",725],["कटौती",850],["Net",1005]],y=380;
+  x.fillStyle="#e8f4fd";x.fillRect(50,y-34,W-100,rh);x.fillStyle="#075985";x.font="700 22px "+F;cols.forEach(function(k,i){x.textAlign=i?"right":"left";x.fillText(k[0],k[1],y)});
+  x.font="400 22px "+F;R.forEach(function(w,j){y+=rh;if(j%2){x.fillStyle="#f8fbff";x.fillRect(50,y-34,W-100,rh)}x.fillStyle="#0f1e33";
+   [dt(w.st)+" – "+dt(w.en),inr(w.c),inr(w.l),inr(w.mi),inr(w.tb),inr(w.tds+w.adm),inr(w.net)].forEach(function(v,i){x.textAlign=i?"right":"left";x.font=(i==6?"700 ":"400 ")+(i?"21px ":"19px ")+F;x.fillText(v,cols[i][1],y)})});
+  if(!R.length){y+=rh;x.textAlign="left";x.fillStyle="#5a6b82";x.fillText("इस अवधि में कोई इनकम नहीं",70,y)}
+  y+=rh;x.fillStyle="#0284c7";x.fillRect(50,y-34,W-100,rh+4);x.fillStyle="#fff";x.font="700 22px "+F;["कुल",inr(T.c),inr(T.l),inr(T.mi),inr(T.tb),inr(T.tds+T.adm),inr(T.net)].forEach(function(v,i){x.textAlign=i?"right":"left";x.fillText(v,cols[i][1],y)});
+  y+=90;x.textAlign="left";[["कुल इनकम (Gross)",inr(T.gross)],["कटौती: TDS "+PLAN.tds+"% + एडमिन "+PLAN.adm+"%",inr(T.tds+T.adm)],["कुल मिला (Net)",inr(T.net)]].forEach(function(r,i){x.fillStyle=i==2?"#075985":"#334155";x.font=(i==2?"800 30px ":"500 24px ")+F;x.fillText(r[0],70,y);x.textAlign="right";x.fillText(r[1],W-70,y);x.textAlign="left";y+=48});
+  x.fillStyle="#94a3b8";x.font="400 19px "+F;x.textAlign="center";x.fillText("डेमो स्टेटमेंट — काल्पनिक आँकड़े · SK Jewellers",W/2,H-56);
+  c.toBlob(cb,"image/png")};lg.src="skj-192.png"}
 V.pay=function(){var W=ME.W,C=W[7],mo=months(ME),mk=Object.keys(mo).reverse();
- return'<div class="ern"><div><small>कुल कमाई (Net)</small><b>'+inr(tot(ME,"net"))+'</b></div><div class="mid"><small>इस हफ़्ते</small><b>'+inr(C.net)+'</b><i>पे-आउट '+day(C.pay)+'</i></div><div><small>इस महीने</small><b>'+inr(mo[mk[0]].net)+'</b></div></div>'+
+ return stmtCard()+'<div class="ern"><div><small>कुल कमाई (Net)</small><b>'+inr(tot(ME,"net"))+'</b></div><div class="mid"><small>इस हफ़्ते</small><b>'+inr(C.net)+'</b><i>पे-आउट '+day(C.pay)+'</i></div><div><small>इस महीने</small><b>'+inr(mo[mk[0]].net)+'</b></div></div>'+
  '<div class="card"><h3>📅 हफ़्तेवार पे-आउट <span class="note">क्लोज़िंग सोमवार · भुगतान बुधवार</span></h3><div class="tw"><table><tr><th>हफ़्ता</th><th>कूपन</th><th>लेवल</th><th>मैचिंग</th><th>टीम बोनस</th><th>कुल</th><th>TDS '+PLAN.tds+'%</th><th>एडमिन '+PLAN.adm+'%</th><th>Net</th><th>भुगतान</th></tr>'+
  W.slice().reverse().map(function(w){return'<tr><td>'+dt(w.st)+'–'+dt(w.en)+'</td><td>'+inr(w.c)+'</td><td>'+inr(w.l)+'</td><td>'+inr(w.mi)+'</td><td>'+inr(w.tb)+'</td><td>'+inr(w.gross)+'</td><td>−'+inr(w.tds)+'</td><td>−'+inr(w.adm)+'</td><td><b>'+inr(w.net)+'</b></td><td>'+(w.paid?'<span class="pill ok">✔ '+dt(w.pay)+'</span>':'<span class="pill wa">⏳ '+dt(w.pay)+'</span>')+'</td></tr>'}).join("")+
  '<tr style="background:#f8fbff"><td><b>कुल</b></td><td>'+inr(tot(ME,"c"))+'</td><td>'+inr(tot(ME,"l"))+'</td><td>'+inr(tot(ME,"mi"))+'</td><td>'+inr(tot(ME,"tb"))+'</td><td><b>'+inr(tot(ME,"gross"))+'</b></td><td>−'+inr(tot(ME,"tds"))+'</td><td>−'+inr(tot(ME,"adm"))+'</td><td><b>'+inr(tot(ME,"net"))+'</b></td><td></td></tr></table></div></div>'+
@@ -341,6 +389,7 @@ $("out").onclick=function(){$("app").classList.remove("on");$("login").style.dis
 document.addEventListener("click",function(e){if(e.target.closest(".sheet"))return;var t=e.target.closest("[data-t]");if(t){go(t.getAttribute("data-t"));return}
  var n=e.target.closest("[data-n]");if(n){sheet(+n.getAttribute("data-n"));return}
  if(e.target.closest("[data-top]")){ROOT=0;go("team");return}
+ if(e.target.closest("[data-stm]")){stmtOpen();return}
  var sl=e.target.closest("[data-slot]");if(sl){var q=sl.getAttribute("data-slot").split(":");J.mode="U";J.under=M[+q[0]].id;J.side=q[1];go("join");return}
  if(e.target.closest("[data-rnd]")){var FN=["अनिल","सुमन","राकेश","मीना","विजय","रेखा","अरुण","सविता","मुकेश","ज्योति","पवन","उषा","धर्मेंद्र","किरण"],LN=["वर्मा","शर्मा","जैन","गुप्ता","राठौर","सिंह","यादव","तिवारी","सोनी","माथुर"];J.n=FN[Math.floor(Math.random()*FN.length)]+" "+LN[Math.floor(Math.random()*LN.length)];J.mob="9"+String(Math.floor(1e8+Math.random()*9e8));J.pk=Math.floor(Math.random()*4);go("join");return}
  if(e.target.closest("[data-new]")){if(!confirm("सिर्फ़ आप (रविंद्र माथुर) बचेंगे — नई टीम शुरू करें?"))return;M=[{i:0,n:ME.n,id:"SKJ1001",par:-1,side:"",sp:-1,pk:ME.pk,bv:ME.bv,w:0,act:true,L:null,R:null,W:[]}];ME=M[0];ROOT=0;J.mode="L";J.sp="SKJ1001";compute();saveTeam();go("join");toast("नई टीम शुरू — अब लोग जोड़िए");return}
@@ -349,7 +398,7 @@ document.addEventListener("click",function(e){if(e.target.closest(".sheet"))retu
   var i=M.length;M.push({i:i,n:J.n.trim(),id:"SKJ"+(1001+i),par:r.p,side:r.s,sp:r.sp.i,pk:J.pk,bv:PKV[J.pk],w:8,L:null,R:null,act:true,mob:J.mob,W:[]});compute();saveTeam();toast("✅ "+J.n+" जुड़ गए — ID "+M[i].id);J.n="";J.mob="";ROOT=r.p;go("team");return}
  if(e.target.id=="qs"){var q=$("q").value.trim().toLowerCase(),f=M.find(function(m){return m.id.toLowerCase()==q||m.n.indexOf($("q").value.trim())>=0});if(f&&q){ROOT=f.i;go("team")}else toast("नहीं मिला")}});
 document.addEventListener("input",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-j");if(!k)return;J[k]=k=="pk"?+e.target.value:e.target.value;if(k=="mode"){go("join");return}joinPrev()});
-document.addEventListener("change",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-j");if(k){J[k]=k=="pk"?+e.target.value:e.target.value;if(k=="mode")go("join");else joinPrev();return}if(e.target.id!="phIn"||!e.target.files[0])return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);PHOTO=c.toDataURL("image/jpeg",.85);try{localStorage.setItem("skj_demo_photo",PHOTO)}catch(x){}go("prof");toast("फ़ोटो लग गई ✅")};im.src=r.result};r.readAsDataURL(e.target.files[0])});
+document.addEventListener("change",function(e){var sk=e.target.getAttribute&&e.target.getAttribute("data-s");if(sk){STM[sk]=sk=="who"?+e.target.value:e.target.value;go("pay");return}var k=e.target.getAttribute&&e.target.getAttribute("data-j");if(k){J[k]=k=="pk"?+e.target.value:e.target.value;if(k=="mode")go("join");else joinPrev();return}if(e.target.id!="phIn"||!e.target.files[0])return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);PHOTO=c.toDataURL("image/jpeg",.85);try{localStorage.setItem("skj_demo_photo",PHOTO)}catch(x){}go("prof");toast("फ़ोटो लग गई ✅")};im.src=r.result};r.readAsDataURL(e.target.files[0])});
 function setView(v){document.querySelectorAll(".demo .sw button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-v")==v)});$("stage").className="stage "+v+(SMALL||v=="web"?" full":"");document.body.classList.toggle("fs",SMALL);if(TAB=="team")setTimeout(centerTree,50)}
 var SMALL=window.innerWidth<700;document.querySelectorAll(".demo .sw button").forEach(function(b){b.onclick=function(){setView(b.getAttribute("data-v"))}});
 setView(SMALL?"mob":"web");
