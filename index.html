@@ -923,9 +923,11 @@ $("tabbar").onclick=function(e){var b=e.target.closest("[data-tab]");if(b)appTab
 addEventListener("popstate",function(e){if(document.body.classList.contains("app")){var id=(e.state&&e.state.tab)||(location.hash||"").slice(1)||"home";if(TABS.some(function(t){return t[0]==id}))appTab(id,true)}});
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||!document.body.classList.contains("app"))return;var id=a.getAttribute("href").slice(1),t=TABS.find(function(x){return x[4].indexOf(id)>=0});if(t){e.preventDefault();appTab(t[0]);setTimeout(function(){var el=document.getElementById(id);if(el&&id!=t[4][0])el.scrollIntoView()},80)}});
 /* ---------- पहली बार: नाम + मोबाइल रजिस्ट्रेशन ---------- */
-function visSave(me,first){if(!/^[6-9]\d{9}$/.test(me.m||""))return;var d=new Date().toISOString().slice(0,10);if(!first&&me.ld==d&&!me.pend)return;
+function visSave(me,first){if(!/^[6-9]\d{9}$/.test(me.m||""))return;var d=new Date().toISOString().slice(0,10);var rc0=ADV&&ADV.w?(+String(ADV.w).replace(/\D/g,"").slice(-10)).toString(36):"";if(!first&&me.ld==d&&!me.pend&&!(rc0&&(me.rs||[]).indexOf(rc0)<0))return;
 fb().then(function(){var o={name:String(me.n||"").slice(0,60),mobile:me.m,city:String(me.c||"").slice(0,40),last:Date.now()};if(first||me.pend){o.ts=me.ts||Date.now();o.ref=ADV?{n:ADV.n,w:ADV.w}:null}
-return C.Fs.setDoc(C.Fs.doc(C.db,"visitors",me.m),o,{merge:true})}).then(function(){me.ld=d;delete me.pend;try{localStorage.setItem("skj_me",JSON.stringify(me))}catch(e){}}).catch(function(){})}
+var rc=ADV&&ADV.w?(+String(ADV.w).replace(/\D/g,"").slice(-10)).toString(36):"",rs=me.rs||[],p2=Promise.resolve();
+if(rc&&/^[0-9a-z]{5,9}$/.test(rc)&&rs.indexOf(rc)<0)p2=C.Fs.setDoc(C.Fs.doc(C.db,"refleads",rc,"v",me.m),{name:o.name,mobile:me.m,city:o.city,ts:Date.now()}).then(function(){rs.push(rc);me.rs=rs}).catch(function(){});
+return Promise.all([C.Fs.setDoc(C.Fs.doc(C.db,"visitors",me.m),o,{merge:true}),p2])}).then(function(){me.ld=d;delete me.pend;try{localStorage.setItem("skj_me",JSON.stringify(me))}catch(e){}}).catch(function(){})}
 (function(){var me={};try{me=JSON.parse(localStorage.getItem("skj_me")||"{}")}catch(e){}
 var bot=/bot|crawl|spider|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
 if(me.m&&/^[6-9]\d{9}$/.test(String(me.m).replace(/\D/g,"").slice(-10))&&me.reg){visSave(me,false);return}
