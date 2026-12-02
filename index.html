@@ -607,7 +607,7 @@ $("yr").textContent=new Date().getFullYear();
 /* ---------- settings (Admin ERP से public/site में बदलती हैं) ---------- */
 var SITE={video:"",wa:"",phone:"",tagline:"",notice:"",md:"",
 plan:{coupon:3,couponBase:"direct",l1:3,l2:2,l3:1.5,match:4,tb1:5,tb2:3,tb3:2,target:100000,pk:[[1.5,10000],[3,20000],[7.5,50000],[15,100000]]},
-gold:{xded:0,mk:22,smk:15,gst:3,pu:{"24":100,"22":96,"20":86,"18":78},spu:{"999":99.9,"925":92.5}}};
+gold:{xded:0,mk:22,smk:15,gst:3,pu:{"24":100,"22":96,"20":86,"18":78},spu:{"999":99.9,"990":99,"970":97,"958":95.8,"925":92.5,"835":83.5,"800":80,"725":72.5}}};
 function deep(a,b){for(var k in b){if(b[k]&&typeof b[k]=="object"&&!Array.isArray(b[k])&&a[k]&&typeof a[k]=="object")deep(a[k],b[k]);else if(b[k]!==undefined&&b[k]!==null&&b[k]!=="")a[k]=b[k]}return a}
 try{var cs=JSON.parse(localStorage.getItem("skj_site")||"null");if(cs)deep(SITE,cs)}catch(e){}
 var P=function(){return SITE.plan};
@@ -729,7 +729,8 @@ $("shareCalc").onclick=function(){if(!CUR)return;var t="SKJ प्लान — 
 /* ---------- gold price calculator ---------- */
 var gMet="g",gKt="22",gAuto=true;
 function gKts(){var o=gMet=="g"?Object.keys(SITE.gold.pu).sort(function(a,b){return b-a}).map(function(k){return[k,k+"K"]}):Object.keys(SITE.gold.spu).sort(function(a,b){return b-a}).map(function(k){return[k,k]});if(!o.some(function(x){return x[0]==gKt}))gKt=o[Math.min(1,o.length-1)][0];
-$("gKt").innerHTML=o.map(function(x){return'<button type="button" class="'+(x[0]==gKt?"on":"")+'" data-k="'+x[0]+'">'+x[1]+'</button>'}).join("")}
+var SN={"999":["शुद्ध चाँदी (सिक्के/बार)","Fine silver (coins/bars)"],"990":["BIS हॉलमार्क ग्रेड","BIS hallmark grade"],"970":["BIS हॉलमार्क ग्रेड","BIS hallmark grade"],"958":["ब्रिटानिया — BIS ग्रेड","Britannia — BIS grade"],"925":["स्टर्लिंग — गहनों में सबसे आम","Sterling — most common for jewellery"],"835":["BIS हॉलमार्क ग्रेड (बर्तन/कलाकृति)","BIS grade (utensils/artefacts)"],"800":["BIS हॉलमार्क ग्रेड (बर्तन/कलाकृति)","BIS grade (utensils/artefacts)"],"725":["बाज़ार टंच (पायल-बिछिया आदि) — BIS ग्रेड नहीं","Market touch (anklets etc.) — not a BIS grade"]},sn=gMet!="g"&&SN[gKt];
+$("gKt").innerHTML=o.map(function(x){return'<button type="button" class="'+(x[0]==gKt?"on":"")+'" data-k="'+x[0]+'">'+x[1]+'</button>'}).join("")+(gMet!="g"?'<div class="note" style="flex-basis:100%;margin-top:4px">'+gKt+' = '+(N(SITE.gold.spu[gKt])||0)+'% '+(LANG=="en"?"silver":"चाँदी")+(sn?' · '+sn[LANG=="en"?1:0]:"")+'</div>':"")}
 $("gKt").onclick=function(e){var b=e.target.closest("button");if(!b)return;gKt=b.getAttribute("data-k");gKts();gCalc()};
 $("gMet").onclick=function(e){var b=e.target.closest("button");if(!b)return;gMet=b.getAttribute("data-m");$$("#gMet button").forEach(function(x){x.classList.toggle("on",x===b)});gKt=gMet=="g"?"22":"925";gKts();gAuto=true;gFill()};
 function gFill(){var v=gMet=="g"?g24():ag();$("gR").value=v?Math.round(v*100)/100:"";$("gRl").textContent=tr(gMet=="g"?"24K रेट (₹/ग्राम)":"चाँदी 999 रेट (₹/ग्राम)");gCalc()}
