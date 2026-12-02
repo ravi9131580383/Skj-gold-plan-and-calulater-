@@ -2,9 +2,9 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SKJ मेंबर पैनल — डेमो</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -141,8 +141,25 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px
 .sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .nd .a{overflow:hidden}
 .ex{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;font-size:12px;color:#7c2d12;line-height:1.6}
+
 .stage.mob .mini{grid-template-columns:1fr}.stage.mob .dl{grid-template-columns:auto 1fr}.stage.mob .dl ul{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;font-size:11.5px}
 .stage.mob .tabbar button{font-size:9.5px}.kpi i{display:block;margin-top:2px;line-height:1.3}
+.dtag{display:none;background:#fde68a;color:#78350f;border-radius:20px;padding:1px 8px;font-size:10.5px;font-weight:700}
+/* फ़ुल स्क्रीन */
+.stage.full{padding:0}
+.stage.full .frame{width:100%;max-width:none;border-radius:0;padding:0;box-shadow:none;border:0}
+.stage.full .app{border-radius:0}
+.stage.mob.full .frame{height:100vh;height:100dvh}
+.stage.web.full .app{min-height:calc(100vh - 46px)}
+.stage.web.full .shell{min-height:calc(100vh - 46px)}
+.stage.web.full .main{height:auto}
+.stage.web .card svg{max-height:190px}
+body.fs .demo{display:none}
+body.fs .dtag{display:inline-block}
+body.fs .stage.mob .top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+body.fs .stage.mob .tabbar{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.stage.web .dtag{display:inline-block}
+@media(max-width:700px){.stage.mob .frame{max-width:none}}
 </style>
 </head>
 <body>
@@ -162,7 +179,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px
 
 <div class="shell">
 <aside class="side" id="side"></aside>
-<div class="main"><div class="top"><h1 id="ttl">डैशबोर्ड</h1><div class="ic" title="सूचना">🔔</div><div class="ic" id="out" title="लॉग आउट">⎋</div></div>
+<div class="main"><div class="top"><h1 id="ttl">डैशबोर्ड</h1><span class="dtag">डेमो</span><div class="ic" title="सूचना">🔔</div><div class="ic" id="out" title="लॉग आउट">⎋</div></div>
 <div class="body" id="body"></div></div>
 <nav class="tabbar" id="tabbar"></nav>
 </div>
@@ -179,8 +196,10 @@ var PKV=PLAN.pk.map(function(p){return p[1]});
 /* [index, placement-parent, side, sponsor, package, joinWeek] — हफ़्ता 1 = 8 हफ़्ते पहले, 8 = चालू हफ़्ता */
 var RAW=[[0,-1,"",-1,3,0],[1,0,"L",0,2,1],[2,0,"R",0,3,1],[3,1,"L",0,1,2],[4,1,"R",1,2,2],[5,2,"L",0,2,2],[6,2,"R",2,1,3],[7,3,"L",3,0,3],[8,3,"R",1,3,3],[9,4,"L",4,1,4],[10,4,"R",1,0,4],[11,5,"L",5,2,4],[12,5,"R",0,1,5],[13,6,"L",2,3,5],[14,6,"R",6,0,5],[15,7,"L",3,1,6],[16,8,"L",8,2,6],[17,8,"R",8,1,6],[18,9,"L",4,0,6],[19,11,"L",5,1,7],[20,11,"R",11,2,7],[21,12,"L",12,0,7],[22,13,"L",13,3,7],[23,13,"R",2,1,7],[24,10,"L",10,1,8],[25,14,"R",6,2,8],[26,16,"R",8,0,8],[27,20,"L",11,1,8],[28,22,"L",13,2,8]];
 var M=RAW.map(function(r,i){return{i:i,n:NAMES[i],id:"SKJ"+(1001+i),par:r[1],side:r[2],sp:r[3],pk:r[4],bv:PKV[r[4]],w:r[5],L:null,R:null,act:true,W:[]}});
-M.forEach(function(m){if(m.par>=0)M[m.par][m.side]=m.i});
 M[10].act=false;M[21].act=false;
+/* अपनी बनाई टीम इसी फ़ोन/ब्राउज़र में याद रहती है */
+function saveTeam(){try{localStorage.setItem("skj_demo_team",JSON.stringify(M.map(function(m){return[m.n,m.par,m.side,m.sp,m.pk,m.w,m.act?1:0,m.mob||""]})))}catch(e){}}
+(function(){try{var t=JSON.parse(localStorage.getItem("skj_demo_team")||"null");if(t&&t.length)M=t.map(function(r,i){return{i:i,n:r[0],id:"SKJ"+(1001+i),par:r[1],side:r[2],sp:r[3],pk:r[4],bv:PKV[r[4]],w:r[5],act:!!r[6],mob:r[7],L:null,R:null,W:[]}})}catch(e){}})();
 var ME=M[0];
 function sub(i){var a=[];(function g(j){if(j==null)return;a.push(M[j]);g(M[j].L);g(M[j].R)})(i);return a}
 function legBV(i,s,wk){return sub(M[i][s]).reduce(function(t,m){return t+(wk==null||m.w==wk?m.bv:0)},0)}
@@ -284,7 +303,8 @@ function joinPrev(){var r=placeOf(),e=$("jpv");if(!e)return;if(r.err){e.innerHTM
  e.innerHTML='<div class="f">📍 नया मेंबर लगेगा: <b>'+P.n+' ('+P.id+')</b> के <b>'+(r.s=="L"?"⬅ LEFT":"RIGHT ➡")+'</b> में'+(r.auto?' <span class="pill bl">ऑटो: कम BV वाली साइड</span>':"")+'<br>Sponsor (कमाई किसे): <b>'+r.sp.n+'</b> — कूपन '+PLAN.coupon+'% + लेवल + टीम बोनस<br>रास्ता: '+path.map(function(m){return m.n.split(" ")[0]}).join(" → ")+' → <b>नया</b></div>'+
  '<div class="tree" style="margin-top:8px"><ul><li><div class="nd">'+pav(P,30).replace('class="pav','class="a pav')+'<b>'+P.n+'</b>'+P.id+'</div><ul>'+["L","R"].map(function(s){var c=P[s];return'<li>'+(s==r.s?'<div class="nd" style="border:2px dashed #0ea5e9;background:#f0f9ff"><div class="a" style="background:#0ea5e9">नया</div><b>'+(J.n||"नया मेंबर")+'</b>'+PLAN.pk[J.pk][0]+'g</div>':c!=null?'<div class="nd">'+pav(M[c],30).replace('class="pav','class="a pav')+'<b>'+M[c].n+'</b>'+M[c].id+'</div>':'<div class="nd em"><div class="a">+</div>खाली</div>')+'</li>'}).join("")+'</ul></li></ul></div>'}
 V.join=function(){var o=function(v,t,c){return'<option value="'+v+'"'+(c==v?" selected":"")+'>'+t+'</option>'};
- return'<div class="card"><h3>➕ नया मेंबर जोड़ें</h3><div class="grid g2 st" style="gap:0 12px">'+
+ return'<div class="card" style="background:linear-gradient(135deg,#f0f9ff,#fff)"><h3>🧪 अपनी टीम बनाकर देखें <span class="pill bl">टीम में '+(M.length-1)+' लोग</span></h3><p class="note" style="margin:0 0 10px">नीचे से लोग जोड़ते जाइए — ट्री, BV, मैचिंग, कैपिंग, कूपन और पे-आउट सब अपने-आप बदलेंगे। आपकी बनाई टीम इसी फ़ोन में याद रहती है।</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o sm" data-new>🆕 खाली टीम से शुरू (सिर्फ़ आप)</button><button class="btn o sm" data-reset>↺ डेमो वाली टीम वापस</button></div></div>'+
+ '<div class="card"><h3>➕ नया मेंबर जोड़ें <button class="btn o sm" data-rnd>🎲 जल्दी भरें</button></h3><div class="grid g2 st" style="gap:0 12px">'+
  '<div><label>नाम *</label><input data-j="n" value="'+J.n+'" placeholder="जैसे: अनिल वर्मा"></div><div><label>मोबाइल *</label><input data-j="mob" value="'+J.mob+'" inputmode="numeric" maxlength="10" placeholder="10 अंक"></div>'+
  '<div><label>Sponsor ID (जिसने जोड़ा)</label><input data-j="sp" value="'+J.sp+'"></div><div><label>पैकेज</label><select data-j="pk">'+PLAN.pk.map(function(p,i){return o(i,p[0]+" ग्राम — BV "+bvf(p[1])+" · कैपिंग "+inr(PLAN.cap[i])+"/हफ़्ता",String(J.pk))}).join("")+'</select></div>'+
  '<div><label>कहाँ लगाएँ (प्लेसमेंट)</label><select data-j="mode">'+o("L","ऑटो — Sponsor की सबसे नीचे LEFT",J.mode)+o("R","ऑटो — Sponsor की सबसे नीचे RIGHT",J.mode)+o("W","ऑटो — जिस साइड BV कम है",J.mode)+o("U","किसी ख़ास ID के नीचे (ख़ुद चुनें)",J.mode)+'</select></div>'+
@@ -322,12 +342,17 @@ document.addEventListener("click",function(e){if(e.target.closest(".sheet"))retu
  var n=e.target.closest("[data-n]");if(n){sheet(+n.getAttribute("data-n"));return}
  if(e.target.closest("[data-top]")){ROOT=0;go("team");return}
  var sl=e.target.closest("[data-slot]");if(sl){var q=sl.getAttribute("data-slot").split(":");J.mode="U";J.under=M[+q[0]].id;J.side=q[1];go("join");return}
+ if(e.target.closest("[data-rnd]")){var FN=["अनिल","सुमन","राकेश","मीना","विजय","रेखा","अरुण","सविता","मुकेश","ज्योति","पवन","उषा","धर्मेंद्र","किरण"],LN=["वर्मा","शर्मा","जैन","गुप्ता","राठौर","सिंह","यादव","तिवारी","सोनी","माथुर"];J.n=FN[Math.floor(Math.random()*FN.length)]+" "+LN[Math.floor(Math.random()*LN.length)];J.mob="9"+String(Math.floor(1e8+Math.random()*9e8));J.pk=Math.floor(Math.random()*4);go("join");return}
+ if(e.target.closest("[data-new]")){if(!confirm("सिर्फ़ आप (रविंद्र माथुर) बचेंगे — नई टीम शुरू करें?"))return;M=[{i:0,n:ME.n,id:"SKJ1001",par:-1,side:"",sp:-1,pk:ME.pk,bv:ME.bv,w:0,act:true,L:null,R:null,W:[]}];ME=M[0];ROOT=0;J.mode="L";J.sp="SKJ1001";compute();saveTeam();go("join");toast("नई टीम शुरू — अब लोग जोड़िए");return}
+ if(e.target.closest("[data-reset]")){try{localStorage.removeItem("skj_demo_team")}catch(x){}location.reload();return}
  if(e.target.id=="jgo"){var r=placeOf();if(r.err){toast("⚠️ "+r.err);return}if(J.n.trim().length<2){toast("नाम लिखें");return}if(!/^[6-9]\d{9}$/.test(J.mob)){toast("सही 10 अंकों का मोबाइल लिखें");return}
-  var i=M.length;M.push({i:i,n:J.n.trim(),id:"SKJ"+(1001+i),par:r.p,side:r.s,sp:r.sp.i,pk:J.pk,bv:PKV[J.pk],w:8,L:null,R:null,act:true,W:[]});compute();toast("✅ "+J.n+" जुड़ गए — ID "+M[i].id);J.n="";J.mob="";ROOT=r.p;go("team");return}
+  var i=M.length;M.push({i:i,n:J.n.trim(),id:"SKJ"+(1001+i),par:r.p,side:r.s,sp:r.sp.i,pk:J.pk,bv:PKV[J.pk],w:8,L:null,R:null,act:true,mob:J.mob,W:[]});compute();saveTeam();toast("✅ "+J.n+" जुड़ गए — ID "+M[i].id);J.n="";J.mob="";ROOT=r.p;go("team");return}
  if(e.target.id=="qs"){var q=$("q").value.trim().toLowerCase(),f=M.find(function(m){return m.id.toLowerCase()==q||m.n.indexOf($("q").value.trim())>=0});if(f&&q){ROOT=f.i;go("team")}else toast("नहीं मिला")}});
 document.addEventListener("input",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-j");if(!k)return;J[k]=k=="pk"?+e.target.value:e.target.value;if(k=="mode"){go("join");return}joinPrev()});
 document.addEventListener("change",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-j");if(k){J[k]=k=="pk"?+e.target.value:e.target.value;if(k=="mode")go("join");else joinPrev();return}if(e.target.id!="phIn"||!e.target.files[0])return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);PHOTO=c.toDataURL("image/jpeg",.85);try{localStorage.setItem("skj_demo_photo",PHOTO)}catch(x){}go("prof");toast("फ़ोटो लग गई ✅")};im.src=r.result};r.readAsDataURL(e.target.files[0])});
-document.querySelectorAll(".demo .sw button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".demo .sw button").forEach(function(x){x.classList.toggle("on",x===b)});$("stage").className="stage "+b.getAttribute("data-v");if(TAB=="team")setTimeout(centerTree,50)}});
+function setView(v){document.querySelectorAll(".demo .sw button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-v")==v)});$("stage").className="stage "+v+(SMALL||v=="web"?" full":"");document.body.classList.toggle("fs",SMALL);if(TAB=="team")setTimeout(centerTree,50)}
+var SMALL=window.innerWidth<700;document.querySelectorAll(".demo .sw button").forEach(function(b){b.onclick=function(){setView(b.getAttribute("data-v"))}});
+setView(SMALL?"mob":"web");
 nav();
 </script>
 
