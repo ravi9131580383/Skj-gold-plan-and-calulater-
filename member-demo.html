@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKJ मेंबर पैनल — डेमो</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7fc;--card:#fff;--line:#dbe7f3;--tx:#0f1e33;--mut:#5a6b82;--p:#0284c7;--p2:#0ea5e9;--p3:#075985;--soft:#e8f4fd;--ok:#059669;--okb:#e7f8f1;--warn:#b45309;--warnb:#fff6e5;--bad:#dc2626;--g:linear-gradient(135deg,#38bdf8,#0284c7);--sh:0 1px 2px rgba(15,30,51,.04),0 8px 24px rgba(2,132,199,.08)}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Poppins,Hind,system-ui,sans-serif;color:var(--tx);background:linear-gradient(180deg,#f7fbff,#eaf3fb) fixed}
+button,input,select{font:inherit}
+.demo{position:sticky;top:0;z-index:50;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 14px;background:#0f1e33;color:#e0f2fe;font-size:13px}
+.demo b{color:#fff}.demo .sw{display:flex;background:#1e3350;border-radius:30px;padding:3px}
+.demo .sw button{border:0;background:none;color:#bae6fd;padding:6px 14px;border-radius:30px;cursor:pointer;font-weight:600}
+.demo .sw button.on{background:var(--g);color:#fff}
+.demo .tag{background:#fde68a;color:#78350f;border-radius:20px;padding:2px 10px;font-weight:700;font-size:12px}
+.stage{display:flex;justify-content:center;padding:22px 12px 40px}
+/* फ़ोन फ़्रेम */
+.stage.mob .frame{width:390px;height:800px;border-radius:46px;background:#0b1220;padding:12px;box-shadow:0 30px 80px rgba(15,30,51,.35)}
+.stage.mob .app{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:var(--bg)}
+.stage.web .frame{width:min(1280px,100%);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(15,30,51,.15);border:1px solid var(--line)}
+.stage.web .app{min-height:760px;background:var(--bg);position:relative}
+/* लॉगिन */
+.login{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0,#dff1fd,var(--bg) 65%);z-index:20}
+.stage.web .login{position:relative;min-height:760px}
+.lc{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:0 20px 60px rgba(2,132,199,.15);text-align:center}
+.logo{width:74px;height:74px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#2a2a2a,#000);color:#e8bd52;font:800 26px Georgia,serif;box-shadow:0 0 0 3px #7dd3fc}
+.lc h2{margin:12px 0 2px;color:var(--p3);font-size:22px}.lc p{margin:0 0 16px;color:var(--mut);font-size:13px}
+label{display:block;text-align:left;font-size:12.5px;color:var(--mut);margin:10px 2px 4px}
+input,select{width:100%;min-height:46px;border:1px solid #cfe0f0;border-radius:12px;padding:10px 12px;background:#fff;color:var(--tx);font-size:15px}
+input:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 3px rgba(14,165,233,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 18px;background:var(--g);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(2,132,199,.25)}
+.btn.w{width:100%;margin-top:16px;min-height:48px;font-size:15px}.btn.o{background:#fff;color:var(--p);border:1px solid #9fd1f3;box-shadow:none}.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}
+.hint{margin-top:12px;font-size:12px;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px}
+.err{color:var(--bad);font-size:12.5px;min-height:18px;margin-top:6px}
+/* शेल */
+.shell{display:none;height:100%}
+.on .shell{display:flex}
+.side{width:240px;background:#fff;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:4px;flex:none}
+.side .me{display:flex;gap:10px;align-items:center;padding:6px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.side button{display:flex;gap:10px;align-items:center;border:0;background:none;padding:10px 12px;border-radius:12px;color:#334155;cursor:pointer;text-align:left;font-weight:500}
+.side button.on{background:var(--soft);color:var(--p);font-weight:600}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font-size:17px;margin:0;flex:1}.top .ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer}
+.body{padding:18px;overflow:auto;flex:1}
+.tabbar{display:none}
+.stage.mob .side{display:none}
+.stage.mob .shell{flex-direction:column}
+.stage.mob .top{padding:12px 14px}.stage.mob .body{padding:12px 12px 90px}
+.stage.mob .tabbar{display:flex;position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:6px 4px 10px;z-index:6}
+.tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10.5px;font-weight:600;color:#64748b;padding:5px 2px;border-radius:12px;cursor:pointer}
+.tabbar button span{font-size:20px}.tabbar button.on{color:var(--p);background:var(--soft)}
+/* कार्ड */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+.stage.mob .g4,.stage.mob .g3{grid-template-columns:1fr 1fr}.stage.mob .g2.st{grid-template-columns:1fr}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.kpi small{display:block;color:var(--mut);font-size:11.5px}.kpi b{display:block;font-size:19px;color:var(--p3);margin-top:2px;white-space:nowrap}.kpi i{font-style:normal;font-size:11px;color:var(--ok)}
+.hero{background:linear-gradient(135deg,#0ea5e9,#0284c7 55%,#075985);color:#fff;border:0;border-radius:20px;padding:18px;box-shadow:0 14px 34px rgba(2,132,199,.3);margin-bottom:14px}
+.hero small{color:#bae6fd}.hero .big{font:800 30px Poppins;margin:2px 0 8px}
+.hero .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hero .row3 div{background:rgba(255,255,255,.14);border-radius:12px;padding:8px}.hero .row3 b{display:block;font-size:14.5px}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.wa{background:var(--warnb);color:var(--warn)}.pill.bl{background:var(--soft);color:var(--p)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px;border-bottom:1px solid #edf3f9;text-align:right;white-space:nowrap}th{color:var(--mut);font-weight:600;font-size:11.5px;background:#f8fbff}td:first-child,th:first-child{text-align:left}
+.tw{overflow-x:auto;margin:0 -4px}
+.legs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.leg{background:var(--soft);border-radius:14px;padding:10px;text-align:center}.leg b{display:block;font-size:17px;color:var(--p3)}.leg small{color:var(--mut);font-size:11px}
+.vs{font-weight:800;color:var(--p)}
+.bar{height:10px;border-radius:6px;background:#e5eef7;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.note{color:var(--mut);font-size:12px}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f8fbff;border:1px dashed #cfe0f0;border-radius:10px;padding:8px 10px;color:#334155;line-height:1.7}
+/* ट्री */
+.tree{overflow:auto;padding:6px 0 10px}.tree>ul{width:max-content;min-width:100%;margin:0}
+.tree ul{padding-top:18px;position:relative;display:flex;justify-content:center;margin:0;padding-left:0}
+.tree li{list-style:none;text-align:center;position:relative;padding:18px 4px 0}
+.tree li:before,.tree li:after{content:"";position:absolute;top:0;right:50%;border-top:2px solid #b9daf3;width:50%;height:18px}
+.tree li:after{right:auto;left:50%;border-left:2px solid #b9daf3}
+.tree li:only-child:after,.tree li:only-child:before{display:none}.tree li:only-child{padding-top:0}
+.tree li:first-child:before,.tree li:last-child:after{border:0}
+.tree li:last-child:before{border-right:2px solid #b9daf3;border-radius:0 8px 0 0}.tree li:first-child:after{border-radius:8px 0 0 0}
+.tree ul ul:before{content:"";position:absolute;top:0;left:50%;border-left:2px solid #b9daf3;height:18px}
+.nd{display:inline-block;min-width:92px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 6px;cursor:pointer;box-shadow:var(--sh);font-size:11px;line-height:1.3}
+.nd .a{width:30px;height:30px;border-radius:50%;margin:0 auto 3px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+.nd b{display:block;font-size:11.5px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nd.em{border-style:dashed;color:#94a3b8;background:#f8fbff;cursor:default}.nd.em .a{background:#e2e8f0;color:#94a3b8}
+.nd.me{border:2px solid var(--p)}
+.k10{background:#38bdf8}.k20{background:#0ea5e9}.k50{background:#0284c7}.k100{background:#075985}
+.lgd{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.list .it{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf3f9}.list .it:last-child{border:0}.list .it .m{flex:1;min-width:0}.list .it b{display:block}
+.prof{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px}.stage.mob .prof{grid-template-columns:1fr}
+.prof div small{display:block;color:var(--mut);font-size:11.5px}.prof div b{font-weight:600}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#0f1e33;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.toast.on{opacity:1}
+.dn text{font-family:Poppins}
+@media(max-width:700px){.stage.web .side{display:none}.stage.web .g4{grid-template-columns:1fr 1fr}.stage.mob .frame{width:100%;max-width:390px;height:calc(100vh - 110px)}}
+
+/* ===== नया कॉम्पैक्ट डैशबोर्ड ===== */
+.ph{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pav{border-radius:50%;overflow:hidden;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 4px #7dd3fc}
+.top3{display:grid;grid-template-columns:118px 1fr;gap:10px;margin-bottom:10px}
+.idc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;box-shadow:var(--sh)}
+.idc .pav{width:58px;height:58px;margin:0 auto 6px;font-size:20px}
+.idc b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.idc small{display:block;font-size:11px;color:var(--p);font-weight:600}
+.idc .rk{display:inline-block;margin-top:4px;font-size:10px;background:var(--soft);color:var(--p3);border-radius:10px;padding:1px 8px;font-weight:600}
+.bvc{background:linear-gradient(135deg,#0ea5e9,#0284c7 60%,#075985);color:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 10px 26px rgba(2,132,199,.28);display:flex;flex-direction:column;justify-content:space-between}
+.bvc small{color:#bae6fd;font-size:11px;display:block}
+.bvc .v{font:800 22px Poppins;line-height:1.15}
+.bvc .r2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.bvc .r2 div{background:rgba(255,255,255,.15);border-radius:10px;padding:5px 8px}
+.bvc .r2 b{display:block;font-size:13.5px}
+.ern{display:grid;grid-template-columns:1fr 1.15fr 1fr;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.ern div{padding:10px 8px;text-align:center}
+.ern div+div{border-left:1px solid #edf3f9}
+.ern small{display:block;font-size:10.5px;color:var(--mut)}
+.ern b{display:block;font-size:15px;color:var(--p3);white-space:nowrap}
+.ern .mid{background:var(--soft)}
+.ern .mid b{font-size:19px;color:var(--p)}
+.ern .mid i{font-style:normal;font-size:10px;color:var(--warn)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mini .card{margin:0;padding:12px}
+.mini h4{margin:0 0 6px;font-size:12.5px;color:#334155}
+.lr{display:flex;align-items:center;gap:6px;font-size:11.5px;margin:5px 0}
+.lr span{width:14px;font-weight:700;color:var(--p3)}
+.lr .bar{flex:1;height:8px}
+.lr b{min-width:52px;text-align:right;font-size:11.5px}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center}
+.dl ul{list-style:none;margin:0;padding:0;font-size:10.5px;line-height:1.7}
+.dl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.dd{font-size:11.5px;color:#334155}
+.sheet{position:absolute;inset:0;background:rgba(15,30,51,.45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.stage.web .sheet{position:fixed;align-items:center}
+.sheet .in{background:var(--bg);width:100%;max-width:440px;max-height:88%;overflow:auto;border-radius:22px 22px 0 0;padding:14px 12px 18px}
+.stage.web .sheet .in{border-radius:22px}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.nd .a{overflow:hidden}
+.stage.mob .mini{grid-template-columns:1fr}.stage.mob .dl{grid-template-columns:auto 1fr}.stage.mob .dl ul{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;font-size:11.5px}
+.ex{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px;font-size:12px;color:#7c2d12;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="demo"><span class="tag">डेमो</span><span>SKJ मेंबर पैनल का नमूना — सारे नाम और आँकड़े <b>काल्पनिक</b> हैं</span>
+<div class="sw"><button data-v="mob" class="on">📱 मोबाइल</button><button data-v="web">💻 वेबसाइट</button></div></div>
+
+<div class="stage mob" id="stage"><div class="frame"><div class="app" id="app">
+<div class="login" id="login"><div class="lc">
+<div class="logo" style="overflow:hidden"><img src="skj-192.png" alt="SKJ" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div><h2>मेंबर लॉगिन</h2><p>SK Jewellers · अपनी टीम और कमाई देखें</p>
+<label>मेंबर ID</label><input id="uid" value="SKJ1001" autocomplete="username">
+<label>पासवर्ड</label><input id="pw" type="password" value="demo123" autocomplete="current-password">
+<div class="err" id="err"></div>
+<button class="btn w" id="go">🔐 लॉगिन करें</button>
+<div style="margin-top:10px;font-size:12.5px"><a href="#" id="fg" style="color:var(--p)">पासवर्ड भूल गए?</a></div>
+<div class="hint">डेमो के लिए: ID <b>SKJ1001</b> · पासवर्ड <b>demo123</b></div>
+</div></div>
+
+<div class="shell">
+<aside class="side" id="side"></aside>
+<div class="main"><div class="top"><h1 id="ttl">डैशबोर्ड</h1><div class="ic" title="सूचना">🔔</div><div class="ic" id="out" title="लॉग आउट">⎋</div></div>
+<div class="body" id="body"></div></div>
+<nav class="tabbar" id="tabbar"></nav>
+</div>
+</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= प्लान के नियम ================= */
+var PLAN={coupon:3,l1:3,l2:2,l3:1.5,match:4,tb:[5,3,2],tds:2,adm:5,
+ pk:[[1.5,10000],[3,20000],[7.5,50000],[15,100000]]};
+/* ================= काल्पनिक टीम ================= */
+var NAMES=["रविंद्र माथुर","सरिता माथुर","अमित जैन","पूजा गुप्ता","अंश माथुर","नेहा अग्रवाल","विकास यादव","कविता मिश्रा","संजय पटेल","आरती तिवारी","मनोज कुशवाह","रीना सोनी","दीपक राठौर","सीमा चौहान","अजय भदौरिया","प्रिया शुक्ला","राजेश तोमर","अंजलि सेन","सुरेश गोयल","माधुरी दुबे","नितिन बंसल","शालिनी पांडे","गौरव माहेश्वरी","रुचि सक्सेना","अर्जुन परमार","ममता राजपूत","हेमंत खन्ना","सोनल मेहता","प्रकाश वर्मा"];
+var PKV=PLAN.pk.map(function(p){return p[1]});
+/* [index, placement-parent, side, sponsor, package, joinWeek] — हफ़्ता 1 = 8 हफ़्ते पहले, 8 = चालू हफ़्ता */
+var RAW=[[0,-1,"",-1,3,0],[1,0,"L",0,2,1],[2,0,"R",0,3,1],[3,1,"L",0,1,2],[4,1,"R",1,2,2],[5,2,"L",0,2,2],[6,2,"R",2,1,3],[7,3,"L",3,0,3],[8,3,"R",1,3,3],[9,4,"L",4,1,4],[10,4,"R",1,0,4],[11,5,"L",5,2,4],[12,5,"R",0,1,5],[13,6,"L",2,3,5],[14,6,"R",6,0,5],[15,7,"L",3,1,6],[16,8,"L",8,2,6],[17,8,"R",8,1,6],[18,9,"L",4,0,6],[19,11,"L",5,1,7],[20,11,"R",11,2,7],[21,12,"L",12,0,7],[22,13,"L",13,3,7],[23,13,"R",2,1,7],[24,10,"L",10,1,8],[25,14,"R",6,2,8],[26,16,"R",8,0,8],[27,20,"L",11,1,8],[28,22,"L",13,2,8]];
+var M=RAW.map(function(r,i){return{i:i,n:NAMES[i],id:"SKJ"+(1001+i),par:r[1],side:r[2],sp:r[3],pk:r[4],bv:PKV[r[4]],w:r[5],L:null,R:null,act:true,W:[]}});
+M.forEach(function(m){if(m.par>=0)M[m.par][m.side]=m.i});
+M[10].act=false;M[21].act=false;
+var ME=M[0];
+function sub(i){var a=[];(function g(j){if(j==null)return;a.push(M[j]);g(M[j].L);g(M[j].R)})(i);return a}
+function legBV(i,s,wk){return sub(M[i][s]).reduce(function(t,m){return t+(wk==null||m.w==wk?m.bv:0)},0)}
+/* स्पॉन्सर पीढ़ी: x, a के नीचे कौन-सी पीढ़ी में है (1 = Direct) */
+function gen(x,a){var g=0,y=x;while(y.sp>=0){g++;if(y.sp==a.i)return g;y=M[y.sp];if(g>6)break}return 0}
+function gens(a,g){return M.filter(function(x){return x!==a&&gen(x,a)==g})}
+/* ================= हफ़्ता: मंगलवार से सोमवार · क्लोज़िंग सोमवार रात · पे-आउट बुधवार ================= */
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+var WS=new Date(TODAY);WS.setDate(WS.getDate()-((WS.getDay()+5)%7));/* इस हफ़्ते का मंगलवार */
+function wkDates(w){var st=new Date(WS);st.setDate(st.getDate()-(8-w)*7);var en=new Date(st);en.setDate(en.getDate()+6);var pay=new Date(en);pay.setDate(pay.getDate()+2);return{st:st,en:en,pay:pay}}
+/* 1) हर मेंबर की अपनी इनकम (कूपन + लेवल + मैचिंग) */
+M.forEach(function(m){var cfL=0,cfR=0;
+ for(var w=1;w<=8;w++){var nL=legBV(m.i,"L",w),nR=legBV(m.i,"R",w),tL=nL+cfL,tR=nR+cfR,mt=m.w<=w?Math.min(tL,tR):0;
+  var dir=M.filter(function(x){return x.w==w&&x.sp==m.i}).reduce(function(t,x){return t+x.bv},0);
+  var lv=[1,2,3].map(function(g){return gens(m,g).filter(function(x){return x.w==w}).reduce(function(t,x){return t+x.bv},0)});
+  var c=dir*PLAN.coupon/100,l=lv[0]*PLAN.l1/100+lv[1]*PLAN.l2/100+lv[2]*PLAN.l3/100,mi=mt*PLAN.match/100;
+  m.W.push(Object.assign({w:w,nL:nL,nR:nR,cfL0:cfL,cfR0:cfR,tL:tL,tR:tR,mt:mt,dir:dir,lv:lv,c:c,l:l,mi:mi,base:c+l+mi},wkDates(w)));
+  cfL=tL-mt;cfR=tR-mt}});
+/* 2) टीम बिल्डिंग बोनस: Direct (5%), उनके Direct (3%), उनके Direct (2%) की इनकम पर */
+M.forEach(function(m){m.W.forEach(function(W,k){var parts=[0,1,2].map(function(g){return gens(m,g+1).reduce(function(t,x){return t+x.W[k].base},0)});
+ W.tbp=parts;W.tb=parts[0]*PLAN.tb[0]/100+parts[1]*PLAN.tb[1]/100+parts[2]*PLAN.tb[2]/100;
+ W.gross=W.base+W.tb;W.tds=W.gross*PLAN.tds/100;W.adm=W.gross*PLAN.adm/100;W.net=W.gross-W.tds-W.adm;W.paid=W.pay<=TODAY&&W.w<8})});
+function tot(m,k){return m.W.reduce(function(t,w){return t+w[k]},0)}
+function months(m){var o={};m.W.forEach(function(w){var k=w.en.getFullYear()+"-"+("0"+(w.en.getMonth()+1)).slice(-2);var x=o[k]=o[k]||{k:k,gross:0,tds:0,adm:0,net:0,n:0,paid:0};x.gross+=w.gross;x.tds+=w.tds;x.adm+=w.adm;x.net+=w.net;x.n++;if(w.paid)x.paid+=w.net});return o}
+/* ================= मदद ================= */
+function $(i){return document.getElementById(i)}
+function inr(v){return"₹"+Math.round(v).toLocaleString("en-IN")}
+function bvf(v){return v>=1e5?(+(v/1e5).toFixed(2))+" लाख":v>=1000?(v/1e3)+"K":String(v)}
+function dt(d){return d.toLocaleDateString("hi-IN",{day:"numeric",month:"short"})}
+function day(d){return d.toLocaleDateString("hi-IN",{weekday:"short",day:"numeric",month:"short"})}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2200)}
+function ini(n){return n.split(" ").map(function(x){return x.charAt(0)}).join("").slice(0,2)}
+var PHOTO=null;try{PHOTO=localStorage.getItem("skj_demo_photo")}catch(e){}
+function pav(m,sz){return'<div class="pav k'+(m.bv/1000)+'" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz/2.8)+'px">'+(m===ME&&PHOTO?'<img class="ph" src="'+PHOTO+'" alt="">':ini(m.n))+'</div>'}
+function rank(m){var t=sub(m.i).length-1;return t>=20?"💎 Gold Leader":t>=6?"⭐ Silver Leader":t>=2?"🔹 Star":"🌱 Member"}
+var COL=["#38bdf8","#0284c7","#075985","#f59e0b"];
+/* ================= पेज ================= */
+var TABS=[["dash","🏠","डैशबोर्ड"],["team","🌳","मेरी टीम"],["biz","📊","बिज़नेस"],["pay","💰","पे-आउट"],["prof","👤","प्रोफ़ाइल"]],TAB="dash",ROOT=0;
+function nav(){$("side").innerHTML='<div class="me">'+pav(ME,44)+'<div><b>'+ME.n+'</b><div class="note">'+ME.id+' · '+rank(ME)+'</div></div></div>'+TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(t[0]==TAB?"on":"")+'">'+t[1]+' '+t[2]+'</button>'}).join("")+'<div style="flex:1"></div><div class="note" style="padding:8px">SK Jewellers · SUVARNA KALA</div>';
+ $("tabbar").innerHTML=TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(t[0]==TAB?"on":"")+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")}
+function go(t){TAB=t;nav();$("ttl").textContent=TABS.find(function(x){return x[0]==t})[2];$("body").innerHTML=V[t]();$("body").scrollTop=0;if(t=="team")centerTree()}
+var V={};
+/* --- सबसे ऊपर का कॉम्पैक्ट हिस्सा: फ़ोटो+ID+नाम | BV | कमाई --- */
+function head(m){var C=m.W[7],tBV=legBV(m.i,"L")+legBV(m.i,"R"),wBV=C.nL+C.nR,mo=months(m),mk=Object.keys(mo).pop();
+ return'<div class="top3"><div class="idc">'+pav(m,58)+'<b>'+m.n+'</b><small>'+m.id+'</small><span class="rk">'+rank(m)+'</span></div>'+
+ '<div class="bvc"><div><small>📦 कुल बिज़नेस वॉल्यूम (BV)</small><div class="v">'+bvf(tBV)+'</div></div><div class="r2"><div><small>इस हफ़्ते BV</small><b>'+bvf(wBV)+'</b></div><div><small>मेरा पैकेज</small><b>'+PLAN.pk[m.pk][0]+'g · '+bvf(m.bv)+'</b></div></div></div></div>'+
+ '<div class="ern"><div><small>कुल कमाई</small><b>'+inr(tot(m,"net"))+'</b></div><div class="mid"><small>इस हफ़्ते की कमाई</small><b>'+inr(C.net)+'</b><i>⏳ क्लोज़िंग '+dt(C.en)+'</i></div><div><small>इस महीने</small><b>'+inr(mo[mk].net)+'</b></div></div>'}
+function charts(m){var C=m.W[7],mx=Math.max.apply(null,m.W.map(function(w){return w.net}))||1,L=C.tL,R=C.tR,mxLR=Math.max(L,R)||1;
+ var parts=[C.c,C.l,C.mi,C.tb],s=parts.reduce(function(a,b){return a+b},0),o=25,dn='<svg viewBox="0 0 42 42" width="78" height="78"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#e5eef7" stroke-width="6"/>';
+ if(s>0)parts.forEach(function(x,i){if(x<=0)return;var pc=x/s*100;dn+='<circle cx="21" cy="21" r="15.9" fill="none" stroke="'+COL[i]+'" stroke-width="6" stroke-dasharray="'+pc+' '+(100-pc)+'" stroke-dashoffset="'+o+'"/>';o-=pc});
+ dn+='<text x="21" y="20" text-anchor="middle" font-size="5" fill="#5a6b82">इस हफ़्ते</text><text x="21" y="26.5" text-anchor="middle" font-size="6" font-weight="700" fill="#075985">'+(s>=1000?(s/1000).toFixed(1)+"K":Math.round(s))+'</text></svg>';
+ return'<div class="mini"><div class="card"><h4>⚖️ Left / Right (इस हफ़्ते)</h4><div class="lr"><span>L</span><div class="bar"><i style="width:'+(L/mxLR*100)+'%;background:#38bdf8"></i></div><b>'+bvf(L)+'</b></div><div class="lr"><span>R</span><div class="bar"><i style="width:'+(R/mxLR*100)+'%;background:#0284c7"></i></div><b>'+bvf(R)+'</b></div><div class="dd">मैच: <b>'+bvf(C.mt)+'</b> · शेष: L '+bvf(L-C.mt)+' · R '+bvf(R-C.mt)+'</div></div>'+
+ '<div class="card"><h4>🧾 कमाई का हिस्सा</h4><div class="dl">'+dn+'<ul>'+["कूपन","लेवल","मैचिंग","टीम बोनस"].map(function(n,i){return'<li><i style="background:'+COL[i]+'"></i>'+n+' '+(s?Math.round(parts[i]/s*100):0)+'%</li>'}).join("")+'</ul></div></div></div>'+
+ '<div class="card" style="padding:12px"><h4 style="margin:0 0 4px;font-size:12.5px;color:#334155;display:flex;justify-content:space-between">📈 हफ़्तेवार कमाई (Net) <span class="note">8 हफ़्ते</span></h4><svg viewBox="0 0 320 96" style="width:100%;height:auto;display:block"><defs><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/></linearGradient></defs>'+
+ m.W.map(function(w,i){var h=Math.max(2,w.net/mx*62),x=8+i*39.5;return'<rect x="'+x+'" y="'+(74-h)+'" width="24" height="'+h+'" rx="5" fill="'+(i==7?"url(#gb)":"#bae6fd")+'"/><text x="'+(x+12)+'" y="88" font-size="7.5" text-anchor="middle" fill="#5a6b82">'+dt(w.en)+'</text>'+(w.net?'<text x="'+(x+12)+'" y="'+(71-h)+'" font-size="7" text-anchor="middle" fill="#075985">'+(w.net>=1000?(w.net/1000).toFixed(1)+"K":Math.round(w.net))+'</text>':"")}).join("")+'</svg></div>'}
+V.dash=function(){var m=ME,C=m.W[7],all=sub(0).length-1,act=sub(0).filter(function(x){return x.act}).length-1,dir=gens(m,1).length;
+ return head(m)+charts(m)+
+ '<div class="grid g4" style="margin-bottom:12px"><div class="kpi"><small>कुल टीम</small><b>'+all+'</b><i>✔ '+act+' एक्टिव</i></div><div class="kpi"><small>मेरे Direct</small><b>'+dir+'</b><i>3 पीढ़ी: '+(gens(m,1).length+gens(m,2).length+gens(m,3).length)+'</i></div><div class="kpi"><small>अगली क्लोज़िंग</small><b style="font-size:15px">'+day(C.en)+'</b><i>रात 12 बजे</i></div><div class="kpi"><small>अगला पे-आउट</small><b style="font-size:15px">'+day(C.pay)+'</b><i>बैंक में</i></div></div>'+
+ '<div class="card"><h3>🧾 इस हफ़्ते का पूरा हिसाब</h3>'+brk(C)+'</div>'+
+ '<div class="card"><h3>🆕 इस हफ़्ते नए जुड़े</h3><div class="list">'+M.filter(function(x){return x.w==8}).map(item).join("")+'</div></div>'};
+function brk(w){var rows=[["🎟️ कूपन रिडीम","Direct BV "+bvf(w.dir)+" × "+PLAN.coupon+"%",w.c],["🪜 लेवल इनकम","L1 "+bvf(w.lv[0])+"×"+PLAN.l1+"% · L2 "+bvf(w.lv[1])+"×"+PLAN.l2+"% · L3 "+bvf(w.lv[2])+"×"+PLAN.l3+"%",w.l],["⚖️ मैचिंग इनकम",bvf(w.mt)+" × "+PLAN.match+"%",w.mi],["🏆 टीम बिल्डिंग बोनस","Direct की इनकम "+inr(w.tbp[0])+"×"+PLAN.tb[0]+"% · 2री पीढ़ी "+inr(w.tbp[1])+"×"+PLAN.tb[1]+"% · 3री "+inr(w.tbp[2])+"×"+PLAN.tb[2]+"%",w.tb]];
+ return'<div class="list">'+rows.map(function(r){return'<div class="it"><div class="m"><b>'+r[0]+'</b><span class="note">'+r[1]+'</span></div><b>'+inr(r[2])+'</b></div>'}).join("")+
+ '<div class="it"><div class="m"><b>कुल (Gross)</b></div><b>'+inr(w.gross)+'</b></div><div class="it"><div class="m"><span class="note">TDS '+PLAN.tds+'%</span></div><span class="note">− '+inr(w.tds)+'</span></div><div class="it"><div class="m"><span class="note">एडमिन चार्ज '+PLAN.adm+'%</span></div><span class="note">− '+inr(w.adm)+'</span></div>'+
+ '<div class="it" style="background:var(--soft);border-radius:10px;padding:9px 8px"><div class="m"><b style="color:var(--p3)">आपको मिलेगा (Net)</b><span class="note">पे-आउट: '+day(w.pay)+'</span></div><b style="color:var(--p3);font-size:16px">'+inr(w.net)+'</b></div></div>'}
+function item(m){return'<div class="it" data-n="'+m.i+'" style="cursor:pointer">'+pav(m,36)+'<div class="m"><b>'+m.n+'</b><span class="note">'+m.id+' · '+(m.side=="L"?"⬅ Left":m.side=="R"?"Right ➡":"Root")+' · Sponsor: '+(m.sp>=0?M[m.sp].n:"Company")+'</span></div><div style="text-align:right"><span class="pill bl">'+PLAN.pk[m.pk][0]+'g</span><div class="note">BV '+bvf(m.bv)+'</div></div></div>'}
+/* --- किसी मेंबर पर टैप: उसका छोटा डैशबोर्ड --- */
+function sheet(i){var m=M[i],s=document.createElement("div");s.className="sheet";s.innerHTML='<div class="in"><div class="hd"><b>👤 मेंबर की जानकारी</b><button class="btn o sm" data-x>✕</button></div>'+head(m)+charts(m)+
+ '<div class="card"><h3>📋 विवरण</h3><div class="prof"><div><small>Sponsor</small><b>'+(m.sp>=0?M[m.sp].n+" ("+M[m.sp].id+")":"Company")+'</b></div><div><small>प्लेसमेंट</small><b>'+(m.par>=0?M[m.par].n+" के "+(m.side=="L"?"Left":"Right"):"Root")+'</b></div><div><small>जुड़े</small><b>'+dt(m.W[Math.max(0,m.w-1)].st)+'</b></div><div><small>स्थिति</small><b>'+(m.act?"✔ एक्टिव":"🔴 इनएक्टिव")+'</b></div></div>'+
+ '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn sm" data-root="'+m.i+'">🌳 इसकी टीम देखें</button><button class="btn o sm" onclick="toast(\'डेमो: कॉल / WhatsApp\')">📞 संपर्क</button></div></div></div>';
+ $("app").appendChild(s);s.onclick=function(e){if(e.target===s||e.target.closest("[data-x]"))s.remove();var r=e.target.closest("[data-root]");if(r){s.remove();ROOT=+r.getAttribute("data-root");go("team")}}}
+V.team=function(){var r=M[ROOT];
+ return'<div class="card"><h3>🌳 बाइनरी ट्री '+(ROOT?'<button class="btn o sm" data-top>⬆ मुझसे शुरू</button>':"")+'</h3><div style="display:flex;gap:8px;margin-bottom:8px"><input id="q" placeholder="ID या नाम से खोजें (जैसे SKJ1005)"><button class="btn sm" id="qs">🔍</button></div>'+
+ '<div class="lgd"><span><i class="k10"></i>1.5g</span><span><i class="k20"></i>3g</span><span><i class="k50"></i>7.5g</span><span><i class="k100"></i>15g</span><span>⚪ खाली</span><span>🔴 इनएक्टिव</span></div>'+
+ '<div class="tree" id="tree"><ul>'+node(ROOT,0)+'</ul></div><p class="note">किसी पर टैप करें → उसकी फ़ोटो, ID, BV और कमाई दिखेगी।</p></div>'+
+ '<div class="grid g2 st"><div class="card"><h3>⬅ Left <span class="pill bl">'+sub(r.L).length+' · '+bvf(legBV(ROOT,"L"))+'</span></h3><div class="list">'+sub(r.L).slice(0,6).map(item).join("")+'</div></div><div class="card"><h3>Right ➡ <span class="pill bl">'+sub(r.R).length+' · '+bvf(legBV(ROOT,"R"))+'</span></h3><div class="list">'+sub(r.R).slice(0,6).map(item).join("")+'</div></div></div>'+
+ '<div class="card"><h3>👥 मेरे Direct और उनकी टीम (3 पीढ़ी)</h3><div class="list">'+[1,2,3].map(function(g){return'<div class="note" style="margin:8px 0 2px;font-weight:600;color:var(--p3)">'+g+(g==1?"ली":"री")+' पीढ़ी · टीम बोनस '+PLAN.tb[g-1]+'%</div>'+gens(ME,g).map(item).join("")}).join("")+'</div></div>'};
+function node(i,d){if(i==null)return'<li><div class="nd em"><div class="a">+</div>खाली</div></li>';var m=M[i],ch=d<3&&(m.L!=null||m.R!=null||d<2)?'<ul>'+node(m.L,d+1)+node(m.R,d+1)+'</ul>':"";
+ return'<li><div class="nd'+(m===ME?" me":"")+'" data-n="'+i+'">'+pav(m,30).replace('class="pav','class="a pav')+'<b>'+m.n+'</b>'+m.id+(m.act?"":" 🔴")+'<div style="color:#0284c7;font-weight:600">L '+bvf(legBV(i,"L"))+' | R '+bvf(legBV(i,"R"))+'</div></div>'+ch+'</li>'}
+function centerTree(){var t=$("tree");if(t)t.scrollLeft=(t.scrollWidth-t.clientWidth)/2}
+V.biz=function(){var W=ME.W;return'<div class="card"><h3>📊 हफ़्तेवार बिज़नेस और मैचिंग</h3><div class="tw"><table><tr><th>हफ़्ता (मंगल–सोम)</th><th>नया L</th><th>नया R</th><th>L (शेष सहित)</th><th>R (शेष सहित)</th><th>मैच</th><th>मैचिंग '+PLAN.match+'%</th><th>शेष L</th><th>शेष R</th></tr>'+
+ W.slice().reverse().map(function(w){return'<tr><td>'+dt(w.st)+'–'+dt(w.en)+'</td><td>'+bvf(w.nL)+'</td><td>'+bvf(w.nR)+'</td><td>'+bvf(w.tL)+'</td><td>'+bvf(w.tR)+'</td><td><b>'+bvf(w.mt)+'</b></td><td><b>'+inr(w.mi)+'</b></td><td>'+bvf(w.tL-w.mt)+'</td><td>'+bvf(w.tR-w.mt)+'</td></tr>'}).join("")+'</table></div>'+
+ '<div class="f" style="margin-top:10px">L = नया L + पिछला शेष L · R = नया R + पिछला शेष R<br>मैच = कम वाली साइड · मैचिंग इनकम = मैच × '+PLAN.match+'%<br>बचा हुआ अगले हफ़्ते "शेष" (Carry Forward) में जुड़ता है।</div></div>'+
+ '<div class="card"><h3>🪜 लेवल बिज़नेस (Sponsor के हिसाब से)</h3><div class="tw"><table><tr><th>लेवल</th><th>लोग</th><th>कुल BV</th><th>%</th><th>लेवल इनकम</th></tr>'+[1,2,3].map(function(g){var a=gens(ME,g),bv=a.reduce(function(t,m){return t+m.bv},0),p=PLAN["l"+g];return'<tr><td>Level '+g+'</td><td>'+a.length+'</td><td>'+bvf(bv)+'</td><td>'+p+'%</td><td><b>'+inr(bv*p/100)+'</b></td></tr>'}).join("")+'</table></div></div>'+
+ '<div class="card"><h3>🏆 टीम बिल्डिंग बोनस — कैसे बनता है</h3><div class="tw"><table><tr><th>पीढ़ी</th><th>लोग</th><th>उनकी कुल इनकम</th><th>%</th><th>आपका बोनस</th></tr>'+[0,1,2].map(function(g){var inc=W.reduce(function(t,w){return t+w.tbp[g]},0);return'<tr><td>'+(g+1)+(g?"री":"ली")+' पीढ़ी</td><td>'+gens(ME,g+1).length+'</td><td>'+inr(inc)+'</td><td>'+PLAN.tb[g]+'%</td><td><b>'+inr(inc*PLAN.tb[g]/100)+'</b></td></tr>'}).join("")+'</table></div>'+
+ '<div class="ex" style="margin-top:10px">उदाहरण: <b>रविंद्र माथुर</b> ने <b>सरिता</b> को जोड़ा (1ली पीढ़ी)। सरिता की इनकम ₹10,000 → रविंद्र को '+PLAN.tb[0]+'% = <b>'+inr(10000*PLAN.tb[0]/100)+'</b>।<br>सरिता ने <b>अंश</b> को जोड़ा। अंश की इनकम ₹10,000 → सरिता को '+PLAN.tb[0]+'% = <b>'+inr(10000*PLAN.tb[0]/100)+'</b>, रविंद्र को (2री पीढ़ी) '+PLAN.tb[1]+'% = <b>'+inr(10000*PLAN.tb[1]/100)+'</b>।<br><span class="note">टीम बोनस नीचे वालों की कूपन + लेवल + मैचिंग इनकम पर गिना गया है।</span></div></div>'+
+ '<div class="card"><h3>📦 पैकेज और BV</h3><div class="grid g4">'+PLAN.pk.map(function(p,i){var a=sub(0).filter(function(m){return m!==ME&&m.pk==i});return'<div class="kpi"><small>'+p[0]+' ग्राम = BV '+bvf(p[1])+'</small><b>'+a.length+' लोग</b><i>'+bvf(a.length*p[1])+'</i></div>'}).join("")+'</div></div>'};
+V.pay=function(){var W=ME.W,C=W[7],mo=months(ME),mk=Object.keys(mo).reverse();
+ return'<div class="ern"><div><small>कुल कमाई (Net)</small><b>'+inr(tot(ME,"net"))+'</b></div><div class="mid"><small>इस हफ़्ते</small><b>'+inr(C.net)+'</b><i>पे-आउट '+day(C.pay)+'</i></div><div><small>इस महीने</small><b>'+inr(mo[mk[0]].net)+'</b></div></div>'+
+ '<div class="card"><h3>📅 हफ़्तेवार पे-आउट <span class="note">क्लोज़िंग सोमवार · भुगतान बुधवार</span></h3><div class="tw"><table><tr><th>हफ़्ता</th><th>कूपन</th><th>लेवल</th><th>मैचिंग</th><th>टीम बोनस</th><th>कुल</th><th>TDS '+PLAN.tds+'%</th><th>एडमिन '+PLAN.adm+'%</th><th>Net</th><th>भुगतान</th></tr>'+
+ W.slice().reverse().map(function(w){return'<tr><td>'+dt(w.st)+'–'+dt(w.en)+'</td><td>'+inr(w.c)+'</td><td>'+inr(w.l)+'</td><td>'+inr(w.mi)+'</td><td>'+inr(w.tb)+'</td><td>'+inr(w.gross)+'</td><td>−'+inr(w.tds)+'</td><td>−'+inr(w.adm)+'</td><td><b>'+inr(w.net)+'</b></td><td>'+(w.paid?'<span class="pill ok">✔ '+dt(w.pay)+'</span>':'<span class="pill wa">⏳ '+dt(w.pay)+'</span>')+'</td></tr>'}).join("")+
+ '<tr style="background:#f8fbff"><td><b>कुल</b></td><td>'+inr(tot(ME,"c"))+'</td><td>'+inr(tot(ME,"l"))+'</td><td>'+inr(tot(ME,"mi"))+'</td><td>'+inr(tot(ME,"tb"))+'</td><td><b>'+inr(tot(ME,"gross"))+'</b></td><td>−'+inr(tot(ME,"tds"))+'</td><td>−'+inr(tot(ME,"adm"))+'</td><td><b>'+inr(tot(ME,"net"))+'</b></td><td></td></tr></table></div></div>'+
+ '<div class="card"><h3>🗓️ महीनेवार कुल</h3><div class="list">'+mk.map(function(k){var x=mo[k],d=new Date(k+"-01");return'<div class="it"><div class="m"><b>'+d.toLocaleDateString("hi-IN",{month:"long",year:"numeric"})+'</b><span class="note">'+x.n+' हफ़्ते · कुल '+inr(x.gross)+' · TDS '+inr(x.tds)+' · एडमिन '+inr(x.adm)+'</span></div><div style="text-align:right"><b>'+inr(x.net)+'</b><div class="note">मिल चुका '+inr(x.paid)+'</div></div></div>'}).join("")+'</div></div>'+
+ '<div class="card"><h3>🏦 भुगतान कैसे आता है</h3><p class="note" style="margin:0">हफ़्ता मंगलवार से सोमवार तक गिना जाता है। <b>सोमवार रात क्लोज़िंग</b> होती है, और Net रक़म (TDS '+PLAN.tds+'% + एडमिन '+PLAN.adm+'% कटकर) <b>बुधवार</b> को आपके KYC वाले बैंक खाते में जाती है।</p></div>'};
+V.prof=function(){return'<div class="card" style="display:flex;gap:14px;align-items:center">'+pav(ME,70)+'<div style="flex:1"><b style="font-size:18px">'+ME.n+'</b><div class="note">'+ME.id+' · जुड़े: 12 अगस्त 2026</div><span class="pill ok">✔ KYC पूरा</span> <span class="pill bl">'+rank(ME)+'</span><div style="margin-top:8px"><label class="btn o sm" style="display:inline-flex;margin:0;color:var(--p)">📷 फ़ोटो बदलें<input type="file" accept="image/*" id="phIn" style="display:none"></label></div></div></div>'+
+ '<div class="card"><h3>👤 मेरी जानकारी</h3><div class="prof"><div><small>मोबाइल</small><b>98XXXXXX10</b></div><div><small>ईमेल</small><b>ravindra.m****@gmail.com</b></div><div><small>Sponsor</small><b>SK Jewellers (Company)</b></div><div><small>प्लेसमेंट</small><b>Root</b></div><div><small>पैकेज</small><b>'+PLAN.pk[ME.pk][0]+' ग्राम · BV '+bvf(ME.bv)+'</b></div><div><small>शहर</small><b>भोपाल, मध्य प्रदेश</b></div><div><small>नॉमिनी</small><b>सरिता माथुर</b></div><div><small>गोल्ड कूपन</small><b>50% · 2 बाकी</b></div></div></div>'+
+ '<div class="card"><h3>🏦 बैंक व KYC</h3><div class="prof"><div><small>PAN</small><b>ABCPM****K</b></div><div><small>आधार</small><b>XXXX XXXX 4821</b></div><div><small>बैंक</small><b>SBI · ****5521</b></div><div><small>IFSC</small><b>SBIN000XXXX</b></div></div></div>'+
+ '<div class="card"><h3>🔗 मेरा जॉइनिंग लिंक</h3><input readonly value="https://skj…/join?sp=SKJ1001"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" onclick="toast(\'डेमो: WhatsApp खुलेगा\')">💬 WhatsApp</button><button class="btn o sm" onclick="toast(\'डेमो: Left का लिंक\')">⬅ Left लिंक</button><button class="btn o sm" onclick="toast(\'डेमो: Right का लिंक\')">Right लिंक ➡</button></div></div>'+
+ '<div class="card"><h3>🔒 पासवर्ड बदलें</h3><label>पुराना पासवर्ड</label><input type="password"><label>नया पासवर्ड</label><input type="password"><button class="btn" style="margin-top:12px" onclick="toast(\'डेमो: पासवर्ड बदला गया ✅\')">सेव करें</button></div>'};
+/* ================= घटनाएँ ================= */
+function login(){var u=$("uid").value.trim().toUpperCase(),p=$("pw").value;if(u!="SKJ1001"||p!="demo123"){$("err").textContent="ID या पासवर्ड गलत है (डेमो: SKJ1001 / demo123)";return}$("err").textContent="";$("login").style.display="none";$("app").classList.add("on");go("dash");toast("स्वागत है, "+ME.n+" 🙏")}
+$("go").onclick=login;$("pw").onkeydown=function(e){if(e.key=="Enter")login()};
+$("fg").onclick=function(e){e.preventDefault();toast("डेमो: रजिस्टर्ड मोबाइल पर OTP भेजा जाएगा")};
+$("out").onclick=function(){$("app").classList.remove("on");$("login").style.display=""};
+document.addEventListener("click",function(e){if(e.target.closest(".sheet"))return;var t=e.target.closest("[data-t]");if(t){go(t.getAttribute("data-t"));return}
+ var n=e.target.closest("[data-n]");if(n){sheet(+n.getAttribute("data-n"));return}
+ if(e.target.closest("[data-top]")){ROOT=0;go("team");return}
+ if(e.target.id=="qs"){var q=$("q").value.trim().toLowerCase(),f=M.find(function(m){return m.id.toLowerCase()==q||m.n.indexOf($("q").value.trim())>=0});if(f&&q){ROOT=f.i;go("team")}else toast("नहीं मिला")}});
+document.addEventListener("change",function(e){if(e.target.id!="phIn"||!e.target.files[0])return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=200;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,200,200);PHOTO=c.toDataURL("image/jpeg",.85);try{localStorage.setItem("skj_demo_photo",PHOTO)}catch(x){}go("prof");toast("फ़ोटो लग गई ✅")};im.src=r.result};r.readAsDataURL(e.target.files[0])});
+document.querySelectorAll(".demo .sw button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".demo .sw button").forEach(function(x){x.classList.toggle("on",x===b)});$("stage").className="stage "+b.getAttribute("data-v");if(TAB=="team")setTimeout(centerTree,50)}});
+nav();
+</script>
+
+</body>
+</html>
