@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>स्वर्ण कला ज्वेलर्स – SKJ | Hallmark Gold · Plan · Calculator</title>
 <meta name="description" content="Suvarna Kala Jewellers Pvt. Ltd. — BIS HUID हॉलमार्क गोल्ड, आज का लाइव रेट, गोल्ड कैलकुलेटर, SKJ प्लान और कमाई कैलकुलेटर।">
-<meta name="theme-color" content="#0b0907">
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("skj_theme")||"gold");if(localStorage.getItem("skj_lang")=="en")document.documentElement.lang="en"}catch(e){}</script>
+<meta name="theme-color" content="#f2f7fc">
+<script>try{if(localStorage.getItem("skj_thv")!="2"){localStorage.setItem("skj_thv","2");localStorage.removeItem("skj_theme")}document.documentElement.setAttribute("data-theme",localStorage.getItem("skj_theme")||"sky");if(localStorage.getItem("skj_lang")=="en")document.documentElement.lang="en"}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="skj-192.png"><link rel="apple-touch-icon" href="skj-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -171,6 +171,72 @@ html[data-theme="maroon"]{--bg:#140608;--bg2:#1c0a0e;--card:#231014;--c1:#2a1117
 html[data-theme="blue"]{--bg:#070b14;--bg2:#0b1220;--card:#0f1726;--c1:#121c2e;--c2:#0b1220;--in:#0a1120;--hdr:rgba(7,11,20,.9);--tk1:#13213a;--tk2:#0a1120;--gold:#8dbbff;--gold2:#3d7fe6;--gold3:#d6e6ff;--tx:#e8f0ff;--mut:#9fb3d6;--line:#1f2e4a}
 html[data-theme="green"]{--bg:#07110c;--bg2:#0a1711;--card:#0e1b14;--c1:#112219;--c2:#0a1610;--in:#09150f;--hdr:rgba(7,17,12,.9);--tk1:#123323;--tk2:#09150f;--gold:#7be6ab;--gold2:#2bb673;--gold3:#d7ffe9;--tx:#e6fff1;--mut:#9fcfb4;--line:#1c3a2b}
 html[data-theme="light"]{--bg:#faf6ec;--bg2:#f3ead2;--card:#fff;--c1:#ffffff;--c2:#fbf4e2;--in:#fffdf6;--hdr:rgba(255,252,244,.95);--tk1:#f6e7b8;--tk2:#fff8e6;--gold:#8f5f00;--gold2:#c99a2e;--gold3:#6b4700;--tx:#2b2208;--mut:#6f5f3a;--line:#e6d9b5}
+/* ===== 🌤️ स्काई थीम — हल्की, प्रोफ़ेशनल ===== */
+html[data-theme="sky"]{--bg:#f2f7fc;--bg2:#e7f1fb;--card:#ffffff;--c1:#ffffff;--c2:#f7fbff;--in:#f5f9fe;--hdr:rgba(255,255,255,.94);--tk1:#e0f0fd;--tk2:#f2f8fe;--gold:#0369a1;--gold2:#0ea5e9;--gold3:#075985;--tx:#0f1e33;--mut:#5a6b82;--line:#d5e3f1;--ok:#059669;--bad:#dc2626;--sk1:#38bdf8;--sk2:#0284c7;--skg:linear-gradient(135deg,#38bdf8,#0284c7)}
+html[data-theme="sky"] body{background:linear-gradient(180deg,#f7fbff 0,#eef5fc 60%,#f2f7fc 100%) fixed}
+html[data-theme="sky"] .gt,html[data-theme="sky"] section .gt,html[data-theme="sky"] .hero .gt{background-image:linear-gradient(100deg,#075985 0%,#0284c7 35%,#38bdf8 50%,#0284c7 65%,#075985 100%)}
+html[data-theme="sky"] .card{background:#fff;border-color:#dbe7f3;box-shadow:0 1px 2px rgba(15,30,51,.04),0 8px 24px rgba(2,132,199,.08)}
+html[data-theme="sky"] .card:hover{border-color:#b9daf3}
+html[data-theme="sky"] .btn{background:var(--skg);color:#fff;box-shadow:0 6px 16px rgba(2,132,199,.25)}
+html[data-theme="sky"] .btn.o{background:#fff;color:var(--gold);border:1px solid #9fd1f3;box-shadow:none}
+html[data-theme="sky"] .btn.s{background:#e8f4fd;color:var(--gold);box-shadow:none}
+html[data-theme="sky"] header,html[data-theme="sky"] header.sc{background:var(--hdr);box-shadow:0 1px 0 #dbe7f3,0 6px 20px rgba(15,30,51,.06)}
+html[data-theme="sky"] .hb nav a{color:#334155}
+html[data-theme="sky"] .hb nav a:hover,html[data-theme="sky"] .hb nav a.on{color:#fff;background:var(--skg)}
+html[data-theme="sky"] .hbt{background:#fff;border-color:#cfe3f4;color:var(--gold)}
+html[data-theme="sky"] .hbt:hover{background:#e8f4fd}
+html[data-theme="sky"] .tk{border-bottom:1px solid #cfe3f4}
+html[data-theme="sky"] .tk span{color:#0f1e33}
+html[data-theme="sky"] .hero{color:var(--tx)}
+html[data-theme="sky"] .hero .bgi{filter:grayscale(.85) brightness(1.35) contrast(.8);opacity:.22}
+html[data-theme="sky"] .hero:after{background:radial-gradient(900px 520px at 78% 25%,rgba(56,189,248,.22),transparent 60%),radial-gradient(700px 400px at 10% 90%,rgba(14,165,233,.12),transparent 60%),linear-gradient(180deg,rgba(242,247,252,.55),var(--bg) 96%)}
+html[data-theme="sky"] .hero p.lead{color:#334155}
+html[data-theme="sky"] .hero .note{color:var(--mut)}
+html[data-theme="sky"] .hero h1{color:#0f1e33}
+html[data-theme="sky"] .pill{background:#e8f4fd;border-color:#9fd1f3;color:var(--gold)}
+html[data-theme="sky"] .rc{background:#fff;border-color:#cfe3f4;box-shadow:0 20px 50px rgba(2,132,199,.15)}
+html[data-theme="sky"] .rc:before{background:radial-gradient(circle,rgba(56,189,248,.25),transparent 70%)}
+html[data-theme="sky"] .rc .big,html[data-theme="sky"] .tot{color:var(--gold);text-shadow:none}
+html[data-theme="sky"] .rc .row{border-bottom-color:#e2edf7}
+html[data-theme="sky"] .feat .ic{background:radial-gradient(circle at 30% 30%,#f0f9ff,#cde9fb)}
+html[data-theme="sky"] .feat .n{color:rgba(2,132,199,.08)}
+html[data-theme="sky"] input,html[data-theme="sky"] select,html[data-theme="sky"] textarea{background:#fff;border-color:#cfe0f0;color:var(--tx)}
+html[data-theme="sky"] input:focus,html[data-theme="sky"] select:focus,html[data-theme="sky"] textarea:focus{border-color:#0ea5e9;box-shadow:0 0 0 3px rgba(14,165,233,.18)}
+html[data-theme="sky"] .kbar i{background:linear-gradient(90deg,#0ea5e9,#7dd3fc)}
+html[data-theme="sky"] .kchips button.on,html[data-theme="sky"] .chips button.on,html[data-theme="sky"] .tabs button.on,html[data-theme="sky"] .wch button.on,html[data-theme="sky"] .trs .on i{background:var(--skg);color:#fff;border-color:#0284c7}
+html[data-theme="sky"] .chips button,html[data-theme="sky"] .wch button,html[data-theme="sky"] .kchips button{background:#fff;border-color:#b9daf3;color:var(--gold)}
+html[data-theme="sky"] .pk,html[data-theme="sky"] .stp{border-color:#d5e3f1}
+html[data-theme="sky"] .pk .bv,html[data-theme="sky"] .adv{background:#e8f4fd;border-color:#9fd1f3;color:var(--gold)}
+html[data-theme="sky"] .pk.hot:before,html[data-theme="sky"] .toast{background:var(--skg);color:#fff}
+html[data-theme="sky"] .steps div:before{background:var(--skg);color:#fff}
+html[data-theme="sky"] .scn tr.best td{background:#e8f4fd;color:var(--gold)}
+html[data-theme="sky"] .disc{border-color:#b9daf3;background:#f5faff}
+html[data-theme="sky"] .vid{box-shadow:0 24px 60px rgba(15,30,51,.18);border-color:#cfe3f4}
+html[data-theme="sky"] .ov{background:rgba(15,30,51,.55)}
+html[data-theme="sky"] #thp button.on{box-shadow:0 0 0 2px rgba(14,165,233,.35)}
+html[data-theme="sky"] .ptab button.on{background:#e8f4fd;border-color:#0284c7;box-shadow:0 0 0 2px rgba(14,165,233,.25)}
+html[data-theme="sky"] #tabbar{background:rgba(255,255,255,.96);border-top:1px solid #dbe7f3;box-shadow:0 -6px 20px rgba(15,30,51,.06)}
+html[data-theme="sky"] #tabbar button{color:#64748b}
+html[data-theme="sky"] #tabbar button.on{color:#0284c7;background:#e8f4fd}
+html[data-theme="sky"] .ahRate{background:linear-gradient(135deg,#0ea5e9 0%,#0284c7 55%,#075985 100%);border:0;color:#fff;box-shadow:0 14px 34px rgba(2,132,199,.35)}
+html[data-theme="sky"] .ahRate .t{color:#e0f2fe}html[data-theme="sky"] .ahRate .b b{color:#fff}html[data-theme="sky"] .ahRate .b small,html[data-theme="sky"] .ahRate .r small{color:#bae6fd}
+html[data-theme="sky"] .ahRate .r div{background:rgba(255,255,255,.14)}html[data-theme="sky"] .ahRate .r b{color:#fff}
+html[data-theme="sky"] .ahG button{background:#fff;border-color:#dbe7f3;color:#1e293b;box-shadow:0 2px 8px rgba(15,30,51,.04)}
+html[data-theme="sky"] .ahG button i{background:#e8f4fd}
+html[data-theme="sky"] .ahBan{background:var(--skg);color:#fff}html[data-theme="sky"] .ahBan small{opacity:.9}
+html[data-theme="sky"] .ahTrk,html[data-theme="sky"] .ahDesk,html[data-theme="sky"] .ahW div{background:#fff;border-color:#dbe7f3;color:var(--tx)}
+html[data-theme="sky"] .ahTrk b{color:var(--gold)}
+html[data-theme="sky"] .ahHi img{box-shadow:0 0 0 2px #7dd3fc}html[data-theme="sky"] .ahIc{background:#fff;border-color:#cfe3f4}
+html[data-theme="sky"] #gate{background:radial-gradient(circle at 50% 0%,#dff1fd,#f2f7fc 65%)}
+html[data-theme="sky"] #gate .gc{background:#fff;border-color:#cfe3f4;box-shadow:0 20px 60px rgba(2,132,199,.18)}
+html[data-theme="sky"] #gate h2{color:var(--gold)}html[data-theme="sky"] #gate p,html[data-theme="sky"] #gate label{color:#475569}
+html[data-theme="sky"] #gate input,html[data-theme="sky"] #gate .pre span{background:#f8fbff;border-color:#cfe0f0;color:var(--tx)}
+html[data-theme="sky"] #gate .pre span{color:var(--gold)}html[data-theme="sky"] #gate small{color:#64748b}
+html[data-theme="sky"] #gate img{box-shadow:0 0 0 3px #7dd3fc}html[data-theme="sky"] #gate .gl{color:var(--gold);border-color:#9fd1f3}
+html[data-theme="sky"] #splash{background:#f2f7fc}html[data-theme="sky"] #splash b{color:#0284c7}
+html[data-theme="sky"] footer{background:#fff}
+html[data-theme="sky"] ::selection{background:#bae6fd}
+html[data-theme="sky"] .kbar{background:#fde8e8;border-color:#f5c2c2}html[data-theme="sky"] .fab .up{background:#fff;color:#0284c7;border-color:#cfe3f4;box-shadow:0 6px 18px rgba(15,30,51,.15)}
 html[data-theme="light"] .card{box-shadow:0 8px 24px rgba(120,90,20,.12)}
 html[data-theme="light"] section .gt{background-image:linear-gradient(100deg,#7a4f00,#b8862b 40%,#6b4700 60%,#a8781f);}
 html[data-theme="light"] .hero .gt{background-image:linear-gradient(100deg,#b8862b 0%,#ffe9a0 25%,#e8bd52 45%,#fff6d0 55%,#c8972f 75%,#ffe39a 100%)}
@@ -265,7 +331,7 @@ body.app #appHome.tabon ~ [data-sec].tabon{padding-top:14px}
 .ahRate .r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ahRate .r div{background:rgba(255,255,255,.06);border-radius:12px;padding:8px}.ahRate .r small{display:block;font-size:11px;color:#cdbb92}.ahRate .r b{font:700 14px Poppins;color:#fff0b8}
 .ahH{font:700 13px Poppins,"Tiro Devanagari Hindi";color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:18px 4px 8px}
 .ahG{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.ahG button{background:var(--card,rgba(255,255,255,.04));border:1px solid rgba(232,189,82,.22);border-radius:16px;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--txt,#f3e6c4);font:500 11.5px Poppins,"Tiro Devanagari Hindi";cursor:pointer;min-height:78px;line-height:1.2;text-align:center}
+.ahG button{background:var(--card,rgba(255,255,255,.04));border:1px solid rgba(232,189,82,.22);border-radius:16px;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tx);font:500 11.5px Poppins,"Tiro Devanagari Hindi";cursor:pointer;min-height:78px;line-height:1.2;text-align:center}
 .ahG button i{font-style:normal;font-size:24px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(232,189,82,.12)}
 .ahG button:active,.ahBan:active,.ahDesk:active,.ahRate:active{transform:scale(.97)}
 .ahBan,.ahDesk{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;cursor:pointer;text-decoration:none}
@@ -1059,8 +1125,8 @@ $("vIn").placeholder=LANG=="en"?"e.g. ktoefwariq":"जैसे ktoefwariq";
 drawAll();drawLegs();drawShop();drawAdv();drawTeam();xCalc();if(document.body.classList.contains("app"))appTab(CURTAB,true);$$("[data-cnt]").forEach(countUp);drawTh();
 var dc=$("docs");if(dc)dc.innerHTML=LANG=="en"?tr(dc.innerHTML):dc.innerHTML.split("⬇ Open").join("⬇ खोलें")}
 $("langBtn").onclick=function(){LANG=LANG=="en"?"hi":"en";try{localStorage.setItem("skj_lang",LANG)}catch(e){}applyLang()};
-var TH=[["gold","सुनहरा","Gold","linear-gradient(135deg,#f3cf6a,#b8862b)","#0b0907"],["maroon","मरून","Maroon","linear-gradient(135deg,#f0c46a,#7a1f2b)","#140608"],["blue","नीला","Blue","linear-gradient(135deg,#8dbbff,#1d3f7a)","#070b14"],["green","हरा","Green","linear-gradient(135deg,#7be6ab,#14583a)","#07110c"],["light","हल्का (सफ़ेद)","Light","linear-gradient(135deg,#fffdf6,#e8bd52)","#faf6ec"]];
-function curTh(){return document.documentElement.getAttribute("data-theme")||"gold"}
+var TH=[["sky","स्काई (हल्का नीला)","Sky","linear-gradient(135deg,#e0f2fe,#0ea5e9)","#f2f7fc"],["gold","सुनहरा","Gold","linear-gradient(135deg,#f3cf6a,#b8862b)","#0b0907"],["maroon","मरून","Maroon","linear-gradient(135deg,#f0c46a,#7a1f2b)","#140608"],["blue","नीला","Blue","linear-gradient(135deg,#8dbbff,#1d3f7a)","#070b14"],["green","हरा","Green","linear-gradient(135deg,#7be6ab,#14583a)","#07110c"],["light","हल्का (सफ़ेद)","Light","linear-gradient(135deg,#fffdf6,#e8bd52)","#faf6ec"]];
+function curTh(){return document.documentElement.getAttribute("data-theme")||"sky"}(function(){var m=TH.find(function(x){return x[0]==curTh()}),mt=document.querySelector("meta[name=theme-color]");if(mt&&m)mt.content=m[4]})();
 function drawTh(){$("thl").innerHTML=TH.map(function(t){return'<button type="button" data-th="'+t[0]+'" class="'+(curTh()==t[0]?"on":"")+'"><i style="background:'+t[3]+'"></i>'+(LANG=="en"?t[2]:t[1])+'</button>'}).join("")}
 $("thBtn").onclick=function(e){e.stopPropagation();drawTh();$("thp").classList.toggle("on")};
 $("thl").onclick=function(e){var b=e.target.closest("[data-th]");if(!b)return;var t=b.getAttribute("data-th"),m=TH.find(function(x){return x[0]==t});document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("skj_theme",t)}catch(x){}
