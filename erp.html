@@ -667,7 +667,7 @@ C.Fs.setDoc(ref("config","erp"),d).then(function(){toast("सेटिंग स
 /* ---------- website (public page) + live rate + seal settings ---------- */
 var WDEF={video:"skj-plan.mp4",wa:"",phone:"",tagline:"",notice:"",md:"Managing Director: श्रीमती रजनी सुनील बंसल",
 plan:{coupon:3,couponBase:"direct",l1:3,l2:2,l3:1.5,match:4,tb1:5,tb2:3,tb3:2,target:100000,pk:[[1.5,10000],[3,20000],[7.5,50000],[15,100000]]},
-gold:{mk:22,smk:15,gst:3,pu:{"24":100,"22":96,"20":86,"18":78},spu:{"999":99.9,"990":99,"970":97,"958":95.8,"925":92.5,"835":83.5,"800":80,"725":72.5}}};
+gold:{mk:22,smk:15,gst:3,pu:{"24":100,"22":96,"20":86,"18":78,"16":70,"14":62,"9":41},spu:{"999":99.9,"990":99,"970":97,"958":95.8,"925":92.5,"835":83.5,"800":80,"725":72.5}}};
 function wget(){var d=JSON.parse(JSON.stringify(WDEF)),s=PSITE||{};Object.keys(s).forEach(function(k){if(s[k]&&typeof s[k]=="object"&&!Array.isArray(s[k])&&d[k])Object.assign(d[k],s[k]);else if(s[k]!==undefined)d[k]=s[k]});return d}
 function kv(o){return Object.keys(o).sort(function(a,b){return b-a}).map(function(k){return k+"="+o[k]}).join("\n")}
 function webSetHTML(){if(!PSITE||!PRATE)return'<div class="card"><h3>🌐 वेबसाइट सेटिंग</h3><p class="note">⏳ लोड हो रही है…</p></div>';var w=wget(),p=w.plan,g=w.gold,r=PRATE,inp=function(id,lb,v,t){return'<div><label>'+lb+'</label><input id="'+id+'" '+(t?'type="number" step="0.01"':"")+' value="'+esc(v==null?"":v)+'"></div>'};
