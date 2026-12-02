@@ -12,19 +12,19 @@
   "theme_color": "#0b0907",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "skj-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "skj-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "skj-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -37,7 +37,7 @@
       "url": "./app.html",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "skj-192.png",
           "sizes": "192x192"
         }
       ]
@@ -47,7 +47,7 @@
       "url": "./#earn",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "skj-192.png",
           "sizes": "192x192"
         }
       ]
@@ -57,7 +57,7 @@
       "url": "./#gold",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "skj-192.png",
           "sizes": "192x192"
         }
       ]
@@ -67,7 +67,7 @@
       "url": "./erp.html",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "skj-192.png",
           "sizes": "192x192"
         }
       ]

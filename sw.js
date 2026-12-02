@@ -1,5 +1,5 @@
-const V='skj-v6';
-const CORE=['./','index.html','app.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','logo.png'];
+const V='skj-v7';
+const CORE=['./','index.html','app.html','manifest.json','skj-192.png','skj-512.png','skj-apple.png','logo.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // सिर्फ़ अपनी साइट, Google Fonts और Firebase SDK फ़ाइलें कैश हों — डेटाबेस/रेट की लाइव कॉल कभी कैश न हों
