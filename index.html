@@ -272,6 +272,18 @@ body.app #appHome.tabon ~ [data-sec].tabon{padding-top:14px}
 .ahBan b,.ahDesk b{display:block;font-size:15px}.ahBan small,.ahDesk small{font-size:12px;opacity:.8}.ahBan>div,.ahDesk>div{flex:1}.ahBan>span,.ahDesk>span{font-size:26px}
 .ahTrk{background:var(--card,rgba(255,255,255,.04));border:1px solid var(--gold2);color:inherit}.ahTrk b{color:var(--gold)}
 .trs{display:flex;justify-content:space-between;margin:12px 0 4px;position:relative}.trs:before{content:"";position:absolute;left:8%;right:8%;top:15px;height:3px;background:var(--line)}.trs div{position:relative;text-align:center;flex:1;font-size:11px;color:var(--mut)}.trs i{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 4px;border-radius:50%;background:var(--in);border:2px solid var(--line);font-style:normal;font-size:15px}.trs .on i{background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:var(--gold);color:#1a1204}.trs .on{color:var(--gold);font-weight:600}
+.sbw{margin-top:18px}.sbx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px -4px;padding:4px}
+#sbill{position:relative;min-width:560px;background:#fffdf6;color:#2a2112;border-radius:12px;padding:16px;font:12.5px/1.45 Poppins,"Tiro Devanagari Hindi",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);overflow:hidden}
+#sbill .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:800 64px Poppins;color:rgba(184,134,43,.13);transform:rotate(-24deg);white-space:nowrap}
+#sbill .h{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #b8862b;padding-bottom:8px;margin-bottom:8px}#sbill .h img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px #b8862b}
+#sbill .h .l{display:flex;gap:10px;align-items:center}#sbill h4{margin:0;font-size:15px;color:#7a5410}#sbill table{width:100%;border-collapse:collapse;margin:8px 0}#sbill th,#sbill td{border:1px solid #e2d3ad;padding:4px 5px;text-align:right}#sbill th{background:#f6ecd2;font-size:11.5px}#sbill td:first-child,#sbill th:first-child{text-align:left}
+#sbill .tt{margin-left:auto;width:250px}#sbill .tt div{display:flex;justify-content:space-between;padding:2px 0}#sbill .tt .g{border-top:2px solid #b8862b;font-weight:800;font-size:14.5px;color:#7a5410;margin-top:3px;padding-top:4px}
+#sbill .n{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#b8862b;color:#fff;font:700 10px Poppins;margin-left:3px;vertical-align:middle}
+#sbill .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:11px}#sbill .qr{width:64px;height:64px;border:2px dashed #b8862b;border-radius:6px;display:grid;place-items:center;font-size:26px;margin:0 auto 2px}
+@media(max-width:640px){#sbill{min-width:0;padding:12px;font-size:12.5px}#sbill .h{flex-direction:column;gap:6px}#sbill .h>div:last-child{text-align:left!important}#sbill .h img{width:42px;height:42px}#sbill h4{font-size:13px}
+#sbill thead{display:none}#sbill table,#sbill tbody,#sbill tr,#sbill td{display:block;width:100%}#sbill tr{border:1px solid #e2d3ad;border-radius:10px;margin-bottom:8px;overflow:hidden}#sbill td{border:0;border-top:1px solid #f0e5c8;display:flex;justify-content:space-between;padding:4px 8px}
+#sbill td:first-child{background:#f6ecd2;font-weight:700;border-top:0}#sbill td[data-l]:before{content:attr(data-l);color:#8a6a2a;text-align:left}#sbill .tt{width:100%}#sbill .wm{font-size:44px}#sbill .ft{flex-wrap:wrap;gap:8px}}
+.sbl{margin:8px 0 0;padding-left:20px;font-size:13.5px;line-height:1.6}.sbl li{margin-bottom:3px}
 .ahDesk{background:var(--card,rgba(255,255,255,.04));border:1px solid rgba(232,189,82,.22);color:inherit}.ahDesk i{font-style:normal;font-size:24px}
 .ahW{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.ahW div{border:1px solid rgba(232,189,82,.22);border-radius:16px;padding:12px 6px;text-align:center}.ahW i{font-style:normal;font-size:22px;display:block}.ahW b{display:block;color:var(--gold);font:700 15px Poppins;margin-top:2px}.ahW small{font-size:11px;color:var(--mut)}
 body.app #top{display:none!important}
@@ -395,6 +407,10 @@ body.app #tabbar button{min-height:52px;font-size:10.5px}
 <div style="display:flex;gap:8px"><input id="vIn" placeholder="जैसे ktoefwariq" autocapitalize="off"><button class="btn sm" id="vGo" type="button" data-en="Check">जाँचें</button></div>
 </div>
 </div>
+<div class="card rv sbw" id="sbCard"><h3 class="gt" style="font-size:22px" data-en="🧾 What an SKJ bill looks like — sample">🧾 SKJ का बिल कैसा होता है — नमूना बिल</h3>
+<p class="note" data-en="Every bill shows weight, purity, HUID, rate, making and GST separately. Prices below use today's live rate (example only).">हर बिल पर वज़न, शुद्धता, HUID, रेट, मेकिंग और GST अलग-अलग लिखा होता है। नीचे दाम आज के लाइव रेट से (सिर्फ़ उदाहरण)।</p>
+<div class="sbx"><div id="sbill"></div></div>
+<ol class="sbl"><li data-en="&lt;b&gt;HUID&lt;/b&gt; — 6-character code on each piece; check it in the BIS CARE app."><b>HUID</b> — हर गहने का 6 अक्षरों का कोड; BIS CARE ऐप में डालकर जाँचें।</li><li data-en="&lt;b&gt;Net weight &amp; purity&lt;/b&gt; — you pay gold price only on net gold weight."><b>Net वज़न व शुद्धता</b> — सोने का दाम सिर्फ़ असली (Net) वज़न पर।</li><li data-en="&lt;b&gt;Making shown separately&lt;/b&gt; — nothing hidden in the rate."><b>मेकिंग अलग से</b> — रेट में कुछ छिपा नहीं।</li><li data-en="&lt;b&gt;GST 3%&lt;/b&gt; — 1.5% CGST + 1.5% SGST, with our GSTIN."><b>GST 3%</b> — 1.5% CGST + 1.5% SGST, हमारे GSTIN के साथ।</li><li data-en="&lt;b&gt;Verify code / QR&lt;/b&gt; — enter it above to confirm the bill is genuine."><b>बिल जाँच कोड / QR</b> — ऊपर डालकर असली बिल की पुष्टि करें।</li></ol></div>
 </div></section>
 
 <section id="catalog" class="alt" data-sec="catalog"><div class="wrap">
@@ -633,7 +649,7 @@ function g24(){if(LV.ig>0)return LV.ig*(1+N(RC.duty)/100)+N(RC.off)/(RC.offu=="1
 function ag(){if(LV.is>0)return LV.is*(1+N(RC.sduty)/100)+N(RC.soff)/(RC.soffu=="kg"?1000:1);return N(RC.sman)}
 function saveLV(){try{localStorage.setItem("skj_lv2",JSON.stringify({LV:LV,RC:RC}))}catch(e){}}
 function drawRates(){var g=g24(),s=ag(),pu=SITE.gold.pu;
-$("r24").textContent=g?inr(g):"—";$("r22").textContent=g?inr(g*N(pu["22"])/100):"—";$("r18").textContent=g?inr(g*N(pu["18"])/100):"—";$("rag").textContent=s?inr(s*1000):"—";$("r10").textContent=g?inr(g*10):"—";if(typeof ahDraw=="function")ahDraw();
+$("r24").textContent=g?inr(g):"—";$("r22").textContent=g?inr(g*N(pu["22"])/100):"—";$("r18").textContent=g?inr(g*N(pu["18"])/100):"—";$("rag").textContent=s?inr(s*1000):"—";$("r10").textContent=g?inr(g*10):"—";if(typeof ahDraw=="function")ahDraw();if(typeof sbDraw=="function")sbDraw();
 $("rtTime").textContent=LV.ts?("🟢 "+new Date(LV.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})):(RC.man?"🟠 "+tr("तय रेट"):"");
 var parts=['<span>📈 सोना 24K <b>'+(g?inr(g):"—")+'</b>/g</span>','<span>22K <b>'+(g?inr(g*N(pu["22"])/100):"—")+'</b>/g</span>','<span>18K <b>'+(g?inr(g*N(pu["18"])/100):"—")+'</b>/g</span>','<span>⚪ चाँदी <b>'+(s?inr(s*1000):"—")+'</b>/किलो</span>','<span>🏅 BIS HUID हॉलमार्क गोल्ड</span>','<span>🎟️ 50% Gold Coupon</span>','<span>🛡️ ₹5 लाख तक Accidental Insurance*</span>'];
 if(SITE.notice)parts.unshift('<span>📢 <b>'+esc(SITE.notice)+'</b></span>');$("tick").innerHTML=tr(parts.join(""));
@@ -924,6 +940,19 @@ if(n.length<2){$("g_e").textContent=e?"Please enter your name":"कृपया 
 if(!/^[6-9]\d{9}$/.test(m)||/^(\d)\1{9}$/.test(m)||m=="9876543210"||m=="1234567890"){$("g_e").textContent=e?"Enter a correct 10-digit mobile number":"सही 10 अंकों का मोबाइल नंबर लिखें";$("g_m").focus();return}
 var me2=Object.assign({},me,{n:n,m:m,c:c,reg:1,ts:Date.now(),pend:1});try{localStorage.setItem("skj_me",JSON.stringify(me2))}catch(x){}
 visSave(me2,true);G.classList.remove("on");document.body.classList.remove("gated");toast((e?"Welcome, ":"स्वागत है, ")+n+" 🙏")}})();
+/* ---------- 🧾 नमूना बिल ---------- */
+function sbDraw(){var B=$("sbill");if(!B)return;var g=g24(),G=SITE.gold,f=function(v){return(Math.round(v*100)/100).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})},en=LANG=="en";
+var L0=[[en?"Ladies ring":"लेडीज़ अंगूठी","22K916","AB12CD",4.120,4.000],[en?"Gold chain":"सोने की चेन","22K916","XY34PQ",8.600,8.500]],T={tx:0,gst:0};
+var rows=L0.map(function(r,k){var rt=g*N(G.pu["22"])/100,gold=r[4]*rt,mk=gold*N(G.mk)/100,tx=gold+mk,gs=tx*N(G.gst)/100;T.tx+=tx;T.gst+=gs;
+var lb=en?["HUID","Gross g","Net g","Rate/g","Gold","Making","Total"]:["HUID","कुल वज़न","Net वज़न","रेट/g","सोना","मेकिंग","कुल (GST सहित)"];
+return'<tr><td>'+(k+1)+'. '+r[0]+' ('+r[1]+')</td><td data-l="'+lb[0]+'"><span>'+r[2]+(k==0?'<span class="n">1</span>':"")+'</span></td><td data-l="'+lb[1]+'">'+r[3].toFixed(3)+'</td><td data-l="'+lb[2]+'"><span>'+r[4].toFixed(3)+(k==0?'<span class="n">2</span>':"")+'</span></td><td data-l="'+lb[3]+'">'+(g?f(rt):"—")+'</td><td data-l="'+lb[4]+'">'+(g?f(gold):"—")+'</td><td data-l="'+lb[5]+'"><span>'+(g?f(mk):"—")+(k==0?'<span class="n">3</span>':"")+'</span></td><td data-l="'+lb[6]+'">'+(g?f(tx+gs):"—")+'</td></tr>'}).join("");
+var tot=T.tx+T.gst,rnd=Math.round(tot)-tot,d=new Date().toLocaleDateString("en-IN");
+B.innerHTML='<div class="wm">'+(en?"SAMPLE":"नमूना · SAMPLE")+'</div><div class="h"><div class="l"><img src="icon-192.png" alt="SKJ"><div><h4>SUVARNA KALA JEWELLERS PVT. LTD.</h4><div>SK Jewellers'+(SITE.phone?' · 📞 '+esc(SITE.phone):"")+'</div><div>GSTIN: <b>23ABUCS9668J1ZB</b></div></div></div><div style="text-align:right"><b>TAX INVOICE / कर चालान</b><div>'+(en?"Bill No.":"बिल नं.")+': <b>SKJ/'+(en?"SAMPLE":"नमूना")+'/001</b></div><div>'+(en?"Date":"तारीख")+': <b>'+d+'</b></div></div></div>'+
+'<div><b>'+(en?"Customer":"ग्राहक")+':</b> '+(en?"Sample Customer":"नमूना ग्राहक")+' · 98XXXXXX01</div>'+
+'<table><thead><tr><th>'+(en?"Item":"विवरण")+'</th><th>HUID</th><th>'+(en?"Gross g":"कुल वज़न g")+'</th><th>Net g</th><th>'+(en?"Rate/g":"रेट/g")+'</th><th>'+(en?"Gold":"सोना")+'</th><th>'+(en?"Making":"मेकिंग")+' '+G.mk+'%</th><th>'+(en?"Total":"कुल")+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+'<div class="tt"><div><span>'+(en?"Taxable value":"टैक्सेबल वैल्यू")+'</span><span>₹'+(g?f(T.tx):"—")+'</span></div><div><span>CGST 1.5%<span class="n">4</span></span><span>₹'+(g?f(T.gst/2):"—")+'</span></div><div><span>SGST 1.5%</span><span>₹'+(g?f(T.gst/2):"—")+'</span></div><div><span>'+(en?"Round off":"राउंड ऑफ")+'</span><span>₹'+(g?f(rnd):"—")+'</span></div><div class="g"><span>'+(en?"Total payable":"कुल देय")+'</span><span>₹'+(g?Math.round(tot).toLocaleString("en-IN"):"—")+'</span></div></div>'+
+'<div class="ft"><div>'+(en?"Customer signature":"ग्राहक के हस्ताक्षर")+'<br><br>________________</div><div style="text-align:center"><div class="qr">▦</div>'+(en?"Bill verify code":"बिल जाँच कोड")+'<span class="n">5</span></div><div style="text-align:right">For SUVARNA KALA JEWELLERS<br><br>Authorised Signatory</div></div>'+
+'<div style="text-align:center;font-size:10.5px;color:#8a6a2a;margin-top:8px">'+(en?"Sample for understanding only — not a valid bill. HUID codes shown are examples.":"यह सिर्फ़ समझाने के लिए नमूना है — असली बिल नहीं। दिखाए HUID कोड उदाहरण हैं।")+'</div>'}
 /* ---------- 📦 ऑर्डर ट्रैकिंग ---------- */
 var TRS=[["new","📨","रिक्वेस्ट मिली","Received"],["mk","🔨","बन रहा है","Being made"],["ready","✅","तैयार","Ready"],["done","🎉","पूरा","Delivered"]];
 function trackOpen(){var me={};try{me=JSON.parse(localStorage.getItem("skj_me")||"{}")}catch(e){}
@@ -1021,7 +1050,7 @@ document.addEventListener("click",function(e){var y=e.target.closest("[data-yt]"
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 /* ---------- language + theme ---------- */
 var _dp=drawPlan;drawPlan=function(){_dp();trEl("pkgs","incomes")};
-function applyLang(){document.documentElement.lang=LANG;$("tw").textContent="";$("langBtn").textContent=LANG=="en"?"हिं":"EN";
+function applyLang(){setTimeout(sbDraw,0);document.documentElement.lang=LANG;$("tw").textContent="";$("langBtn").textContent=LANG=="en"?"हिं":"EN";
 $$("[data-en]").forEach(function(el){if(!el.hasAttribute("data-hi"))el.setAttribute("data-hi",el.innerHTML);el.innerHTML=LANG=="en"?el.getAttribute("data-en"):el.getAttribute("data-hi")});
 $("vIn").placeholder=LANG=="en"?"e.g. ktoefwariq":"जैसे ktoefwariq";
 drawAll();drawLegs();drawShop();drawAdv();drawTeam();xCalc();if(document.body.classList.contains("app"))appTab(CURTAB,true);$$("[data-cnt]").forEach(countUp);drawTh();
