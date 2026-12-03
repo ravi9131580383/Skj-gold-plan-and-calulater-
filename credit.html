@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>SKJ गोल्ड क्रेडिट पोर्टल</title>
+<link rel="icon" href="skj-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7fc;--line:#dbe7f3;--tx:#0f1e33;--mut:#5a6b82;--p:#0284c7;--p2:#0ea5e9;--p3:#075985;--soft:#e8f4fd;--ok:#059669;--okb:#e7f8f1;--warn:#b45309;--warnb:#fff6e5;--bad:#dc2626;--gold:#b7791f;--goldb:#fff8e6;--g:linear-gradient(135deg,#38bdf8,#0284c7);--sh:0 1px 2px rgba(15,30,51,.04),0 8px 24px rgba(2,132,199,.08)}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 Poppins,Hind,system-ui,sans-serif;color:var(--tx);background:linear-gradient(180deg,#f7fbff,#eaf3fb) fixed;min-height:100vh}
+button,input,select{font:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 40px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #7dd3fc}
+header b{font-size:15px;color:var(--p3);display:block;line-height:1.2}header small{color:var(--mut);font-size:11.5px}
+header .sp{flex:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15.5px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:760px){.g4,.g3{grid-template-columns:1fr 1fr}.g2.st{grid-template-columns:1fr}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.kpi small{display:block;color:var(--mut);font-size:11.5px}.kpi b{display:block;font-size:18px;color:var(--p3);margin-top:2px;white-space:nowrap}.kpi i{font-style:normal;font-size:11px;color:var(--mut);display:block}
+.kpi.gd{background:var(--goldb);border-color:#f3d9a4}.kpi.gd b{color:var(--gold)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 2px 4px}
+input,select{width:100%;min-height:44px;border:1px solid #cfe0f0;border-radius:12px;padding:9px 12px;background:#fff;color:var(--tx);font-size:15px}
+input:focus,select:focus{outline:0;border-color:var(--p2);box-shadow:0 0 0 3px rgba(14,165,233,.18)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 16px;background:var(--g);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(2,132,199,.25)}
+.btn.w{width:100%;margin-top:14px;min-height:48px}.btn.o{background:#fff;color:var(--p);border:1px solid #9fd1f3;box-shadow:none}.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}.btn.d{background:#fff;color:var(--bad);border:1px solid #f5c2c2;box-shadow:none}
+.btn:disabled{opacity:.6;cursor:wait}
+.login{min-height:calc(100vh - 20px);display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 0,#dff1fd,transparent 65%)}
+.lc{width:min(380px,100%);background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 22px;box-shadow:0 20px 60px rgba(2,132,199,.15);text-align:center}
+.lc img{width:80px;height:80px;border-radius:50%;box-shadow:0 0 0 3px #7dd3fc}.lc h2{margin:10px 0 2px;color:var(--p3);font-size:21px}.lc p{margin:0 0 10px;color:var(--mut);font-size:13px}
+.lc label{text-align:left}
+.err{color:var(--bad);font-size:12.5px;min-height:18px;margin-top:6px}
+.note{color:var(--mut);font-size:12px}
+.hero{background:linear-gradient(135deg,#0ea5e9,#0284c7 55%,#075985);color:#fff;border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(2,132,199,.3);margin-bottom:14px}
+.hero small{color:#bae6fd;display:block;font-size:11.5px}.hero .big{font:800 26px Poppins;line-height:1.2}
+.hero .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.hero .r3 div{background:rgba(255,255,255,.15);border-radius:12px;padding:8px}.hero .r3 b{display:block;font-size:14px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:#fff;border-radius:6px}
+.bar.lt{background:#e5eef7}.bar.lt i{background:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px;border-bottom:1px solid #edf3f9;text-align:right;white-space:nowrap}th{color:var(--mut);font-weight:600;font-size:11.5px;background:#f8fbff}td:first-child,th:first-child{text-align:left}
+.tw{overflow-x:auto;margin:0 -4px}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600}.pill.ok{background:var(--okb);color:var(--ok)}.pill.wa{background:var(--warnb);color:var(--warn)}.pill.bl{background:var(--soft);color:var(--p)}
+.list .it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #edf3f9;flex-wrap:wrap}.list .it:last-child{border:0}.list .it .m{flex:1;min-width:180px}.list .it b{display:block}
+.av{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.f{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f8fbff;border:1px dashed #cfe0f0;border-radius:10px;padding:8px 10px;color:#334155;line-height:1.7}
+.ov{position:fixed;inset:0;background:rgba(15,30,51,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:760px){.ov{align-items:center}}
+.ov .in{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px}
+@media(min-width:760px){.ov .in{border-radius:22px}}
+.ov .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#0f1e33;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;pointer-events:none;z-index:99;max-width:90vw}
+.toast.on{opacity:1}
+@media print{header,.noprint,.toast{display:none!important}body{background:#fff}.card,.kpi{box-shadow:none}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div id="app"><div class="login"><div class="lc"><img src="skj-192.png" alt="SKJ"><h2>गोल्ड क्रेडिट पोर्टल</h2><p>⏳ खुल रहा है…</p></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="firebase-config.js"></script>
+<script>
+(function(){"use strict";
+var CF=window.SKJ_FB||{},B="https://www.gstatic.com/firebasejs/10.12.2/",C={},U=null,ROLE="",DOC=null,ALL=[],RATE=0,RC={};
+var DOMC="@skj-credit.local",DOME="@skj-bill.local";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function N(v){v=parseFloat(v);return isFinite(v)?v:0}
+function inr(v){return"₹"+Math.round(N(v)).toLocaleString("en-IN")}
+function inr2(v){return"₹"+N(v).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function g3(v){return N(v).toFixed(3)}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function fd(s){if(!s)return"—";var d=new Date(s+"T00:00:00");return d.toLocaleDateString("hi-IN",{day:"numeric",month:"short",year:"numeric"})}
+function addM(s,n){var d=new Date(s+"T00:00:00");d.setMonth(d.getMonth()+n);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2600)}
+function ini(n){return String(n||"?").split(" ").map(function(x){return x.charAt(0)}).join("").slice(0,2)}
+function mapErr(e){var c=String((e&&e.code)||e||"");if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return"ID या पासवर्ड गलत है";if(/too-many/.test(c))return"बहुत बार गलत कोशिश — थोड़ी देर बाद";if(/network/.test(c))return"इंटरनेट नहीं है";if(/permission/.test(c))return"इजाज़त नहीं — Firebase नियम (Rules) अपडेट करें";if(/email-already/.test(c))return"यह ID पहले से बनी है — दूसरी ID चुनें";if(/weak-password/.test(c))return"पासवर्ड कम से कम 6 अक्षर का रखें";return c||"कुछ गड़बड़ हुई"}
+/* ---------- हिसाब ---------- */
+function calc(d){var P=N(d.pkg),mult=N(d.mult)||2,mo=N(d.months)||30,gp=N(d.goldPct),tds=N(d.tds),adm=N(d.adm),emi=P*mult/mo,pays=(d.pays||[]).slice().sort(function(a,b){return a.n-b.n});
+ var T={grams:0,gAmt:0,cash:0,tds:0,adm:0,net:0,emi:0};pays.forEach(function(p){T.grams+=N(p.grams);T.gAmt+=N(p.gAmt);T.cash+=N(p.cash);T.tds+=N(p.tds);T.adm+=N(p.adm);T.net+=N(p.net);T.emi+=N(p.emi)});
+ var paid=pays.length,left=Math.max(0,mo-paid),total=P*mult,next=paid<mo?addM(d.start,paid+1):"";
+ return{P:P,mult:mult,mo:mo,gp:gp,tdsP:tds,admP:adm,emi:emi,gPart:emi*gp/100,cPart:emi*(100-gp)/100,cNet:emi*(100-gp)/100*(1-(tds+adm)/100),total:total,pays:pays,T:T,paid:paid,left:left,next:next,end:addM(d.start,mo),remAmt:Math.max(0,total-T.emi)}}
+function payFor(d,rate){var k=calc(d),g=k.gPart,c=k.cPart,t=c*k.tdsP/100,a=c*k.admP/100;return{emi:k.emi,gAmt:g,rate:N(rate),grams:N(rate)>0?g/N(rate):0,cash:c,tds:t,adm:a,net:c-t-a}}
+/* ---------- आज का सोने का भाव (वेबसाइट वाला तरीका) ---------- */
+function jget(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function liveRate(){var oz=31.1034768;return Promise.all([jget("https://api.gold-api.com/price/XAU").then(function(j){return+j.price}).catch(function(){return 0}),jget("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR").then(function(j){return+j.rates.INR}).catch(function(){return jget("https://open.er-api.com/v6/latest/USD").then(function(j){return+j.rates.INR}).catch(function(){return 0})})]).then(function(a){
+ var ig=a[0]>0&&a[1]>0?a[0]*a[1]/oz:0;if(ig>0)return ig*(1+N(RC.duty)/100)+N(RC.off)/(RC.offu=="10"?10:1);return N(RC.man)})}
+/* ---------- Firebase ---------- */
+function boot(){if(!CF.apiKey){$("app").innerHTML='<div class="login"><div class="lc"><h2>सेटिंग नहीं मिली</h2><p>firebase-config.js नहीं मिली।</p></div></div>';return}
+ Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]).then(function(m){C.A=m[0];C.Au=m[1];C.Fs=m[2];C.app=m[0].initializeApp(CF);C.auth=m[1].getAuth(C.app);C.db=m[2].getFirestore(C.app);
+  C.Fs.getDoc(C.Fs.doc(C.db,"public","rate")).then(function(s){if(s.exists())RC=s.data()}).catch(function(){}).then(function(){liveRate().then(function(r){RATE=r;if(ROLE)render()})});
+  C.Au.onAuthStateChanged(C.auth,function(u){U=u;if(!u){loginView();return}who()})}).catch(function(){$("app").innerHTML='<div class="login"><div class="lc"><h2>इंटरनेट नहीं</h2><p>इंटरनेट चालू करके पेज दोबारा खोलें।</p></div></div>'})}
+function who(){C.Fs.getDoc(C.Fs.doc(C.db,"users",U.uid)).then(function(s){var d=s.exists()?s.data():null;if(d&&d.active&&(d.role=="admin"||d.role=="staff")){ROLE=d.role;listen();return}
+  return C.Fs.getDoc(C.Fs.doc(C.db,"credits",U.uid)).then(function(c){if(!c.exists()){ROLE="";loginView("इस ID का कोई खाता नहीं मिला");C.Au.signOut(C.auth);return}ROLE="member";C.Fs.onSnapshot(C.Fs.doc(C.db,"credits",U.uid),function(x){DOC=Object.assign({uid:x.id},x.data());render()})})}).catch(function(e){loginView(mapErr(e))})}
+function listen(){C.Fs.onSnapshot(C.Fs.collection(C.db,"credits"),function(sn){ALL=sn.docs.map(function(d){return Object.assign({uid:d.id},d.data())}).sort(function(a,b){return(a.id||"").localeCompare(b.id||"")});render()},function(e){$("app").innerHTML='<div class="wrap"><div class="card"><b>⚠️ '+esc(mapErr(e))+'</b><p class="note">Firebase → Firestore → Rules में credits वाला नियम जोड़कर Publish करें।</p></div></div>'})}
+function loginView(msg){ROLE="";$("app").innerHTML='<div class="login"><div class="lc"><img src="skj-192.png" alt="SKJ"><h2>गोल्ड क्रेडिट पोर्टल</h2><p>SK Jewellers · अपना खाता देखें</p><label>ID</label><input id="lid" autocomplete="username" autocapitalize="none" placeholder="जैसे C001"><label>पासवर्ड</label><input id="lpw" type="password" autocomplete="current-password"><div class="err" id="lerr">'+esc(msg||"")+'</div><button class="btn w" id="lgo">🔐 लॉगिन करें</button><p class="note" style="margin-top:12px">ID और पासवर्ड SK Jewellers ऑफ़िस से मिलेगा।</p></div></div>';
+ function go(){var id=$("lid").value.trim().toLowerCase(),pw=$("lpw").value,b=$("lgo");if(!id||!pw){$("lerr").textContent="ID और पासवर्ड भरें";return}b.disabled=true;$("lerr").textContent="";
+  C.Au.signInWithEmailAndPassword(C.auth,id+DOMC,pw).catch(function(){return C.Au.signInWithEmailAndPassword(C.auth,id+DOME,pw)}).catch(function(e){$("lerr").textContent=mapErr(e);b.disabled=false})}
+ $("lgo").onclick=go;$("lpw").onkeydown=function(e){if(e.key=="Enter")go()}}
+function hdr(t){return'<header><div class="in"><img src="skj-192.png" alt=""><div><b>गोल्ड क्रेडिट पोर्टल</b><small>'+esc(t)+'</small></div><span class="sp"></span><button class="btn o sm" id="out">⎋ बाहर</button></div></header>'}
+/* ---------- एक खाते का पूरा हिसाब (सदस्य व एडमिन दोनों के लिए) ---------- */
+function acct(d,admin){var k=calc(d),val=RATE>0?k.T.grams*RATE:0,pc=k.mo?k.paid/k.mo*100:0;
+ return'<div class="hero"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><small>'+esc(d.name)+' · ID '+esc(String(d.id||"").toUpperCase())+'</small><div class="big">पैकेज '+inr(k.P)+'</div><small>कुल वापसी '+inr(k.total)+' ('+k.mult+'×) · '+k.mo+' महीने · शुरू '+fd(d.start)+'</small></div><div style="text-align:right"><small>मासिक EMI</small><div class="big">'+inr(k.emi)+'</div><small>'+k.gp+'% सोना + '+(100-k.gp)+'% नकद</small></div></div>'+
+ '<div class="bar"><i style="width:'+pc+'%"></i></div><div class="r3"><div><small>मिल चुकी किस्तें</small><b>'+k.paid+' / '+k.mo+'</b></div><div><small>बाकी महीने</small><b>'+k.left+'</b></div><div><small>'+(k.left?"अगली किस्त":"पूरा")+'</small><b>'+(k.left?fd(k.next):"✅ समाप्त")+'</b></div></div></div>'+
+ '<div class="grid g4" style="margin-bottom:14px"><div class="kpi gd"><small>🟡 सोने में जमा</small><b>'+g3(k.T.grams)+' ग्राम</b><i>'+inr(k.T.gAmt)+' का सोना (24K)</i></div><div class="kpi gd"><small>🟡 जमा सोने की आज की क़ीमत</small><b>'+(val?inr(val):"—")+'</b><i>आज का भाव '+(RATE?inr(RATE)+"/g":"लोड हो रहा…")+'</i></div><div class="kpi"><small>💵 नकद मिला (Net)</small><b>'+inr(k.T.net)+'</b><i>TDS '+inr(k.T.tds)+' · एडमिन '+inr(k.T.adm)+' कटा</i></div><div class="kpi"><small>⏳ बाकी रक़म</small><b>'+inr(k.remAmt)+'</b><i>सोना '+inr(k.remAmt*k.gp/100)+' + नकद '+inr(k.remAmt*(100-k.gp)/100)+'</i></div></div>'+
+ '<div class="card"><h3>🧮 हर महीने का हिसाब</h3><div class="f">EMI = पैकेज '+inr(k.P)+' × '+k.mult+' ÷ '+k.mo+' महीने = <b>'+inr2(k.emi)+'</b><br>🟡 सोने में ('+k.gp+'%) = <b>'+inr2(k.gPart)+'</b> → उस दिन के भाव से ग्राम<br>💵 नकद ('+(100-k.gp)+'%) = '+inr2(k.cPart)+' − TDS '+k.tdsP+'% ('+inr2(k.cPart*k.tdsP/100)+') − एडमिन '+k.admP+'% ('+inr2(k.cPart*k.admP/100)+') = <b>'+inr2(k.cNet)+'</b> हर महीने हाथ में</div></div>'+
+ '<div class="card"><h3>📅 किस्तों का ब्योरा <span class="noprint" style="display:flex;gap:6px"><button class="btn o sm" data-csv="'+d.uid+'">📊 Excel</button><button class="btn o sm" data-prt>🖨️ PDF</button></span></h3><div class="tw"><table><tr><th>किस्त</th><th>तारीख़</th><th>EMI</th><th>सोना ₹</th><th>भाव/g</th><th>सोना (g)</th><th>नकद</th><th>TDS</th><th>एडमिन</th><th>हाथ में</th>'+(admin?'<th class="noprint"></th>':"")+'</tr>'+
+ (k.pays.length?k.pays.map(function(p,i){return'<tr><td>'+p.n+'</td><td>'+fd(p.date)+'</td><td>'+inr(p.emi)+'</td><td>'+inr(p.gAmt)+'</td><td>'+inr(p.rate)+'</td><td><b>'+g3(p.grams)+'</b></td><td>'+inr(p.cash)+'</td><td>−'+inr(p.tds)+'</td><td>−'+inr(p.adm)+'</td><td><b>'+inr(p.net)+'</b></td>'+(admin?'<td class="noprint">'+(i==k.pays.length-1?'<button class="btn d sm" data-undo="'+d.uid+'">↺ हटाएँ</button>':"")+'</td>':"")+'</tr>'}).join(""):'<tr><td colspan="'+(admin?11:10)+'" style="text-align:center;color:var(--mut)">अभी कोई किस्त दर्ज नहीं</td></tr>')+
+ (k.pays.length?'<tr style="background:#f8fbff;font-weight:700"><td>कुल</td><td></td><td>'+inr(k.T.emi)+'</td><td>'+inr(k.T.gAmt)+'</td><td></td><td>'+g3(k.T.grams)+'</td><td>'+inr(k.T.cash)+'</td><td>−'+inr(k.T.tds)+'</td><td>−'+inr(k.T.adm)+'</td><td>'+inr(k.T.net)+'</td>'+(admin?'<td class="noprint"></td>':"")+'</tr>':"")+'</table></div>'+
+ '<p class="note" style="margin:8px 0 0">आख़िरी किस्त: '+fd(k.end)+' · जमा सोना '+k.mo+' महीने पूरे होने पर दिया जाएगा। सोना 24K भाव से गिना गया है।</p></div>'}
+function render(){if(ROLE=="member"&&DOC){$("app").innerHTML=hdr("नमस्ते "+DOC.name+" 🙏")+'<div class="wrap">'+acct(DOC,false)+'<div class="card noprint"><h3>🔒 पासवर्ड बदलें</h3><div class="grid g2 st"><div><label>नया पासवर्ड</label><input id="np" type="password" minlength="6"></div><div><label>फिर से</label><input id="np2" type="password"></div></div><button class="btn" style="margin-top:12px" id="npgo">सेव करें</button></div></div>';bind();return}
+ if(ROLE=="admin"||ROLE=="staff")adminView()}
+function adminView(){var S={P:0,g:0,net:0,due:0};ALL.forEach(function(d){var k=calc(d);S.P+=k.P;S.g+=k.T.grams;S.net+=k.T.net;if(k.left&&k.next<=today())S.due++});
+ $("app").innerHTML=hdr("एडमिन · "+ALL.length+" खाते")+'<div class="wrap"><div class="grid g4" style="margin-bottom:14px"><div class="kpi"><small>कुल खाते</small><b>'+ALL.length+'</b></div><div class="kpi"><small>कुल पैकेज (लिया)</small><b>'+inr(S.P)+'</b></div><div class="kpi gd"><small>कुल सोना जमा</small><b>'+g3(S.g)+' g</b><i>'+(RATE?"आज "+inr(S.g*RATE):"")+'</i></div><div class="kpi"><small>आज/पहले से बकाया किस्त</small><b style="color:'+(S.due?"var(--warn)":"var(--ok)")+'">'+S.due+'</b></div></div>'+
+ '<div class="card"><h3>👥 सभी खाते '+(ROLE=="admin"?'<button class="btn sm" id="add">➕ नया खाता</button>':"")+'</h3><div class="list">'+(ALL.length?ALL.map(function(d){var k=calc(d),due=k.left&&k.next<=today();return'<div class="it"><div class="av">'+esc(ini(d.name))+'</div><div class="m"><b>'+esc(d.name)+' <span class="pill bl">'+esc(String(d.id).toUpperCase())+'</span></b><span class="note">पैकेज '+inr(k.P)+' · EMI '+inr(k.emi)+' · '+k.paid+'/'+k.mo+' किस्त · सोना '+g3(k.T.grams)+'g · '+(k.left?"अगली "+fd(k.next):"✅ पूरा")+'</span></div>'+(due?'<span class="pill wa">⏳ किस्त बाकी</span>':"")+'<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn o sm" data-view="'+d.uid+'">👁️ देखें</button>'+(ROLE=="admin"&&k.left?'<button class="btn sm" data-pay="'+d.uid+'">💰 किस्त दर्ज</button>':"")+'</div></div>'}).join(""):'<p class="note">अभी कोई खाता नहीं। "➕ नया खाता" दबाएँ।</p>')+'</div></div>'+
+ '<div class="card"><h3>📘 नियम</h3><p class="note" style="margin:0">EMI = पैकेज × गुणा ÷ महीने। हर किस्त का तय % सोने में (उस दिन के 24K भाव से ग्राम) और बाकी नकद, जिसमें TDS और एडमिन चार्ज कटते हैं। हर खाता सिर्फ़ वही व्यक्ति (अपनी ID से) और एडमिन देख सकते हैं।</p></div></div>';bind()}
+function ov(h){var o=document.createElement("div");o.className="ov";o.innerHTML='<div class="in">'+h+'</div>';document.body.appendChild(o);o.onclick=function(e){if(e.target===o||e.target.closest("[data-x]"))o.remove()};return o}
+function newForm(){var n=ALL.reduce(function(m,d){var x=parseInt(String(d.id).replace(/\D/g,""))||0;return Math.max(m,x)},0)+1,id="c"+("00"+n).slice(-3),pw=String(Math.floor(100000+Math.random()*900000));
+ var o=ov('<div class="hd"><b>➕ नया क्रेडिट खाता</b><button class="btn o sm" data-x>✕</button></div><div class="grid g2 st" style="gap:0 12px"><div><label>नाम *</label><input id="f_n"></div><div><label>मोबाइल</label><input id="f_m" inputmode="numeric" maxlength="10"></div>'+
+ '<div><label>पैकेज (लिया गया पैसा ₹) *</label><input id="f_p" inputmode="numeric" placeholder="जैसे 500000"></div><div><label>शुरू की तारीख़</label><input id="f_s" type="date" value="'+today()+'"></div>'+
+ '<div><label>कुल वापसी (पैकेज का गुणा)</label><input id="f_x" inputmode="decimal" value="2"></div><div><label>कितने महीने</label><input id="f_mo" inputmode="numeric" value="30"></div>'+
+ '<div><label>सोने में %</label><input id="f_g" inputmode="decimal" value="50"></div><div><label>TDS % · एडमिन %</label><div style="display:flex;gap:6px"><input id="f_t" inputmode="decimal" value="2"><input id="f_a" inputmode="decimal" value="5"></div></div>'+
+ '<div><label>लॉगिन ID</label><input id="f_id" value="'+id+'" autocapitalize="none"></div><div><label>पासवर्ड (कम से कम 6)</label><input id="f_pw" value="'+pw+'"></div></div><div id="f_pv" class="f" style="margin-top:12px"></div><div class="err" id="f_e"></div><button class="btn w" id="f_go">✅ खाता बनाएँ</button>');
+ function pv(){var d={pkg:$("f_p").value,mult:$("f_x").value,months:$("f_mo").value,goldPct:$("f_g").value,tds:$("f_t").value,adm:$("f_a").value,start:$("f_s").value||today()},k=calc(d);$("f_pv").innerHTML=k.P?'कुल वापसी '+inr(k.total)+' · EMI <b>'+inr2(k.emi)+'</b>/महीना<br>हर महीने सोना '+inr2(k.gPart)+' + नकद हाथ में '+inr2(k.cNet)+'<br>आख़िरी किस्त: '+fd(k.end):"पैकेज की रक़म डालें"}
+ o.querySelectorAll("input").forEach(function(i){i.oninput=pv});pv();
+ $("f_go").onclick=function(){var b=this,e=$("f_e"),nm=$("f_n").value.trim(),lid=$("f_id").value.trim().toLowerCase(),lpw=$("f_pw").value,P=N($("f_p").value);
+  if(nm.length<2||P<=0){e.textContent="नाम और पैकेज भरें";return}if(!/^[a-z0-9]{3,15}$/.test(lid)){e.textContent="ID 3-15 अक्षर/अंक (बिना स्पेस)";return}if(lpw.length<6){e.textContent="पासवर्ड कम से कम 6 अक्षर";return}if(ALL.some(function(d){return d.id==lid})){e.textContent="यह ID पहले से है";return}
+  b.disabled=true;e.textContent="⏳ बन रहा है…";var sec=C.A.initializeApp(CF,"sec"+Date.now()),sa=C.Au.getAuth(sec);
+  C.Au.createUserWithEmailAndPassword(sa,lid+DOMC,lpw).then(function(cr){return C.Fs.setDoc(C.Fs.doc(C.db,"credits",cr.user.uid),{id:lid,pw:lpw,name:nm,mobile:$("f_m").value.replace(/\D/g,"").slice(-10),pkg:P,mult:N($("f_x").value)||2,months:N($("f_mo").value)||30,goldPct:N($("f_g").value),tds:N($("f_t").value),adm:N($("f_a").value),start:$("f_s").value||today(),pays:[],created:Date.now()}).then(function(){return C.Au.signOut(sa)})})
+  .then(function(){C.A.deleteApp(sec).catch(function(){});o.remove();toast("✅ खाता बन गया — ID "+lid.toUpperCase());var d=ALL.find(function(x){return x.id==lid});setTimeout(function(){var d2=ALL.find(function(x){return x.id==lid});if(d2)viewAcct(d2.uid)},900)})
+  .catch(function(x){C.A.deleteApp(sec).catch(function(){});e.textContent=mapErr(x);b.disabled=false})}}
+function payForm(uid){var d=ALL.find(function(x){return x.uid==uid});if(!d)return;var k=calc(d),n=k.paid+1,last=k.pays.length?k.pays[k.pays.length-1].rate:0;
+ var o=ov('<div class="hd"><b>💰 किस्त दर्ज — '+esc(d.name)+'</b><button class="btn o sm" data-x>✕</button></div><div class="grid g2" style="gap:0 12px"><div><label>किस्त नंबर</label><input value="'+n+' / '+k.mo+'" disabled></div><div><label>तारीख़</label><input id="p_d" type="date" value="'+today()+'"></div>'+
+ '<div style="grid-column:1/-1"><label>आज का 24K भाव (₹ प्रति ग्राम)</label><div style="display:flex;gap:6px"><input id="p_r" inputmode="decimal" value="'+Math.round(RATE||last||0)+'"><button class="btn o sm" id="p_lv" type="button">🔄 लाइव</button></div></div></div><div id="p_pv" class="f" style="margin-top:12px"></div><div class="err" id="p_e"></div><button class="btn w" id="p_go">✅ किस्त सेव करें</button>');
+ function pv(){var p=payFor(d,$("p_r").value);$("p_pv").innerHTML='EMI '+inr2(p.emi)+'<br>🟡 सोना: '+inr2(p.gAmt)+' ÷ '+inr(p.rate)+' = <b>'+g3(p.grams)+' ग्राम</b><br>💵 नकद '+inr2(p.cash)+' − TDS '+inr2(p.tds)+' − एडमिन '+inr2(p.adm)+' = <b>'+inr2(p.net)+'</b> देना है'}
+ $("p_r").oninput=pv;pv();$("p_lv").onclick=function(){this.disabled=true;var b=this;liveRate().then(function(r){if(r>0){RATE=r;$("p_r").value=Math.round(r);pv()}else toast("लाइव भाव नहीं मिला — ख़ुद लिखें");b.disabled=false})};
+ $("p_go").onclick=function(){var r=N($("p_r").value),b=this;if(r<1000){$("p_e").textContent="सही भाव लिखें (₹/ग्राम)";return}b.disabled=true;var p=payFor(d,r);p.n=n;p.date=$("p_d").value||today();p.ts=Date.now();
+  ["emi","gAmt","cash","tds","adm","net"].forEach(function(x){p[x]=Math.round(p[x]*100)/100});p.grams=Math.round(p.grams*1000)/1000;
+  C.Fs.updateDoc(C.Fs.doc(C.db,"credits",uid),{pays:(d.pays||[]).concat([p])}).then(function(){o.remove();toast("✅ किस्त "+n+" दर्ज — "+g3(p.grams)+" g सोना, "+inr(p.net)+" नकद")}).catch(function(x){$("p_e").textContent=mapErr(x);b.disabled=false})}}
+function viewAcct(uid){var d=ALL.find(function(x){return x.uid==uid});if(!d)return;var k=calc(d),msg="🙏 नमस्ते "+d.name+" जी,\nSK Jewellers गोल्ड क्रेडिट पोर्टल में अपना खाता देखें:\n"+location.href.split("#")[0].split("?")[0]+"\nID: "+String(d.id).toUpperCase()+"\nपासवर्ड: "+d.pw;
+ var o=ov('<div class="hd"><b>👁️ '+esc(d.name)+'</b><button class="btn o sm" data-x>✕</button></div><div class="card noprint" style="padding:12px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div class="note">लॉगिन: <b>'+esc(String(d.id).toUpperCase())+'</b> · पासवर्ड: <b>'+esc(d.pw||"—")+'</b>'+(d.mobile?' · 📞 '+esc(d.mobile):"")+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+(d.mobile?'<a class="btn sm" target="_blank" href="https://wa.me/91'+esc(d.mobile)+'?text='+encodeURIComponent(msg)+'">💬 ID-पासवर्ड भेजें</a>':"")+(ROLE=="admin"&&k.left?'<button class="btn o sm" data-pay="'+uid+'">💰 किस्त दर्ज</button>':"")+'</div></div></div>'+acct(d,ROLE=="admin"));o.querySelector(".in").style.maxWidth="980px"}
+function csv(uid){var d=uid==(DOC&&DOC.uid)?DOC:ALL.find(function(x){return x.uid==uid});if(!d)return;var k=calc(d),r=[["SK Jewellers — गोल्ड क्रेडिट स्टेटमेंट"],["नाम",d.name,"ID",String(d.id).toUpperCase()],["पैकेज",k.P,"कुल वापसी",k.total,"EMI",Math.round(k.emi*100)/100],[],["किस्त","तारीख़","EMI","सोना ₹","भाव/g","सोना g","नकद","TDS","एडमिन","हाथ में"]];
+ k.pays.forEach(function(p){r.push([p.n,p.date,p.emi,p.gAmt,p.rate,p.grams,p.cash,p.tds,p.adm,p.net])});r.push(["कुल","",k.T.emi,k.T.gAmt,"",g3(k.T.grams),k.T.cash,k.T.tds,k.T.adm,k.T.net]);
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+r.map(function(x){return x.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")],{type:"text/csv"}));a.download="SKJ_Credit_"+String(d.id).toUpperCase()+".csv";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},300)}
+function bind(){var o=$("out");if(o)o.onclick=function(){C.Au.signOut(C.auth)};var a=$("add");if(a)a.onclick=newForm;
+ var np=$("npgo");if(np)np.onclick=function(){var p=$("np").value;if(p.length<6){toast("कम से कम 6 अक्षर");return}if(p!=$("np2").value){toast("दोनों पासवर्ड एक जैसे नहीं");return}C.Au.updatePassword(U,p).then(function(){return C.Fs.updateDoc(C.Fs.doc(C.db,"credits",U.uid),{pw:p}).catch(function(){})}).then(function(){toast("✅ पासवर्ड बदल गया")}).catch(function(e){toast(/recent/.test(String(e.code))?"दोबारा लॉगिन करके बदलें":mapErr(e))})}}
+document.addEventListener("click",function(e){var t;
+ if(t=e.target.closest("[data-view]")){viewAcct(t.getAttribute("data-view"));return}
+ if(t=e.target.closest("[data-pay]")){var x=document.querySelector(".ov");if(x)x.remove();payForm(t.getAttribute("data-pay"));return}
+ if(t=e.target.closest("[data-csv]")){csv(t.getAttribute("data-csv"));return}
+ if(e.target.closest("[data-prt]")){window.print();return}
+ if(t=e.target.closest("[data-undo]")){var uid=t.getAttribute("data-undo"),d=ALL.find(function(x){return x.uid==uid});if(!d||!confirm("आख़िरी किस्त हटाएँ?"))return;var ps=(d.pays||[]).slice().sort(function(a,b){return a.n-b.n});ps.pop();C.Fs.updateDoc(C.Fs.doc(C.db,"credits",uid),{pays:ps}).then(function(){var x=document.querySelector(".ov");if(x)x.remove();toast("हटा दी")}).catch(function(x){toast(mapErr(x))})}});
+boot();
+})();
+</script>
+</body>
+</html>
