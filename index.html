@@ -1062,9 +1062,9 @@ x.fillStyle="#cdbb92";x.font="30px Poppins, sans-serif";x.fillText(location.host
 function draw(){frame();
 if(type=="rate"){logo(80,250);x.fillStyle="#fff0b8";x.font="64px 'Tiro Devanagari Hindi', serif";x.fillText("आज का सोने-चाँदी का भाव",540,520);
 x.fillStyle="#cdbb92";x.font="40px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.fillText(new Date().toLocaleDateString("hi-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}),540,590);
-[["सोना 24K (999)",g*10,"10 ग्राम"],["सोना 22K",g*N(pu["22"])/100*10,"10 ग्राम"],["सोना 18K",g*N(pu["18"])/100*10,"10 ग्राम"],["चाँदी 999",s*1000,"1 किलो"]].forEach(function(r,i){var y=660+i*200,bg=x.createLinearGradient(90,y,990,y+170);bg.addColorStop(0,"#2c2010");bg.addColorStop(1,"#17110a");x.fillStyle=bg;rr(x,90,y,900,170,30);x.fill();x.strokeStyle="#b8862b";x.lineWidth=3;x.stroke();
-x.textAlign="left";x.fillStyle="#fff0b8";x.font="52px 'Tiro Devanagari Hindi', serif";x.fillText(r[0],130,y+80);x.fillStyle="#b3a27c";x.font="34px 'Tiro Devanagari Hindi', serif";x.fillText(r[2],130,y+132);
-x.textAlign="right";x.fillStyle="#e8bd52";x.font="800 64px Poppins, sans-serif";x.fillText(r[1]?"₹"+Math.round(r[1]).toLocaleString("en-IN"):"—",950,y+108)});
+[["सोना 24K (999)",g*10,"10 ग्राम"],["सोना 22K",g*N(pu["22"])/100*10,"10 ग्राम"],["सोना 20K",g*N(pu["20"])/100*10,"10 ग्राम"],["सोना 18K",g*N(pu["18"])/100*10,"10 ग्राम"],["चाँदी 999",s*1000,"1 किलो"]].forEach(function(r,i){var y=640+i*168,bg=x.createLinearGradient(90,y,990,y+148);bg.addColorStop(0,"#2c2010");bg.addColorStop(1,"#17110a");x.fillStyle=bg;rr(x,90,y,900,148,28);x.fill();x.strokeStyle="#b8862b";x.lineWidth=3;x.stroke();
+x.textAlign="left";x.fillStyle="#fff0b8";x.font="50px 'Tiro Devanagari Hindi', serif";x.fillText(r[0],130,y+68);x.fillStyle="#b3a27c";x.font="32px 'Tiro Devanagari Hindi', serif";x.fillText(r[2],130,y+116);
+x.textAlign="right";x.fillStyle="#e8bd52";x.font="800 62px Poppins, sans-serif";x.fillText(r[1]?"₹"+Math.round(r[1]).toLocaleString("en-IN"):"—",950,y+96)});
 x.textAlign="center";x.fillStyle="#fff0b8";x.font="38px 'Tiro Devanagari Hindi', serif";x.fillText("🏅 BIS HUID हॉलमार्क  •  🎟️ 50% Gold Coupon",540,1530);
 x.fillStyle="#9a8a66";x.font="28px 'Tiro Devanagari Hindi', serif";x.fillText("* अनुमानित रेट; GST व मेकिंग अलग। शोरूम में पुष्टि करें।",540,1600)}
 else if(type=="item"&&item){logo(70,170);x.fillStyle="#e8bd52";x.font="70px 'Tiro Devanagari Hindi', serif";x.fillText("आज का डिज़ाइन",540,400);

@@ -456,9 +456,9 @@ function rsKey(){return"skj_rs_"+new Date().toISOString().slice(0,10)}
 function rsSent(){try{return JSON.parse(localStorage.getItem(rsKey())||"[]")}catch(e){return[]}}
 function rsMark(m){var a=rsSent();if(a.indexOf(m)<0)a.push(m);try{localStorage.setItem(rsKey(),JSON.stringify(a))}catch(e){}}
 function rsNo(){try{return JSON.parse(localStorage.getItem("skj_rs_no")||"[]")}catch(e){return[]}}
-function rateMsg(name){var r=rates(),g=r.g,s=r.s,pu=(PSITE&&PSITE.gold&&PSITE.gold.pu)||{"22":96,"20":86,"18":78},f=function(v){return"₹"+Math.round(v).toLocaleString("en-IN")};
+function rateMsg(name){var r=rates(),g=r.g,s=r.s,pu=Object.assign({"22":96,"20":86,"18":78},(PSITE&&PSITE.gold&&PSITE.gold.pu)||{}),f=function(v){return"₹"+Math.round(v).toLocaleString("en-IN")};
 var d=new Date().toLocaleDateString("hi-IN",{weekday:"long",day:"numeric",month:"long"});
-return(name?"🙏 नमस्ते "+name+" जी,\n":"🙏 नमस्ते,\n")+"📈 *आज का सोना-चाँदी भाव* ("+d+")\n\n🟡 24K (999): *"+(g?f(g*10):"—")+"* / 10 ग्राम\n🟡 22K: *"+(g?f(g*N(pu["22"])/10):"—")+"* / 10 ग्राम\n🟡 18K: *"+(g?f(g*N(pu["18"])/10):"—")+"* / 10 ग्राम\n⚪ चाँदी 999: *"+(s?f(s*1000):"—")+"* / किलो\n\n🏅 BIS HUID हॉलमार्क · 🎟️ 50% Gold Coupon\n📖 कैटलॉग व पूरा भाव: "+siteURL()+"\n\n— SK Jewellers (स्वर्ण कला ज्वेलर्स)\n_मैसेज न चाहें तो STOP लिखें_"}
+return(name?"🙏 नमस्ते "+name+" जी,\n":"🙏 नमस्ते,\n")+"📈 *आज का सोना-चाँदी भाव* ("+d+")\n\n🟡 24K (999): *"+(g?f(g*10):"—")+"* / 10 ग्राम\n🟡 22K: *"+(g?f(g*N(pu["22"])/10):"—")+"* / 10 ग्राम\n🟡 20K: *"+(g?f(g*N(pu["20"])/10):"—")+"* / 10 ग्राम\n🟡 18K: *"+(g?f(g*N(pu["18"])/10):"—")+"* / 10 ग्राम\n⚪ चाँदी 999: *"+(s?f(s*1000):"—")+"* / किलो\n\n🏅 BIS HUID हॉलमार्क · 🎟️ 50% Gold Coupon\n📖 कैटलॉग व पूरा भाव: "+siteURL()+"\n\n— SK Jewellers (स्वर्ण कला ज्वेलर्स)\n_मैसेज न चाहें तो STOP लिखें_"}
 function rsCard(){var all=(S.vis||[]),sent=rsSent(),no=rsNo(),left=all.filter(function(v){return sent.indexOf(v.mobile)<0&&no.indexOf(v.mobile)<0}).length;
 if(!PSITE)C.Fs.getDoc(ref("public","site")).then(function(sn){PSITE=sn.exists()?sn.data():{};sched()}).catch(function(){PSITE={}});
 return'<div class="card"><h2>📢 आज का रेट — सबको भेजें</h2><p class="note">WhatsApp एक साथ सबको अपने-आप भेजने नहीं देता। दो आसान तरीके:</p>'+
