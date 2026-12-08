@@ -715,8 +715,8 @@ function fetchIntl(){var oz=31.1034768;return Promise.all([tryF(function(){retur
 var p=xau?Promise.resolve(xau):tryF(function(){return jget("https://api.coinbase.com/v2/prices/PAXG-USD/spot").then(function(j){return+j.data.amount})});
 return p.then(function(xau){if(!(xau>0||xag>0))return gpo();return tryF(function(){return jget("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR").then(function(j){return+j.rates.INR})}).then(function(fx){return fx||tryF(function(){return jget("https://open.er-api.com/v6/latest/USD").then(function(j){return+j.rates.INR})})}).then(function(fx){if(!fx)return gpo();var r={g:xau*fx/oz,s:xag*fx/oz};if(r.g>0&&r.s>0)return r;return gpo().then(function(o){return{g:r.g||o.g,s:r.s||o.s}})})})});
 function gpo(){return jget("https://data-asg.goldprice.org/dbXRates/INR").then(function(j){var it=j.items[0];return{g:+it.xauPrice/oz||0,s:+it.xagPrice/oz||0}}).catch(function(){return{g:0,s:0}})}}
-function g24(){if(LV.ig>0)return LV.ig*(1+N(RC.duty)/100)+N(RC.off)/(RC.offu=="10"?10:1);return N(RC.man)}
-function ag(){if(LV.is>0)return LV.is*(1+N(RC.sduty)/100)+N(RC.soff)/(RC.soffu=="kg"?1000:1);return N(RC.sman)}
+function g24(){if(RC.mode=="manual"&&N(RC.man)>0)return N(RC.man);if(LV.ig>0)return LV.ig*(1+N(RC.duty)/100)+N(RC.off)/(RC.offu=="10"?10:1);return N(RC.man)}
+function ag(){if(RC.mode=="manual"&&N(RC.sman)>0)return N(RC.sman);if(LV.is>0)return LV.is*(1+N(RC.sduty)/100)+N(RC.soff)/(RC.soffu=="kg"?1000:1);return N(RC.sman)}
 function saveLV(){try{localStorage.setItem("skj_lv2",JSON.stringify({LV:LV,RC:RC}))}catch(e){}}
 function drawRates(){var g=g24(),s=ag(),pu=SITE.gold.pu;
 $("r24").textContent=g?inr(g):"—";$("r22").textContent=g?inr(g*N(pu["22"])/100):"—";$("r18").textContent=g?inr(g*N(pu["18"])/100):"—";$("rag").textContent=s?inr(s*1000):"—";$("r10").textContent=g?inr(g*10):"—";if(typeof ahDraw=="function")ahDraw();if(typeof sbDraw=="function")sbDraw();
@@ -829,7 +829,7 @@ function fb(){if(C)return Promise.resolve(C);if(!(CF.apiKey&&CF.projectId))retur
 return Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js")]).then(function(m){var app=m[0].initializeApp(CF);C={Fs:m[1],db:m[1].getFirestore(app)};return C})}
 function gd(c,id){return C.Fs.getDoc(C.Fs.doc(C.db,c,id))}
 function loadCloud(){fb().then(function(){
-gd("public","rate").then(function(s){if(s.exists()){var d=s.data();RC={duty:d.duty!==undefined?+d.duty:6,off:+d.off||0,offu:d.offu||"g",man:+d.man||0,sduty:d.sduty!==undefined?+d.sduty:6,soff:+d.soff||0,soffu:d.soffu||"g",sman:+d.sman||0};saveLV();drawRates()}}).catch(function(){});
+gd("public","rate").then(function(s){if(s.exists()){var d=s.data();RC={duty:d.duty!==undefined?+d.duty:6,off:+d.off||0,offu:d.offu||"g",man:+d.man||0,sduty:d.sduty!==undefined?+d.sduty:6,soff:+d.soff||0,soffu:d.soffu||"g",sman:+d.sman||0,mode:d.mode||"live"};saveLV();drawRates()}}).catch(function(){});
 gd("public","site").then(function(s){if(s.exists()){deep(SITE,s.data());try{localStorage.setItem("skj_site",JSON.stringify(s.data()))}catch(e){}drawAll()}}).catch(function(){});
 gd("public","team").then(function(s){if(s.exists()){TEAM=s.data();try{localStorage.setItem("skj_team",JSON.stringify(TEAM))}catch(e){}drawTeam()}}).catch(function(){});
 gd("public","profile").then(function(s){if(s.exists()){PROF=(s.data().fields||[]).filter(function(f){return f.l&&f.v});drawContact()}}).catch(function(){});
