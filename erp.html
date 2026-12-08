@@ -744,6 +744,29 @@ A.qrold=function(){if(!confirm("पुरानी सेटिंग वाप�
 A.qrsave=function(){var v=qrVals();if(!v)return;var u={man:v.g/10,mode:"manual",mts:Date.now(),by:U.id};if(v.s)u.sman=v.s/1000;
  C.Fs.setDoc(ref("public","rate"),u,{merge:true}).then(function(){toast("📌 भाव रोका गया — 24K ₹"+Math.round(v.g).toLocaleString("en-IN")+"/10g");liveRefresh()}).catch(function(x){alert(mapErr(x))})};
 var dash0=VIEWS.dash;VIEWS.dash=function(){return rateStrip()+qrCard()+dash0()};
+/* ---------- 🔒 बिल का अलग पासवर्ड ---------- */
+var BL={then:null};
+function blHash(p){return crypto.subtle.digest("SHA-256",new TextEncoder().encode("skj-bill:"+String(p))).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")})}
+function blOn(){return!!cfg().billPin}
+function blOpen(){if(!blOn()||!isHO())return true;var t=0;try{t=+sessionStorage.getItem("skj_bl")||0}catch(e){}return Date.now()-t<30*60*1000}
+function blAsk(then){BL.then=then;modal("🔒 बिल का पासवर्ड",'<p class="note">GST बिल बनाने, बदलने या देखने के लिए अलग पासवर्ड चाहिए।</p><input type="password" id="bl_p" autocomplete="off" placeholder="बिल पासवर्ड"><div id="bl_e" class="note" style="color:var(--bad);min-height:18px"></div><button class="btn" data-a="blgo" type="button">🔓 खोलें</button><p class="note" style="margin-top:8px">एक बार खुलने के बाद 30 मिनट तक दोबारा नहीं पूछेगा।</p>');
+ setTimeout(function(){var i=$("#bl_p");if(i){i.focus();i.onkeydown=function(e){if(e.key=="Enter")A.blgo()}}},60)}
+A.blgo=function(){var i=$("#bl_p");if(!i)return;blHash(i.value).then(function(h){if(h!==cfg().billPin){$("#bl_e").textContent="❌ गलत पासवर्ड";i.value="";return}try{sessionStorage.setItem("skj_bl",String(Date.now()))}catch(e){}closeModal();var f=BL.then;BL.then=null;if(f)f();else render()})};
+A.blask=function(){blAsk(null)};
+A.bllock=function(){try{sessionStorage.removeItem("skj_bl")}catch(e){}toast("🔒 बिल फिर से लॉक");render()};
+["invnew","invsave","invdel","invret","invpay","reqbill","invseal","invunseal","invview","invwa","invphoto","invsig"].forEach(function(k){var o=A[k];if(!o)return;A[k]=function(t,e){if(blOpen())return o(t,e);blAsk(function(){o(t,e)})}});
+var sales0=VIEWS.sales;VIEWS.sales=function(){if(blOpen())return(blOn()?'<div style="text-align:right;margin-bottom:8px"><button class="btn s sm" data-a="bllock" type="button">🔒 बिल अभी लॉक करें</button></div>':"")+sales0();
+ return'<div class="card" style="text-align:center;padding:30px 16px"><div style="font-size:46px">🔒</div><h3>GST बिल लॉक है</h3><p class="note">बिल देखने या बनाने के लिए बिल का अलग पासवर्ड डालें।</p><button class="btn" data-a="blask" type="button">🔓 पासवर्ड डालें</button></div>'};
+function blCard(){if(!isAdmin())return"";var on=blOn();
+ return'<div class="card" style="border-color:var(--gold2)"><h3>🔒 बिल का अलग पासवर्ड '+(on?'<span class="b ok">चालू</span>':'<span class="b mut">बंद</span>')+'</h3><p class="note">चालू होने पर ERP का पासवर्ड जानने वाला भी (Admin/स्टाफ़) बिना इस पासवर्ड के GST बिल नहीं बना, बदल या देख सकेगा। रिक्वेस्ट, विज़िटर, स्टॉक वगैरह पहले जैसे खुले रहेंगे।</p><div class="row">'+
+ (on?'<div><label>अभी का बिल पासवर्ड *</label><input type="password" id="bl_c" autocomplete="off"></div>':"")+'<div><label>नया बिल पासवर्ड (कम से कम 4)</label><input type="password" id="bl_n" autocomplete="new-password"></div><div><label>नया पासवर्ड फिर से</label><input type="password" id="bl_n2" autocomplete="new-password"></div></div><div id="bl_se" class="note" style="color:var(--bad);min-height:18px"></div>'+
+ '<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn" data-a="blsave" type="button">💾 '+(on?"पासवर्ड बदलें":"बिल पासवर्ड चालू करें")+'</button>'+(on?'<button class="btn s" data-a="bloff" type="button">🔓 बिल पासवर्ड हटाएँ</button>':"")+'</div></div>'}
+function blCheckCur(){if(!blOn())return Promise.resolve(true);var c=$("#bl_c");return blHash(c?c.value:"").then(function(h){return h===cfg().billPin})}
+A.blsave=function(){var n=$("#bl_n").value,n2=$("#bl_n2").value,e=$("#bl_se");if(n.length<4){e.textContent="कम से कम 4 अक्षर/अंक";return}if(n!==n2){e.textContent="दोनों नए पासवर्ड एक जैसे नहीं";return}
+ blCheckCur().then(function(ok){if(!ok){e.textContent="❌ अभी का बिल पासवर्ड गलत है";return}return blHash(n).then(function(h){return C.Fs.setDoc(ref("config","erp"),{billPin:h,billPinAt:Date.now(),billPinBy:U.id},{merge:true})}).then(function(){try{sessionStorage.setItem("skj_bl",String(Date.now()))}catch(x){}toast("✅ बिल पासवर्ड सेट हो गया");})}).catch(function(x){e.textContent=mapErr(x)})};
+A.bloff=function(){var e=$("#bl_se");blCheckCur().then(function(ok){if(!ok){e.textContent="❌ हटाने के लिए अभी का बिल पासवर्ड सही डालें";return}if(!confirm("बिल पासवर्ड हटाएँ? फिर ERP वाला कोई भी बिल बना सकेगा."))return;return C.Fs.setDoc(ref("config","erp"),{billPin:"",billPinAt:Date.now(),billPinBy:U.id},{merge:true}).then(function(){toast("बिल पासवर्ड हटा दिया")})}).catch(function(x){e.textContent=mapErr(x)})};
+var set0=VIEWS.set;VIEWS.set=function(){return blCard()+set0()};
+
 /* ---------- legacy bills -> ERP invoices ---------- */
 function legacyToInv(s){var it=s.items||[],tt=s.tt||"intra",gp=it[0]?(N(it[0].gr)||3):3,lines=[],tx=0,cg=0,sg=0,ig=0,gs=0,tot=0;
 it.forEach(function(x){var g=N(x.g),m=N(x.m),t=R2(g+m),gst=N(x.gs),c=tt=="inter"?0:R2(gst/2),s2=tt=="inter"?0:R2(gst-R2(gst/2)),i=tt=="inter"?gst:0;
