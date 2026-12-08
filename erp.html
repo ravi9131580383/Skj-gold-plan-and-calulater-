@@ -209,7 +209,11 @@ function itemBase(d){var gross=N(d.gross),sw=N(d.stoneWt),net=R2(gross-sw);var m
 function checkItem(b){if(!b.name)return"आइटम का नाम भरें।";if(b.huid&&!/^[A-Z0-9]{6}$/.test(b.huid))return"HUID 6 अक्षर/अंक का होना चाहिए।";if(b.gross<=0)return"सकल वज़न (Gross) भरें।";if(b.net<=0)return"शुद्ध वज़न (Net) 0 से ज़्यादा होना चाहिए — पत्थर का वज़न जाँचें।";return""}
 function addItem(b,thumb){var id=b.huid?("H"+b.huid):rnd(10);
 return C.Fs.runTransaction(C.db,function(tx){var r=ref("items",id);return tx.get(r).then(function(s){if(s.exists())throw"HUID "+b.huid+" पहले से स्टॉक में दर्ज है।";
-tx.set(r,Object.assign({},b,{id:id,thumb:thumb||"",status:"in_stock",location:"HO",ts:Date.now(),by:U.id}));mvDoc(tx,{itemId:id,huid:b.huid,name:b.name,type:"in",from:"",to:"HO",qty:b.qty,net:b.net,fid:"HO",note:"स्टॉक जोड़ा"})})})}
+tx.set(r,Object.assign({},b,{id:id,thumb:thumb||"",status:"in_stock",location:"HO",ts:Date.now(),by:U.id}));mvDoc(tx,{itemId:id,huid:b.huid,name:b.name,type:"in",from:"",to:"HO",qty:b.qty,net:b.net,fid:"HO",note:"स्टॉक जोड़ा"})})}).then(function(){return id})}
+/* 📷 HD फ़ोटो: छोटी (सूची के लिए) + बड़ी HD (ग्राहक के ज़ूम के लिए, अलग डॉक में) */
+function hdPhoto(f){return Promise.all([fileCanvas(f,1400),fileCanvas(f,360)]).then(function(c){var q=.86,hd=c[0].toDataURL("image/jpeg",q);while(hd.length>760000&&q>.4){q-=.08;hd=c[0].toDataURL("image/jpeg",q)}
+ if(hd.length>900000)throw"फोटो बहुत भारी है";return{hd:hd,thumb:c[1].toDataURL("image/jpeg",.8)}})}
+function hdSave(id,hd){return hd?C.Fs.setDoc(ref("shopph",id),{img:hd,ts:Date.now(),by:U.id}).catch(function(x){toast("HD फ़ोटो सेव नहीं हुई: "+mapErr(x))}):Promise.resolve()}
 function purOpts(m,cur){var L=m=="silver"?["999","925","800"]:["24K","22K","20K","18K","14K"],d=m=="silver"?"925":"22K";return L.map(function(p){return"<option"+((cur||d)==p?" selected":"")+">"+p+"</option>"}).join("")}
 function itemForm(it){var e=it||{},cats=cfg().cats;
 return'<div class="g2"><div><label>श्रेणी *</label><select id="f_cat">'+cats.map(function(c){return'<option'+(e.cat==c?" selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select></div>'+
@@ -229,12 +233,12 @@ function readItemForm(){return itemBase({cat:$("#f_cat").value,name:$("#f_name")
 function bindNet(){$("#f_met").onchange=function(){$("#f_pur").innerHTML=purOpts($("#f_met").value,"")};function u(){$("#f_net").value=g3(N($("#f_gross").value)-N($("#f_sw").value))}$("#f_gross").oninput=u;$("#f_sw").oninput=u}
 A.itemnew=function(){modal("➕ नया स्टॉक आइटम",itemForm()+'<button class="btn" data-a="itemsave" type="button">💾 सेव करें</button> <button class="btn s" data-a="mclose" type="button">रद्द</button>');bindNet()};
 A.itemsave=function(){var b=readItemForm(),er=checkItem(b);if(er){$("#f_err").textContent=er;return}
-var f=$("#f_ph")&&$("#f_ph").files[0];var go=function(th){addItem(b,th).then(function(){closeModal();toast("स्टॉक में जुड़ गया ✅")}).catch(function(x){$("#f_err").textContent=mapErr(x)})};
-if(f)fileCanvas(f,150).then(function(c){go(c.toDataURL("image/jpeg",.6))}).catch(function(){go("")});else go("")};
-A.itemedit=function(t){var it=S.items.find(function(x){return x.id==t.getAttribute("data-id")});if(!it)return;modal("✏️ आइटम बदलें",itemForm(it)+'<button class="btn" data-a="itemupd" data-id="'+it.id+'" type="button">💾 अपडेट</button> <button class="btn s" data-a="mclose" type="button">रद्द</button>');bindNet()};
+var f=$("#f_ph")&&$("#f_ph").files[0];var go=function(th,hd){$("#f_err").textContent="⏳ सेव हो रहा है…";addItem(b,th).then(function(id){return hdSave(id,hd)}).then(function(){closeModal();toast("स्टॉक में जुड़ गया ✅")}).catch(function(x){$("#f_err").textContent=mapErr(x)})};
+if(f)hdPhoto(f).then(function(p){go(p.thumb,p.hd)}).catch(function(){go("")});else go("")};
+A.itemedit=function(t){var it=S.items.find(function(x){return x.id==t.getAttribute("data-id")});if(!it)return;modal("✏️ आइटम बदलें",itemForm(it)+'<div style="margin:10px 0"><label>📷 नई HD फ़ोटो (ग्राहक को ज़ूम करके साफ़ दिखेगी)</label><div style="display:flex;gap:10px;align-items:center">'+(it.thumb?'<img src="'+it.thumb+'" style="width:56px;height:56px;object-fit:cover;border-radius:8px">':"")+'<input type="file" id="f_ph2" accept="image/*"></div></div><button class="btn" data-a="itemupd" data-id="'+it.id+'" type="button">💾 अपडेट</button> <button class="btn s" data-a="mclose" type="button">रद्द</button>');bindNet()};
 A.itemupd=function(t){var id=t.getAttribute("data-id"),b=readItemForm(),it=S.items.find(function(x){return x.id==id});b.huid=it.huid;if(it.huid)b.qty=1;var er=checkItem(b);if(er){$("#f_err").textContent=er;return}
-C.Fs.updateDoc(ref("items",id),b).then(function(){closeModal();toast("अपडेट हो गया")}).catch(function(x){$("#f_err").textContent=mapErr(x)})};
-A.itemdel=function(t){var id=t.getAttribute("data-id");if(!isAdmin())return;if(!confirm("यह आइटम हमेशा के लिए हटाएँ? (सिर्फ़ ग़लत एंट्री के लिए)"))return;C.Fs.deleteDoc(ref("items",id)).then(function(){toast("हटा दिया")}).catch(function(x){alert(mapErr(x))})};
+var f2=$("#f_ph2")&&$("#f_ph2").files[0];$("#f_err").textContent="⏳ सेव हो रहा है…";(f2?hdPhoto(f2):Promise.resolve(null)).then(function(p){if(p)b.thumb=p.thumb;return C.Fs.updateDoc(ref("items",id),b).then(function(){return p?hdSave(id,p.hd):0})}).then(function(){closeModal();toast("अपडेट हो गया")}).catch(function(x){$("#f_err").textContent=mapErr(x)})};
+A.itemdel=function(t){var id=t.getAttribute("data-id");if(!isAdmin())return;if(!confirm("यह आइटम हमेशा के लिए हटाएँ? (सिर्फ़ ग़लत एंट्री के लिए)"))return;C.Fs.deleteDoc(ref("items",id)).then(function(){C.Fs.deleteDoc(ref("shopph",id)).catch(function(){});toast("हटा दिया")}).catch(function(x){alert(mapErr(x))})};
 function stockList(){var q=(V.sq||"").toUpperCase().trim(),L=S.items.filter(function(i){if(V.scat&&i.cat!=V.scat)return false;if(V.sst&&i.status!=V.sst)return false;if(V.sloc&&i.location!=V.sloc)return false;
 if(!V.sst&&!V.sall&&i.status=="sold")return false;if(q&&((i.huid||"").indexOf(q)<0&&String(i.name||"").toUpperCase().indexOf(q)<0))return false;return true});
 L.sort(function(a,b){return(b.ts||0)-(a.ts||0)});return L}
