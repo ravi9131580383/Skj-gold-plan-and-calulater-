@@ -415,6 +415,7 @@ body.app #tabbar button{min-height:52px;font-size:10.5px}
 <button type="button" data-go="home:vIn"><i>🧾</i><span data-en="Verify bill">बिल जाँचें</span></button>
 </div>
 <a class="ahBan ahTrk" href="credit.html" style="text-decoration:none"><div><b data-en="🟡 Gold Credit account">🟡 गोल्ड क्रेडिट खाता</b><small data-en="Login or request your ID-password">लॉगिन करें या ID-पासवर्ड माँगें</small></div><span>›</span></a>
+<div class="ahBan ahTrk" id="wvBan" role="button"><div><b data-en="🔊 Hear today's rate">🔊 आज का भाव सुनें</b><small data-en="Welcome message + today's gold rate in voice">स्वागत संदेश + आज का सोने का भाव, आवाज़ में</small></div><span>›</span></div>
 <div class="ahBan ahTrk" data-go="track"><div><b data-en="📦 Track my order">📦 मेरा ऑर्डर कहाँ तक पहुँचा?</b><small data-en="Being made or ready — see here">बन रहा है या तैयार — यहाँ देखें</small></div><span>›</span></div>
 <div class="ahBan" data-go="poster"><div><b data-en="📸 Today's new status poster">📸 आज का नया Status पोस्टर</b><small data-en="Ready with your name — share on WhatsApp">आपके नाम के साथ तैयार — WhatsApp पर लगाएँ</small></div><span>›</span></div>
 <div class="ahH" data-en="Why SKJ">क्यों SKJ</div>
@@ -993,6 +994,27 @@ if(app){var h=(location.hash||"").slice(1);appTab(TABS.some(function(t){return t
 $("tabbar").onclick=function(e){var b=e.target.closest("[data-tab]");if(b)appTab(b.getAttribute("data-tab"))};
 addEventListener("popstate",function(e){if(document.body.classList.contains("app")){var id=(e.state&&e.state.tab)||(location.hash||"").slice(1)||"home";if(TABS.some(function(t){return t[0]==id}))appTab(id,true)}});
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||!document.body.classList.contains("app"))return;var id=a.getAttribute("href").slice(1),t=TABS.find(function(x){return x[4].indexOf(id)>=0});if(t){e.preventDefault();appTab(t[0]);setTimeout(function(){var el=document.getElementById(id);if(el&&id!=t[4][0])el.scrollIntoView()},80)}});
+/* ---------- 🔊 बोलकर स्वागत (नाम + प्लान + आज का भाव) ---------- */
+function wvText(n){var en=LANG=="en",f=String(n||"").trim().split(/\s+/)[0]||"",g=g24(),pu=SITE.gold.pu,r22=Math.round(g*N(pu["22"])/10),r24=Math.round(g*10);
+if(en)return["Namaste "+f+" ji! Welcome to SK Jewellers.","Congratulations! With a gold package you get gold gift vouchers worth up to half the package value, up to 4 percent benefit on purchases made through you, 4 types of income, and accident insurance up to 5 lakh rupees."].concat(g>0?["Today's gold rate for 10 grams: 22 carat "+r22+" rupees, and 24 carat "+r24+" rupees."]:[]).concat(["Pure hallmarked gold. SK Jewellers, with trust."]);
+return["नमस्ते "+f+" जी! SK Jewellers में आपका स्वागत है।","बधाई हो! गोल्ड पैकेज लेने पर आपको पैकेज की आधी क़ीमत तक के गोल्ड गिफ़्ट वाउचर मिलते हैं, आपके ज़रिए हुई ख़रीदारी पर 4 प्रतिशत तक फ़ायदा, 4 तरह की इनकम, और 5 लाख रुपये तक का बीमा भी।"].concat(g>0?["आज सोने का भाव, 10 ग्राम का — 22 कैरेट "+r22+" रुपये, और 24 कैरेट "+r24+" रुपये है।"]:[]).concat(["HUID हॉलमार्क वाला शुद्ध सोना — SK Jewellers, भरोसे के साथ।"])}
+var WV={on:0,st:0};
+function wvOff(){try{return localStorage.getItem("skj_wv_off")=="1"}catch(e){return false}}
+function wvPill(on){var b=$("wvPill");if(!b){b=document.createElement("div");b.id="wvPill";b.style.cssText="position:fixed;left:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:98;display:none;gap:6px;align-items:center;background:var(--skg,#1d6fb8);color:#fff;border-radius:22px;padding:7px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.2)";
+b.innerHTML='<span>🔊 '+L("स्वागत संदेश","Welcome message")+'</span><button type="button" id="wvStop" style="background:#fff;color:#123;border:0;border-radius:14px;padding:4px 9px;font-size:12px">⏹ '+L("रोकें","Stop")+'</button><button type="button" id="wvMute" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:14px;padding:4px 8px;font-size:12px">🔇 '+L("आगे से नहीं","Never")+'</button>';document.body.appendChild(b);
+$("wvStop").onclick=function(){try{speechSynthesis.cancel()}catch(e){}wvPill(0)};$("wvMute").onclick=function(){try{localStorage.setItem("skj_wv_off","1");speechSynthesis.cancel()}catch(e){}wvPill(0);toast(L("बोलकर स्वागत बंद","Voice welcome off"))}}
+b.style.display=on?"flex":"none"}
+function wvSay(n){if(wvOff()||!("speechSynthesis" in window))return;var S=speechSynthesis;try{S.cancel()}catch(e){}
+var en=LANG=="en",vs=S.getVoices()||[],v=vs.find(function(x){return /^hi/i.test(x.lang)&&/female|google|lekha|swara|kalpana/i.test(x.name)})||vs.find(function(x){return /^hi/i.test(x.lang)})||(en?vs.find(function(x){return /^en-IN/i.test(x.lang)}):null);
+var parts=wvText(n);WV.st=0;try{sessionStorage.setItem("skj_wv","1")}catch(e){}
+parts.forEach(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:(en?"en-IN":"hi-IN");if(v)u.voice=v;u.rate=1.05;u.pitch=1;
+u.onstart=function(){WV.st=1;wvPill(1)};if(i==parts.length-1)u.onend=function(){wvPill(0)};u.onerror=function(e){if(e&&e.error=="not-allowed"){WV.st=0;try{sessionStorage.removeItem("skj_wv")}catch(x){}}wvPill(0)};S.speak(u)})}
+document.addEventListener("click",function(e){if(!e.target.closest("#wvBan"))return;var me={};try{me=JSON.parse(localStorage.getItem("skj_me")||"{}");localStorage.removeItem("skj_wv_off")}catch(x){}wvSay(me.n)});
+function wvAuto(n){if(wvOff()||!("speechSynthesis" in window))return;try{if(sessionStorage.getItem("skj_wv"))return}catch(e){}
+/* ब्राउज़र बिना टैप के आवाज़ नहीं चलने देते: पहले कोशिश, न चले तो पहले टैप पर बोलेगा */
+var gd0=0,go=function(){if(gd0)return;gd0=1;setTimeout(function(){wvSay(n)},600)};if(speechSynthesis.getVoices().length)go();else{speechSynthesis.onvoiceschanged=function(){speechSynthesis.onvoiceschanged=null;go()};setTimeout(go,1500)}
+var tap=function(){document.removeEventListener("pointerdown",tap,true);document.removeEventListener("keydown",tap,true);if(!WV.st)wvSay(n)};
+setTimeout(function(){if(!WV.st){document.addEventListener("pointerdown",tap,true);document.addEventListener("keydown",tap,true)}},2500)}
 /* ---------- पहली बार: नाम + मोबाइल रजिस्ट्रेशन ---------- */
 function visSave(me,first){if(!/^[6-9]\d{9}$/.test(me.m||""))return;var d=new Date().toISOString().slice(0,10);var rc0=ADV&&ADV.w?(+String(ADV.w).replace(/\D/g,"").slice(-10)).toString(36):"";if(!first&&me.ld==d&&!me.pend&&!(rc0&&(me.rs||[]).indexOf(rc0)<0))return;
 fb().then(function(){var o={name:String(me.n||"").slice(0,60),mobile:me.m,city:String(me.c||"").slice(0,40),last:Date.now()};if(first||me.pend){o.ts=me.ts||Date.now();o.ref=ADV?{n:ADV.n,w:ADV.w}:null}
@@ -1001,7 +1023,7 @@ if(rc&&/^[0-9a-z]{5,9}$/.test(rc)&&rs.indexOf(rc)<0)p2=C.Fs.setDoc(C.Fs.doc(C.db
 return Promise.all([C.Fs.setDoc(C.Fs.doc(C.db,"visitors",me.m),o,{merge:true}),p2])}).then(function(){me.ld=d;delete me.pend;try{localStorage.setItem("skj_me",JSON.stringify(me))}catch(e){}}).catch(function(){})}
 (function(){var me={};try{me=JSON.parse(localStorage.getItem("skj_me")||"{}")}catch(e){}
 var bot=/bot|crawl|spider|lighthouse|facebookexternalhit|whatsapp/i.test(navigator.userAgent);
-if(me.m&&/^[6-9]\d{9}$/.test(String(me.m).replace(/\D/g,"").slice(-10))&&me.reg){visSave(me,false);return}
+if(me.m&&/^[6-9]\d{9}$/.test(String(me.m).replace(/\D/g,"").slice(-10))&&me.reg){visSave(me,false);if(!bot)wvAuto(me.n);return}
 if(bot)return;
 var G=$("gate");G.classList.add("on");document.body.classList.add("gated");$("g_n").value=me.n||"";$("g_m").value=String(me.m||"").replace(/\D/g,"").slice(-10);$("g_c").value=me.c||"";
 function gl(){var e=LANG=="en";$("gLang").textContent=e?"हिं":"EN";$("g_t").textContent=e?"Welcome to SK Jewellers 🙏":"SK Jewellers में स्वागत है 🙏";$("g_p").textContent=e?"Only the first time — enter your name and mobile. Next time the site opens directly. No password.":"पहली बार सिर्फ़ नाम और मोबाइल नंबर भरें — अगली बार से वेबसाइट सीधे खुलेगी। कोई पासवर्ड नहीं।";
@@ -1013,7 +1035,7 @@ $("g_go").onclick=function(){var n=$("g_n").value.trim(),m=$("g_m").value.replac
 if(n.length<2){$("g_e").textContent=e?"Please enter your name":"कृपया अपना नाम लिखें";$("g_n").focus();return}
 if(!/^[6-9]\d{9}$/.test(m)||/^(\d)\1{9}$/.test(m)||m=="9876543210"||m=="1234567890"){$("g_e").textContent=e?"Enter a correct 10-digit mobile number":"सही 10 अंकों का मोबाइल नंबर लिखें";$("g_m").focus();return}
 var me2=Object.assign({},me,{n:n,m:m,c:c,reg:1,ts:Date.now(),pend:1});try{localStorage.setItem("skj_me",JSON.stringify(me2))}catch(x){}
-visSave(me2,true);G.classList.remove("on");document.body.classList.remove("gated");toast((e?"Welcome, ":"स्वागत है, ")+n+" 🙏")}})();
+visSave(me2,true);wvSay(n);G.classList.remove("on");document.body.classList.remove("gated");toast((e?"Welcome, ":"स्वागत है, ")+n+" 🙏")}})();
 /* ---------- 🔍 स्टॉक की HD फ़ोटो ---------- */
 function phView(id){var it=(SHOP||[]).find(function(x){return x.id==id});if(!it)return;var pr=itemPrice(it);
  $("cardC").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b class="gt" style="font-size:17px;text-align:left">'+esc(it.name)+'</b><button class="btn o sm" data-close type="button">✕</button></div><div id="phBox" style="overflow:auto;max-height:68vh;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch"><img id="phImg" src="'+it.thumb+'" alt="" style="width:100%;max-width:none;display:block;cursor:zoom-in"></div><p class="note" id="phSt" style="margin:6px 0">⏳ '+L("HD फ़ोटो आ रही है…","Loading HD photo…")+'</p>'+
