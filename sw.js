@@ -1,4 +1,4 @@
-const V='skj-v8';
+const V='skj-v9';
 const CORE=['./','index.html','app.html','manifest.json','skj-192.png','skj-512.png','skj-apple.png','logo.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

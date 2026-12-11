@@ -4,6 +4,7 @@
 <title>स्वर्ण कला ज्वेलर्स – SKJ | Hallmark Gold · Plan · Calculator</title>
 <meta name="description" content="Suvarna Kala Jewellers Pvt. Ltd. — BIS HUID हॉलमार्क गोल्ड, आज का लाइव रेट, गोल्ड कैलकुलेटर, SKJ प्लान और कमाई कैलकुलेटर।">
 <meta name="theme-color" content="#f2f7fc">
+<script src="mkt.js"></script>
 <script>try{if(localStorage.getItem("skj_thv")!="2"){localStorage.setItem("skj_thv","2");localStorage.removeItem("skj_theme")}document.documentElement.setAttribute("data-theme",localStorage.getItem("skj_theme")||"sky");if(localStorage.getItem("skj_lang")=="en")document.documentElement.lang="en"}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="skj-192.png"><link rel="apple-touch-icon" href="skj-apple.png">
@@ -722,11 +723,12 @@ function ag(){if(RC.mode=="manual"&&N(RC.sman)>0)return N(RC.sman);if(LV.is>0)re
 function saveLV(){try{localStorage.setItem("skj_lv2",JSON.stringify({LV:LV,RC:RC}))}catch(e){}}
 function drawRates(){var g=g24(),s=ag(),pu=SITE.gold.pu;
 $("r24").textContent=g?inr(g):"—";$("r22").textContent=g?inr(g*N(pu["22"])/100):"—";$("r18").textContent=g?inr(g*N(pu["18"])/100):"—";$("rag").textContent=s?inr(s*1000):"—";$("r10").textContent=g?inr(g*10):"—";if(typeof ahDraw=="function")ahDraw();if(typeof sbDraw=="function")sbDraw();
-$("rtTime").textContent=LV.ts?("🟢 "+new Date(LV.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})):(RC.man?"🟠 "+tr("तय रेट"):"");
+$("rtTime").textContent=rtLbl();
 var parts=['<span>📈 सोना 24K <b>'+(g?inr(g):"—")+'</b>/g</span>','<span>22K <b>'+(g?inr(g*N(pu["22"])/100):"—")+'</b>/g</span>','<span>18K <b>'+(g?inr(g*N(pu["18"])/100):"—")+'</b>/g</span>','<span>⚪ चाँदी <b>'+(s?inr(s*1000):"—")+'</b>/किलो</span>','<span>🏅 BIS HUID हॉलमार्क गोल्ड</span>','<span>🎟️ 50% Gold Coupon</span>','<span>🛡️ ₹5 लाख तक Accidental Insurance*</span>'];
 if(SITE.notice)parts.unshift('<span>📢 <b>'+esc(SITE.notice)+'</b></span>');$("tick").innerHTML=tr(parts.join(""));
 if(gAuto)gFill();if(SHOP)drawShop()}
-function liveRefresh(){fetchIntl().then(function(v){if(v.g>0)LV.ig=v.g;if(v.s>0)LV.is=v.s;if(v.g>0||v.s>0)LV.ts=Date.now();saveLV();drawRates()})}
+function liveRefresh(){fetchIntl().then(function(v){return window.SKJ_MKT?SKJ_MKT.hold(v,RC.last):{ig:v.g,is:v.s,ts:Date.now(),open:true}}).then(function(r){if(r.ig>0)LV.ig=r.ig;if(r.is>0)LV.is=r.is;if(r.ig>0||r.is>0)LV.ts=r.ts;LV.open=r.open;LV.next=r.next;saveLV();drawRates()}).catch(function(){})}
+function rtLbl(pre){if(RC.mode=="manual"&&N(RC.man)>0)return"📌 "+tr("आज का तय भाव");if(LV.open===false&&LV.next&&window.SKJ_MKT){if(Date.now()>=LV.next){setTimeout(liveRefresh,50);return""}return SKJ_MKT.label(LV,LANG=="en")}return LV.ts?("🟢 "+(pre||"")+new Date(LV.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"})):(RC.man?"🟠 "+tr("तय रेट"):"")}
 
 /* ---------- karat loss ---------- */
 var KT=[["14K",58.5],["16K",66.7],["18K",75],["20K",83.3],["22K",91.6]],kSel=0;
@@ -831,7 +833,7 @@ function fb(){if(C)return Promise.resolve(C);if(!(CF.apiKey&&CF.projectId))retur
 return Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js")]).then(function(m){var app=m[0].initializeApp(CF);C={Fs:m[1],db:m[1].getFirestore(app)};return C})}
 function gd(c,id){return C.Fs.getDoc(C.Fs.doc(C.db,c,id))}
 function loadCloud(){fb().then(function(){
-gd("public","rate").then(function(s){if(s.exists()){var d=s.data();RC={duty:d.duty!==undefined?+d.duty:6,off:+d.off||0,offu:d.offu||"g",man:+d.man||0,sduty:d.sduty!==undefined?+d.sduty:6,soff:+d.soff||0,soffu:d.soffu||"g",sman:+d.sman||0,mode:d.mode||"live"};saveLV();drawRates()}}).catch(function(){});
+gd("public","rate").then(function(s){if(s.exists()){var d=s.data();RC={duty:d.duty!==undefined?+d.duty:6,off:+d.off||0,offu:d.offu||"g",man:+d.man||0,sduty:d.sduty!==undefined?+d.sduty:6,soff:+d.soff||0,soffu:d.soffu||"g",sman:+d.sman||0,mode:d.mode||"live",last:d.last||null};saveLV();drawRates()}}).catch(function(){});
 gd("public","site").then(function(s){if(s.exists()){deep(SITE,s.data());try{localStorage.setItem("skj_site",JSON.stringify(s.data()))}catch(e){}drawAll()}}).catch(function(){});
 gd("public","team").then(function(s){if(s.exists()){TEAM=s.data();try{localStorage.setItem("skj_team",JSON.stringify(TEAM))}catch(e){}drawTeam()}}).catch(function(){});
 gd("public","profile").then(function(s){if(s.exists()){PROF=(s.data().fields||[]).filter(function(f){return f.l&&f.v});drawContact()}}).catch(function(){});
@@ -1004,17 +1006,33 @@ function wvPill(on){var b=$("wvPill");if(!b){b=document.createElement("div");b.i
 b.innerHTML='<span>🔊 '+L("स्वागत संदेश","Welcome message")+'</span><button type="button" id="wvStop" style="background:#fff;color:#123;border:0;border-radius:14px;padding:4px 9px;font-size:12px">⏹ '+L("रोकें","Stop")+'</button><button type="button" id="wvMute" style="background:transparent;color:#fff;border:1px solid #fff;border-radius:14px;padding:4px 8px;font-size:12px">🔇 '+L("आगे से नहीं","Never")+'</button>';document.body.appendChild(b);
 $("wvStop").onclick=function(){try{speechSynthesis.cancel()}catch(e){}wvPill(0)};$("wvMute").onclick=function(){try{localStorage.setItem("skj_wv_off","1");speechSynthesis.cancel()}catch(e){}wvPill(0);toast(L("बोलकर स्वागत बंद","Voice welcome off"))}}
 b.style.display=on?"flex":"none"}
-function wvSay(n){if(wvOff()||!("speechSynthesis" in window))return;var S=speechSynthesis;try{S.cancel()}catch(e){}
-var en=LANG=="en",vs=S.getVoices()||[],v=vs.find(function(x){return /^hi/i.test(x.lang)&&/female|google|lekha|swara|kalpana/i.test(x.name)})||vs.find(function(x){return /^hi/i.test(x.lang)})||(en?vs.find(function(x){return /^en-IN/i.test(x.lang)}):null);
-var parts=wvText(n);WV.st=0;try{sessionStorage.setItem("skj_wv","1")}catch(e){}
-parts.forEach(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:(en?"en-IN":"hi-IN");if(v)u.voice=v;u.rate=1.05;u.pitch=1;
-u.onstart=function(){WV.st=1;wvPill(1)};if(i==parts.length-1)u.onend=function(){wvPill(0)};u.onerror=function(e){if(e&&e.error=="not-allowed"){WV.st=0;try{sessionStorage.removeItem("skj_wv")}catch(x){}}wvPill(0)};S.speak(u)})}
+function wvLat(n){var f=String(n||"").trim().split(/\s+/)[0]||"",lat=/^[\x00-\x7F]*$/.test(f)?f:"",g=g24(),pu=SITE.gold.pu,r22=Math.round(g*N(pu["22"])/10),r24=Math.round(g*10);
+return["Namaste "+lat+" ji! SK Jewellers mein aapka swaagat hai.","Badhaai ho! Gold package lene par aapko package ki aadhi keemat tak ke gold gift voucher milte hain, aapke zariye hui khareedari par 4 percent tak faayda, 4 tarah ki income, aur 5 lakh rupaye tak ka beema bhi."].concat(g>0?["Aaj sone ka bhaav, 10 gram ka, 22 carat "+r22+" rupaye, aur 24 carat "+r24+" rupaye hai."]:[]).concat(["HUID hallmark wala shuddh sona. SK Jewellers, bharose ke saath."])}
+var WVQ=[],WVK=0;
+function wvSay(n,retry){if(wvOff()||!("speechSynthesis" in window))return;var S=speechSynthesis,en=LANG=="en";
+var vs=[];try{vs=S.getVoices()||[]}catch(e){}
+var hi=vs.find(function(x){return /^hi/i.test(x.lang)&&/google|lekha|swara|kalpana|female/i.test(x.name)})||vs.find(function(x){return /^hi/i.test(x.lang)}),
+ ein=vs.find(function(x){return /^en[-_]IN/i.test(x.lang)}),v,parts;
+/* हिंदी आवाज़ न हो तो देवनागरी चुप रहती है — तब रोमन हिंदी में अंग्रेज़ी (भारत) आवाज़ से बोलेगा */
+if(en){parts=wvText(n);v=ein}else if(hi||!vs.length){parts=wvText(n);v=hi}else{parts=wvLat(n);v=ein||vs.find(function(x){return /^en/i.test(x.lang)})}
+var lang=v?v.lang:(en||(!hi&&vs.length)?"en-IN":"hi-IN");
+WV.st=0;var go=function(){WVQ=parts.map(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang=lang;if(v)u.voice=v;u.rate=1;u.pitch=1;u.volume=1;
+ u.onstart=function(){if(!WV.st){WV.st=1;try{sessionStorage.setItem("skj_wv","1")}catch(e){}}wvPill(1)};
+ if(i==parts.length-1)u.onend=function(){clearInterval(WVK);wvPill(0)};
+ u.onerror=function(e){if(e&&(e.error=="interrupted"||e.error=="canceled"))return;clearInterval(WVK);wvPill(0)};return u});
+ WVQ.forEach(function(u){S.speak(u)});
+ /* Chrome लंबी आवाज़ बीच में रोक देता है — हर 5 सेकंड resume */
+ clearInterval(WVK);WVK=setInterval(function(){if(!S.speaking){clearInterval(WVK);return}try{S.resume()}catch(e){}},5000);
+ /* 2.5 सेकंड में शुरू न हो तो एक बार फिर */
+ if(!retry)setTimeout(function(){if(!WV.st&&!S.speaking){try{S.cancel()}catch(e){}setTimeout(function(){wvSay(n,1)},250)}},2500)};
+if(S.speaking||S.pending){try{S.cancel()}catch(e){}setTimeout(go,200)}else go()}
 document.addEventListener("click",function(e){if(!e.target.closest("#wvBan"))return;var me={};try{me=JSON.parse(localStorage.getItem("skj_me")||"{}");localStorage.removeItem("skj_wv_off")}catch(x){}wvSay(me.n)});
 function wvAuto(n){if(wvOff()||!("speechSynthesis" in window))return;try{if(sessionStorage.getItem("skj_wv"))return}catch(e){}
-/* ब्राउज़र बिना टैप के आवाज़ नहीं चलने देते: पहले कोशिश, न चले तो पहले टैप पर बोलेगा */
-var gd0=0,go=function(){if(gd0)return;gd0=1;setTimeout(function(){wvSay(n)},600)};if(speechSynthesis.getVoices().length)go();else{speechSynthesis.onvoiceschanged=function(){speechSynthesis.onvoiceschanged=null;go()};setTimeout(go,1500)}
-var tap=function(){document.removeEventListener("pointerdown",tap,true);document.removeEventListener("keydown",tap,true);if(!WV.st)wvSay(n)};
-setTimeout(function(){if(!WV.st){document.addEventListener("pointerdown",tap,true);document.addEventListener("keydown",tap,true)}},2500)}
+/* ब्राउज़र बिना टैप के आवाज़ नहीं चलने देते: पहले कोशिश, न चले तो स्क्रीन पर पहले टैप पर बोलेगा */
+var tap=function(){if(WV.st)return rm();rm();wvSay(n)},rm=function(){["touchend","click","keydown"].forEach(function(k){document.removeEventListener(k,tap,true)})};
+["touchend","click","keydown"].forEach(function(k){document.addEventListener(k,tap,true)});
+var d0=0,go=function(){if(d0||WV.st)return;d0=1;wvSay(n,1)};
+try{if(speechSynthesis.getVoices().length)setTimeout(go,700);else{speechSynthesis.addEventListener("voiceschanged",function(){setTimeout(go,300)},{once:true});setTimeout(go,1800)}}catch(e){}}
 /* ---------- पहली बार: नाम + मोबाइल रजिस्ट्रेशन ---------- */
 function visSave(me,first){if(!/^[6-9]\d{9}$/.test(me.m||""))return;var d=new Date().toISOString().slice(0,10);var rc0=ADV&&ADV.w?(+String(ADV.w).replace(/\D/g,"").slice(-10)).toString(36):"";if(!first&&me.ld==d&&!me.pend&&!(rc0&&(me.rs||[]).indexOf(rc0)<0))return;
 fb().then(function(){var o={name:String(me.n||"").slice(0,60),mobile:me.m,city:String(me.c||"").slice(0,40),last:Date.now()};if(first||me.pend){o.ts=me.ts||Date.now();o.ref=ADV?{n:ADV.n,w:ADV.w}:null}
@@ -1071,7 +1089,7 @@ return'<div class="card" style="padding:12px;margin-bottom:10px;background:var(-
 if(new URLSearchParams(location.search).get("t"))setTimeout(trackOpen,1200);
 /* ---------- ऐप होम ---------- */
 function ahDraw(){if(!$("ah24"))return;var g=g24(),s=ag(),pu=SITE.gold.pu;$("ah24").textContent=g?"₹"+Math.round(g*10).toLocaleString("en-IN"):"—";$("ah22").textContent=g?"₹"+Math.round(g*N(pu["22"])/100).toLocaleString("en-IN"):"—";$("ah18").textContent=g?"₹"+Math.round(g*N(pu["18"])/100).toLocaleString("en-IN"):"—";$("ahAg").textContent=s?"₹"+Math.round(s*1000).toLocaleString("en-IN"):"—";
-$("ahTime").textContent=LV.ts?"🟢 Live "+new Date(LV.ts).toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"}):"";var h=new Date().getHours();$("ahGreet").textContent=(LANG=="en"?(h<12?"Good morning":h<17?"Good afternoon":"Good evening"):(h<12?"सुप्रभात":h<17?"नमस्ते":"शुभ संध्या"))+(ADV?" · "+ADV.n:"")+" 🙏"}
+$("ahTime").textContent=rtLbl("Live ");var h=new Date().getHours();$("ahGreet").textContent=(LANG=="en"?(h<12?"Good morning":h<17?"Good afternoon":"Good evening"):(h<12?"सुप्रभात":h<17?"नमस्ते":"शुभ संध्या"))+(ADV?" · "+ADV.n:"")+" 🙏"}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(!b)return;var v=b.getAttribute("data-go");if(v=="poster"){rateCard();return}if(v=="track"){trackOpen();return}var p=v.split(":");if(document.body.classList.contains("app"))appTab(p[0]);setTimeout(function(){var el=$(p[1]);if(el){el.scrollIntoView({block:p[1]=="vIn"||p[1]=="xh"?"center":"start"});if(p[1]=="vIn")el.focus()}},90)});
 setInterval(ahDraw,5000);
 if(matchMedia("(display-mode: standalone)").matches&&!sessionStorage.getItem("skj_sp")){try{sessionStorage.setItem("skj_sp",1)}catch(e){}var sp=$("splash");sp.style.display="flex";setTimeout(function(){sp.style.opacity=0;setTimeout(function(){sp.remove()},450)},900)}

@@ -88,6 +88,7 @@ nav button .ic{font-size:21px}nav button.on{box-shadow:none}
 @media print{.wrap{margin-left:0!important}nav{display:none!important}body{padding-bottom:0}}
 </style></head><body>
 <div id="app"></div><div id="modal"></div><div id="toastw"></div>
+<script src="mkt.js"></script>
 <script src="firebase-config.js"></script>
 <script>
 (function(){"use strict";
@@ -726,10 +727,12 @@ if(!inr)inr=await g("coinbase-fx",async function(){return+(await jget("https://a
 if(inr>0){var r={g:xau>0?xau*inr/31.1034768:0,s:xag>0?xag*inr/31.1034768:0};if(r.g>0&&r.s>0)return r;var o=await goldpriceOrg();return{g:r.g||o.g,s:r.s||o.s}}
 return await goldpriceOrg()}
 async function liveRefresh(){if(!C)return;var cd={};try{var sn=await C.Fs.getDoc(ref("public","rate"));if(sn.exists())cd=sn.data()}catch(e){}
-var v=await fetchIntl();if(v.g>0)LIVE.ig=v.g;if(v.s>0)LIVE.is=v.s;if(v.g>0||v.s>0)LIVE.ts=Date.now();
+var v=await fetchIntl();if(window.SKJ_MKT){var hr=await SKJ_MKT.hold(v,cd.last);LIVE.open=hr.open;LIVE.next=hr.next;
+ if(hr.open&&v.g>0&&isAdmin()&&SKJ_MKT.state().close-Date.now()<=30*60000){C.Fs.setDoc(ref("public","rate"),{last:{ig:v.g,is:v.s||0,ts:Date.now()}},{merge:true}).catch(function(){})}
+ v={g:hr.ig,s:hr.is};LIVE.ts=hr.ts||LIVE.ts}else LIVE.ts=Date.now();if(v.g>0)LIVE.ig=v.g;if(v.s>0)LIVE.is=v.s;
 var d=cd.duty!==undefined?+cd.duty:6,off=(+cd.off||0)/(cd.offu=="10"?10:1),sd=cd.sduty!==undefined?+cd.sduty:6,so=(+cd.soff||0)/(cd.soffu=="kg"?1000:1);
 LIVE.mode=cd.mode||"live";LIVE.man=+cd.man||0;LIVE.sman=+cd.sman||0;LIVE.mts=cd.mts||0;LIVE.g=cd.mode=="manual"&&+cd.man>0?+cd.man:LIVE.ig>0?LIVE.ig*(1+d/100)+off:(+cd.man||0);LIVE.s=cd.mode=="manual"&&+cd.sman>0?+cd.sman:LIVE.is>0?LIVE.is*(1+sd/100)+so:(+cd.sman||0);sched()}
-function liveInfo(){return"सोना 24K: <b>"+(LIVE.g?inr(LIVE.g)+"/g":"—")+"</b> · चाँदी 999: <b>"+(LIVE.s?inr(LIVE.s)+"/g (₹"+Math.round(LIVE.s*1000).toLocaleString("en-IN")+"/किलो)":"—")+"</b>"+(LIVE.ts?" · अपडेट "+new Date(LIVE.ts).toLocaleTimeString("hi-IN"):"")+(LIVE.log.length?" · नहीं चले: "+LIVE.log.join(", "):"")}
+function liveInfo(){return"सोना 24K: <b>"+(LIVE.g?inr(LIVE.g)+"/g":"—")+"</b> · चाँदी 999: <b>"+(LIVE.s?inr(LIVE.s)+"/g (₹"+Math.round(LIVE.s*1000).toLocaleString("en-IN")+"/किलो)":"—")+"</b>"+(LIVE.open===false&&window.SKJ_MKT?" · "+SKJ_MKT.label(LIVE):"")+(LIVE.ts?" · अपडेट "+new Date(LIVE.ts).toLocaleTimeString("hi-IN"):"")+(LIVE.log.length?" · नहीं चले: "+LIVE.log.join(", "):"")}
 function rateStrip(){return'<div class="rstrip"><span>📈 आज का रेट</span><span>🟡 सोना 24K <b>'+(rates().g?inr(rates().g):"—")+'</b>/g</span><span>⚪ चाँदी 999 <b>'+(rates().s?inr(rates().s):"—")+'</b>/g</span></div>'}
 function qrCard(){if(!isAdmin())return"";var man=LIVE.mode=="manual",lv=LIVE.ig>0,cur=LIVE.g>0?Math.round(LIVE.g*10):0,scur=LIVE.s>0?Math.round(LIVE.s*1000):0;
  return'<div class="card" style="border-color:var(--gold2)"><h3>✍️ आज का भाव सेट करें '+(man?'<span class="b warn">📌 रुका हुआ भाव</span>':'<span class="b ok">📈 लाइव चल रहा</span>')+'</h3>'+

@@ -61,6 +61,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{padding:8px 6px
 <body>
 <div id="app"><div class="login"><div class="lc"><img src="skj-192.png" alt="SKJ"><h2>गोल्ड क्रेडिट पोर्टल</h2><p>⏳ खुल रहा है…</p></div></div></div>
 <div class="toast" id="toast"></div>
+<script src="mkt.js"></script>
 <script src="firebase-config.js"></script>
 <script>
 (function(){"use strict";
@@ -87,7 +88,7 @@ function payFor(d,rate){var k=calc(d),g=k.gPart,c=k.cPart,t=c*k.tdsP/100,a=c*k.a
 /* ---------- आज का सोने का भाव (वेबसाइट वाला तरीका) ---------- */
 function jget(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function liveRate(){var oz=31.1034768;if(RC.mode=="manual"&&N(RC.man)>0)return Promise.resolve(N(RC.man));return Promise.all([jget("https://api.gold-api.com/price/XAU").then(function(j){return+j.price}).catch(function(){return 0}),jget("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR").then(function(j){return+j.rates.INR}).catch(function(){return jget("https://open.er-api.com/v6/latest/USD").then(function(j){return+j.rates.INR}).catch(function(){return 0})})]).then(function(a){
- var ig=a[0]>0&&a[1]>0?a[0]*a[1]/oz:0;if(ig>0)return ig*(1+N(RC.duty)/100)+N(RC.off)/(RC.offu=="10"?10:1);return N(RC.man)})}
+ var ig=a[0]>0&&a[1]>0?a[0]*a[1]/oz:0;return window.SKJ_MKT?SKJ_MKT.hold({g:ig,s:0},RC.last).then(function(h){return h.ig||ig}):ig}).then(function(ig){if(ig>0)return ig*(1+N(RC.duty)/100)+N(RC.off)/(RC.offu=="10"?10:1);return N(RC.man)})}
 /* ---------- Firebase ---------- */
 function boot(){if(!CF.apiKey){$("app").innerHTML='<div class="login"><div class="lc"><h2>सेटिंग नहीं मिली</h2><p>firebase-config.js नहीं मिली।</p></div></div>';return}
  Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]).then(function(m){C.A=m[0];C.Au=m[1];C.Fs=m[2];C.app=m[0].initializeApp(CF);C.auth=m[1].getAuth(C.app);C.db=m[2].getFirestore(C.app);
