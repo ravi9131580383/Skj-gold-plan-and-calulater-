@@ -22,7 +22,13 @@ function closeGold(m,igNow){var s=new Date(m.close-45*MIN).toISOString(),e=new D
 /* v = अभी का भाव {g,s} (₹/ग्राम, अंतरराष्ट्रीय); sh = ERP से सेव आख़िरी भाव {ig,is,ts} */
 function hold(v,sh){var now=Date.now(),m=state(now);v=v||{};
  if(m.open){if(v.g>0||v.s>0){var o=ls("skj_msnap")||{};ls("skj_msnap",{ig:v.g>0?v.g:o.ig,is:v.s>0?v.s:o.is,ts:now})}return Promise.resolve({ig:v.g,is:v.s,ts:now,open:true})}
- var fz=ls("skj_mfz");if(fz&&fz.k==m.key&&fz.ig>0&&!(fz.src=="now"&&sh&&sh.ts>fz.ts-864e5&&sh.ts>=m.close-20*MIN&&sh.ts<=m.close+5*MIN))return Promise.resolve(out(fz));
+ var fz=ls("skj_mfz");if(fz&&fz.k==m.key&&fz.ig>0&&fz.src=="gh")return Promise.resolve(out(fz));
+ /* सबसे पहले: GitHub पर रोज़ रात बनी close.json — हर फ़ोन/ERP पर एक ही भाव */
+ return jg((window.SKJ_BASE||"")+"close.json?t="+Math.floor(now/6e4)).catch(function(){return null}).then(function(cj){
+  if(cj&&cj.k==m.key&&cj.ig>0){var g={k:m.key,ig:+cj.ig,is:+cj.is||0,ts:+cj.ts||m.close,src:"gh"};ls("skj_mfz",g);return out(g)}
+  return local()});
+ function local(){
+ if(fz&&fz.k==m.key&&fz.ig>0&&!(fz.src=="now"&&sh&&sh.ts>=m.close-20*MIN&&sh.ts<=m.close+5*MIN))return Promise.resolve(out(fz));
  var ok=function(x){return x&&x.ig>0&&x.ts>=m.from&&x.ts<=m.close+5*MIN},near=function(x){return ok(x)&&x.ts>=m.close-20*MIN};
  var cand=[sh,ls("skj_msnap")].filter(ok).sort(function(a,b){return b.ts-a.ts});
  var p=near(sh)?Promise.resolve(0):closeGold(m,v.g);
@@ -32,7 +38,7 @@ function hold(v,sh){var now=Date.now(),m=state(now);v=v||{};
   else if(cand[0])f={ig:cand[0].ig,is:cand[0].is||v.s,ts:cand[0].ts};
   else if(v.g>0)f={ig:v.g,is:v.s,ts:now,src:"now"};
   else return{ig:0,is:0,ts:0,open:false,next:m.next};
-  f.k=m.key;ls("skj_mfz",f);return out(f)})
+  f.k=m.key;ls("skj_mfz",f);return out(f)})}
  function out(f){return{ig:f.ig,is:f.is||v.s,ts:f.ts,open:false,next:m.next,close:m.close}}}
 function label(r,en){if(!r||r.open!==false)return"";var n=new Date(r.next),tm=new Date(r.next+IST),td=new Date(Date.now()+IST),tom=new Date(Date.now()+IST+DAY),
  day=tm.getUTCDate()==td.getUTCDate()?(en?"today":"आज"):tm.getUTCDate()==tom.getUTCDate()?(en?"tomorrow":"कल"):n.toLocaleDateString(en?"en-IN":"hi-IN",{weekday:"long",timeZone:"Asia/Kolkata"});
