@@ -176,7 +176,7 @@ function loadData(){var Fs=C.Fs,w=Fs.where;
 UNS.push(Fs.onSnapshot(ref("config","erp"),function(sn){S.cfg=Object.assign({},DEF,sn.exists()?sn.data():{});S.cfg.co=Object.assign({},DEF.co,(sn.exists()&&sn.data().co)||{});sched()},function(){S.cfg=S.cfg||DEF}));
 if(isHO()){onS(col("items"),function(a){S.items=a;ITEMSOK=1;shopSync()});onS(col("franchises"),function(a){S.frs=a});onS(col("transfers"),function(a){S.trs=a});onS(col("invoices"),function(a){S.invs=a});onS(col("payments"),function(a){S.pays=a});onS(col("applications"),function(a){S.apps=a});onS(col("kycdocs"),function(a){S.kyc=a});
 UNS.push(C.Fs.onSnapshot(col("shop"),function(sn){S.shop=sn.docs.map(function(d){return Object.assign({id:d.id},d.data())});SHOPOK=1;shopSync();sched()},function(){}));onS(col("requests"),function(a){S.reqs=a;trackSyncSoon()});onS(col("visitors"),function(a){S.vis=a});onS(col("advisors"),function(a){S.advs=a});
-if(isAdmin())onS(col("users"),function(a){S.users=a})}
+if(isAdmin()){onS(col("users"),function(a){S.users=a});["ledger","parties"].forEach(function(k){UNS.push(C.Fs.onSnapshot(col(k),function(sn){S[k]=sn.docs.map(function(d){return Object.assign({id:d.id},d.data())});S.lgErr="";sched()},function(e){S.lgErr=mapErr(e);sched()}))})}}
 else{var F=U.franchiseId;
 onS(Fs.query(col("items"),w("location","==",F)),function(a){S.i1=a;S.items=S.i1.concat(S.i2)});
 onS(Fs.query(col("items"),w("location","==","T:"+F)),function(a){S.i2=a;S.items=S.i1.concat(S.i2)});
@@ -187,9 +187,9 @@ if(isAdmin()){C.Fs.getDoc(ref("public","site")).then(function(sn){PSITE=sn.exist
 liveRefresh();clearInterval(LIVE_T);LIVE_T=setInterval(liveRefresh,600000);
 return new Promise(function(r){setTimeout(r,500)})}
 /* ---------- shell / router ---------- */
-var TABS_HO=[["dash","📊 डैशबोर्ड"],["req","📨 रिक्वेस्ट"],["vis","👥 विज़िटर · 📢 रेट"],["stock","💎 स्टॉक"],["huid","🔎 HUID ट्रैक"],["xfer","🚚 डिस्पैच / वापसी"],["sales","🧾 GST बिल"],["fran","🏪 फ्रेंचाइज़ी"],["pay","💰 खाता / भुगतान"],["comm","🎯 कमीशन"],["rep","📑 रिपोर्ट"],["set","⚙️ सेटिंग"]];
+var TABS_HO=[["dash","📊 डैशबोर्ड"],["req","📨 रिक्वेस्ट"],["vis","👥 विज़िटर · 📢 रेट"],["stock","💎 स्टॉक"],["huid","🔎 HUID ट्रैक"],["xfer","🚚 डिस्पैच / वापसी"],["sales","🧾 GST बिल"],["fran","🏪 फ्रेंचाइज़ी"],["pay","💰 खाता / भुगतान"],["ledger","📒 लेजर बुक"],["comm","🎯 कमीशन"],["rep","📑 रिपोर्ट"],["set","⚙️ सेटिंग"]];
 var TABS_FR=[["dash","📊 डैशबोर्ड"],["stock","💎 मेरा स्टॉक"],["huid","🔎 HUID ट्रैक"],["xfer","🚚 माल प्राप्ति / वापसी"],["sales","🧾 बिक्री बिल"],["pay","💰 मेरा खाता"],["comm","🎯 कमीशन"],["prof","🪪 प्रोफाइल / KYC"]];
-function tabs(){return(isHO()?TABS_HO:TABS_FR).filter(function(t){return!(t[0]=="set"&&!isAdmin())})}
+function tabs(){return(isHO()?TABS_HO:TABS_FR).filter(function(t){return!((t[0]=="set"||t[0]=="ledger")&&!isAdmin())})}
 function shell(){var who=U.name+" · "+({admin:"Admin",staff:"स्टाफ",franchise:"फ्रेंचाइज़ी"}[U.role])+(isFr()&&ME?" · "+ME.name:"");
 $("#app").innerHTML='<div class="top"><span class="lg"><img src="icon-192.png" alt="" style="width:30px;height:30px;border-radius:50%;vertical-align:middle;margin-right:6px">SKJ ERP</span><span class="sp"></span><span class="who">'+esc(who)+'</span><button class="btn s sm" data-a="home" type="button">🌐 वेबसाइट</button>'+(isHO()?'<a class="btn s sm" href="credit.html" target="_blank" title="गोल्ड क्रेडिट पोर्टल">🟡 गोल्ड क्रेडिट</a>':'')+'<button class="btn s sm" data-a="logout" type="button">🚪</button></div><nav id="nav"></nav><div class="wrap" id="view"></div>';render()}
 function render(){if(!U)return;var n=$("#nav");if(!n)return;
@@ -547,6 +547,162 @@ function trackSync(){if(!isHO()||!C||!S.reqs)return;var by={};S.reqs.forEach(fun
 var H={};try{H=JSON.parse(localStorage.getItem("skj_trk")||"{}")}catch(e){}var ch=0;
 Object.keys(by).forEach(function(m){var a=by[m].sort(function(x,y){return y.t-x.t}).slice(0,10),h=JSON.stringify(a);if(H[m]===h)return;
 C.Fs.setDoc(ref("track",m),{items:a,ts:Date.now()}).then(function(){H[m]=h;try{localStorage.setItem("skj_trk",JSON.stringify(H))}catch(e){}}).catch(function(e){console.warn("track",e)});ch++});return ch}
+/* ======================= 📒 लेजर बुक (सिर्फ़ एडमिन) ======================= */
+var LT={pur:["🛒","खरीद बिल"],sale:["🧾","बिक्री"],payout:["💸","भुगतान दिया"],payin:["💰","भुगतान मिला"],exp:["🧯","खर्च"],inc:["➕","अन्य आय"]};
+var LM={cash:"💵 नकद",upi:"📱 UPI",bank:"🏦 बैंक/चेक"};
+var LPT={supplier:"सप्लायर / होलसेलर",customer:"ग्राहक",karigar:"कारीगर",other:"अन्य"};
+var LEXP=["दुकान किराया","बिजली","वेतन","चाय-नाश्ता","यात्रा / भाड़ा","विज्ञापन","मरम्मत","GST / टैक्स","बैंक चार्ज","हॉलमार्क चार्ज","अन्य"];
+var LPUR=[["","—"],["99.9","24K (99.9)"],["91.6","22K (91.6)"],["83.3","20K (83.3)"],["75","18K (75)"],["58.5","14K (58.5)"],["99.9s","चाँदी 999"],["92.5s","चाँदी 925"]];
+var LV={sub:"sum",per:"m",q:"",ty:"",from:"",to:""},LPH=null;
+function lgCfg(){return(S.ledger||[]).find(function(e){return e.id=="_cfg"})||{}}
+function lgE(){return(S.ledger||[]).filter(function(e){return e.id!="_cfg"})}
+function lgParty(id){return(S.parties||[]).find(function(p){return p.id==id})}
+function lgPN(id){var p=lgParty(id);return p?p.name:""}
+/* पार्टी पर असर (+ = उनसे लेना, − = उन्हें देना) */
+function lgPB(e){var a=N(e.amt),p=N(e.paid);switch(e.type){case"pur":return-(a-p);case"sale":return a-p;case"payout":return a;case"payin":return-a}return 0}
+/* नकद/बैंक पर असर */
+function lgCF(e){var a=N(e.amt);switch(e.type){case"pur":return-N(e.paid);case"sale":return N(e.paid);case"payout":case"exp":return-a;case"payin":case"inc":return a}return 0}
+function lgD(x){return x.getFullYear()+"-"+("0"+(x.getMonth()+1)).slice(-2)+"-"+("0"+x.getDate()).slice(-2)}
+function lgRange(){var d=new Date(),y=d.getFullYear(),m=d.getMonth();switch(LV.per){case"d":return[today(),today()];case"m":return[lgD(new Date(y,m,1)),lgD(new Date(y,m+1,0))];case"pm":return[lgD(new Date(y,m-1,1)),lgD(new Date(y,m,0))];
+case"fy":var f=m>=3?y:y-1;return[f+"-04-01",(f+1)+"-03-31"];case"c":return[LV.from||"0000-00-00",LV.to||"9999-12-31"]}return["0000-00-00","9999-12-31"]}
+function lgIn(d,r){return d>=r[0]&&d<=r[1]}
+function lgFine(e){var p=String(e.pur||"");return Math.round(N(e.wt)*N(p.replace("s",""))/100*1000)/1000}
+function lgSum(r){var o={sale:0,pur:0,payout:0,payin:0,exp:0,inc:0,erp:0,gb:0,gs:0,sb:0,ss:0,ex:{}};
+lgE().forEach(function(e){if(!lgIn(e.date,r))return;o[e.type]+=N(e.amt);if(e.type=="exp"){var c=e.cat||"अन्य";o.ex[c]=(o.ex[c]||0)+N(e.amt)}
+ var sv=/s$/.test(e.pur||"");if(e.type=="pur")o[sv?"sb":"gb"]+=N(e.wt);if(e.type=="sale")o[sv?"ss":"gs"]+=N(e.wt)});
+if(lgCfg().erp!==false)(S.invs||[]).forEach(function(i){if(i.date&&lgIn(i.date,r)&&!i.cancelled&&i.status!="cancelled")o.erp+=N(i.total)-N(i.retAmt)});
+o.sales=o.sale+o.erp;o.profit=o.sales+o.inc-o.pur-o.exp;return o}
+function lgBal(upto){var c=lgCfg(),pb={},cash=N(c.cash),bank=N(c.bank);(S.parties||[]).forEach(function(p){pb[p.id]=N(p.ob)});
+lgE().forEach(function(e){if(upto&&e.date>=upto)return;if(e.pid)pb[e.pid]=(pb[e.pid]||0)+lgPB(e);var f=lgCF(e);if(f){if((e.mode||"cash")=="cash")cash+=f;else bank+=f}});
+var rec=0,pay=0;Object.keys(pb).forEach(function(k){if(pb[k]>0.004)rec+=pb[k];else if(pb[k]<-0.004)pay-=pb[k]});return{pb:pb,cash:cash,bank:bank,rec:rec,pay:pay}}
+function lgBalTxt(v){return Math.abs(v)<0.005?'<span class="note">बराबर</span>':(v>0?'<b style="color:#1a7f37">'+inr(v)+' लेना</b>':'<b style="color:#c62828">'+inr(-v)+' देना</b>')}
+function lgPerBar(){var P=[["d","आज"],["m","यह महीना"],["pm","पिछला महीना"],["fy","यह वित्त वर्ष"],["all","सब"],["c","तारीख चुनें"]];
+return'<div class="row" style="gap:6px;flex-wrap:wrap">'+P.map(function(p){return'<button class="btn '+(LV.per==p[0]?"":"s ")+'sm" data-a="lgper" data-p="'+p[0]+'" type="button">'+p[1]+'</button>'}).join("")+'</div>'+
+(LV.per=="c"?'<div class="row" style="gap:6px;margin-top:6px"><div><label>से</label><input type="date" data-lgd="from" value="'+(LV.from||"")+'"></div><div><label>तक</label><input type="date" data-lgd="to" value="'+(LV.to||"")+'"></div></div>':"")}
+function lgAddBar(){return'<div class="row" style="gap:6px;flex-wrap:wrap">'+Object.keys(LT).map(function(k){return'<button class="btn '+(k=="pur"?"":"s ")+'sm" data-a="lgnew" data-t="'+k+'" type="button">'+LT[k][0]+" "+LT[k][1]+'</button>'}).join("")+'</div>'}
+function lgBox(t,v,c){return'<div class="card" style="margin:0;padding:12px"><div class="note" style="margin:0">'+t+'</div><div style="font-size:20px;font-weight:800;'+(c?"color:"+c:"")+'">'+v+'</div></div>'}
+VIEWS.ledger=function(){if(!isAdmin())return'<div class="card">लेजर सिर्फ़ एडमिन देख सकता है।</div>';
+if(S.lgErr)return'<div class="card"><h2>📒 लेजर बुक</h2><p style="color:var(--bad)">लेजर खुल नहीं पा रहा — Firebase में नए नियम (firestore.rules) publish करें।</p><p class="note">'+esc(S.lgErr)+'</p></div>';
+if(!S.ledger||!S.parties)return'<div class="card"><h2>📒 लेजर बुक</h2><p class="note">⏳ लोड हो रहा है…</p></div>';
+var SB=[["sum","📊 सारांश"],["par","👥 पार्टी खाते"],["day","📅 रोज़नामचा"],["cash","💵 कैश बुक"]];
+var h='<div class="card"><h2>📒 लेजर बुक</h2><div class="row" style="gap:6px;flex-wrap:wrap">'+SB.map(function(s){return'<button class="btn '+(LV.sub==s[0]?"":"s ")+'sm" data-a="lgsub" data-s="'+s[0]+'" type="button">'+s[1]+'</button>'}).join("")+'</div></div>';
+return h+(LV.sub=="par"?lgParties():LV.sub=="day"?lgDay():LV.sub=="cash"?lgCash():lgSumV())};
+function lgSumV(){var r=lgRange(),o=lgSum(r),b=lgBal(),c=lgCfg();
+var top=Object.keys(b.pb).map(function(k){return{id:k,v:b.pb[k]}}).filter(function(x){return Math.abs(x.v)>0.004}).sort(function(a,c){return Math.abs(c.v)-Math.abs(a.v)}).slice(0,6);
+var ex=Object.keys(o.ex).sort(function(a,c){return o.ex[c]-o.ex[a]});
+return'<div class="card"><h3>➕ नई एंट्री</h3>'+lgAddBar()+'<p class="note" style="margin-top:6px">🛒 खरीद बिल में हाथ से लिखे/छपे बिल की फ़ोटो खींचें — अपने-आप साफ़ होकर सेव होगी।</p></div>'+
+'<div class="card"><h3>📊 हिसाब</h3>'+lgPerBar()+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px">'+
+lgBox("🧾 कुल बिक्री",inr(o.sales))+lgBox("🛒 कुल खरीद",inr(o.pur))+lgBox("🧯 खर्च",inr(o.exp))+lgBox("➕ अन्य आय",inr(o.inc))+lgBox(o.profit>=0?"📈 मुनाफ़ा (अनुमानित)":"📉 घाटा (अनुमानित)",inr(Math.abs(o.profit)),o.profit>=0?"#1a7f37":"#c62828")+
+lgBox("🟡 सोना खरीदा / बेचा",g3(o.gb)+" g / "+g3(o.gs)+" g")+(o.sb||o.ss?lgBox("⚪ चाँदी खरीदी / बेची",g3(o.sb)+" g / "+g3(o.ss)+" g"):"")+'</div>'+
+'<p class="note" style="margin-top:6px">बिक्री में '+(c.erp!==false?"ERP के GST बिल ("+inr(o.erp)+") + लेजर की बिक्री ("+inr(o.sale)+")":"सिर्फ़ लेजर की बिक्री")+'। मुनाफ़ा = बिक्री + अन्य आय − खरीद − खर्च (मोटा हिसाब; स्टॉक का बचा माल नहीं घटाया)।</p></div>'+
+'<div class="card"><h3>💼 अभी की स्थिति</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">'+lgBox("💵 नकद हाथ में",inr(b.cash))+lgBox("🏦 बैंक / UPI",inr(b.bank))+lgBox("📥 कुल लेना (बाज़ार में)",inr(b.rec),"#1a7f37")+lgBox("📤 कुल देना",inr(b.pay),"#c62828")+'</div>'+
+(top.length?'<h3 style="margin-top:12px">सबसे बड़े बकाया</h3>'+top.map(function(x){return'<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(160,130,60,.3);cursor:pointer" data-a="lgpst" data-id="'+x.id+'"><span>'+esc(lgPN(x.id)||"?")+'</span>'+lgBalTxt(x.v)+'</div>'}).join(""):"")+'</div>'+
+(ex.length?'<div class="card"><h3>🧯 खर्च किस में</h3>'+ex.map(function(k){return'<div class="row" style="justify-content:space-between"><span>'+esc(k)+'</span><b>'+inr(o.ex[k])+'</b></div>'}).join("")+'</div>':"")+
+'<div class="card"><h3>⚙️ लेजर सेटिंग</h3><div class="g2"><div><label>शुरुआती नकद (₹)</label><input id="lg_c0" type="number" inputmode="decimal" value="'+esc(c.cash||"")+'"></div><div><label>शुरुआती बैंक बैलेंस (₹)</label><input id="lg_b0" type="number" inputmode="decimal" value="'+esc(c.bank||"")+'"></div></div>'+
+'<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="lg_erp"'+(c.erp!==false?" checked":"")+' style="width:auto"> ERP के GST बिल भी बिक्री में जोड़ें</label><div class="row" style="gap:6px;margin-top:8px"><button class="btn s sm" data-a="lgcfg" type="button">💾 सेटिंग सेव</button><button class="btn s sm" data-a="lgcsv" type="button">⬇ एंट्री Excel/CSV</button></div></div>'}
+function lgParties(){var b=lgBal(),q=(LV.q||"").toLowerCase(),L=(S.parties||[]).filter(function(p){return!q||(p.name+" "+(p.mobile||"")+" "+(p.city||"")).toLowerCase().indexOf(q)>=0}).sort(function(a,c){return Math.abs(b.pb[c.id]||0)-Math.abs(b.pb[a.id]||0)});
+return'<div class="card"><div class="row" style="gap:6px"><div><input data-lgq placeholder="🔍 पार्टी खोजें" value="'+esc(LV.q||"")+'"></div><div style="flex:0 0 auto"><button class="btn sm" data-a="lgpnew" type="button">➕ नई पार्टी</button></div></div>'+
+'<p class="note">कुल लेना '+inr(b.rec)+' · कुल देना '+inr(b.pay)+'</p>'+(L.length?L.map(function(p){return'<div class="row" style="justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(160,130,60,.25);cursor:pointer" data-a="lgpst" data-id="'+p.id+'"><div><b>'+esc(p.name)+'</b><div class="note" style="margin:0">'+(LPT[p.type]||"")+(p.mobile?" · "+esc(p.mobile):"")+(p.city?" · "+esc(p.city):"")+'</div></div><div style="text-align:right">'+lgBalTxt(b.pb[p.id]||0)+'<div class="note" style="margin:0">खाता ›</div></div></div>'}).join(""):'<p class="note">अभी कोई पार्टी नहीं — "➕ नई पार्टी" दबाएँ, या एंट्री बनाते समय नाम लिखें।</p>')+'</div>'}
+function lgRow(e){var t=LT[e.type]||["",""],pn=lgPN(e.pid);return'<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(160,130,60,.25);cursor:pointer" data-a="lgview" data-id="'+e.id+'"><span style="font-size:22px">'+t[0]+'</span><div style="flex:1;min-width:0"><b>'+t[1]+'</b>'+(pn?" · "+esc(pn):"")+(e.cat?" · "+esc(e.cat):"")+'<div class="note" style="margin:0">'+esc(e.date)+(e.billNo?" · बिल "+esc(e.billNo):"")+(N(e.wt)?" · "+g3(e.wt)+"g":"")+((e.type=="pur"||e.type=="sale")?" · "+(N(e.paid)?(e.type=="pur"?"दिया ":"मिला ")+inr(e.paid):"उधार"):" · "+(LM[e.mode]||""))+(e.ph?" · 📷":"")+'</div></div><b>'+inr(e.amt)+'</b></div>'}
+function lgDay(){var r=lgRange(),q=(LV.q||"").toLowerCase(),L=lgE().filter(function(e){return lgIn(e.date,r)&&(!LV.ty||e.type==LV.ty)&&(!q||(lgPN(e.pid)+" "+(e.billNo||"")+" "+(e.note||"")+" "+(e.cat||"")).toLowerCase().indexOf(q)>=0)}).sort(function(a,c){return(c.date+c.ts)<(a.date+a.ts)?-1:1});
+var tot=0;L.forEach(function(e){tot+=N(e.amt)});var by={};L.forEach(function(e){(by[e.date]=by[e.date]||[]).push(e)});
+return'<div class="card">'+lgAddBar()+'</div><div class="card">'+lgPerBar()+'<div class="row" style="gap:6px;margin-top:8px"><div><select data-lgty><option value="">सभी प्रकार</option>'+Object.keys(LT).map(function(k){return'<option value="'+k+'"'+(LV.ty==k?" selected":"")+'>'+LT[k][1]+'</option>'}).join("")+'</select></div><div><input data-lgq placeholder="🔍 पार्टी / बिल नं. / टिप्पणी" value="'+esc(LV.q||"")+'"></div></div>'+
+'<p class="note">'+L.length+' एंट्री · कुल '+inr(tot)+'</p>'+(L.length?Object.keys(by).map(function(d){return'<h3 style="margin:12px 0 0;font-size:15px">📅 '+esc(d)+'</h3>'+by[d].map(lgRow).join("")}).join(""):'<p class="note">इस समय में कोई एंट्री नहीं।</p>')+'</div>'}
+function lgCash(){var r=lgRange(),b0=lgBal(r[0]),c=b0.cash,bk=b0.bank,L=lgE().filter(function(e){return lgIn(e.date,r)&&lgCF(e)}).sort(function(a,x){return(a.date+a.ts)<(x.date+x.ts)?-1:1});
+var rows=L.map(function(e){var f=lgCF(e),ca=(e.mode||"cash")=="cash";if(ca)c+=f;else bk+=f;var t=LT[e.type];
+ return'<tr data-a="lgview" data-id="'+e.id+'" style="cursor:pointer"><td>'+esc(e.date.slice(5))+'</td><td>'+t[0]+" "+t[1]+(lgPN(e.pid)?"<br><small>"+esc(lgPN(e.pid))+"</small>":"")+(e.cat?"<br><small>"+esc(e.cat)+"</small>":"")+'</td><td>'+(LM[e.mode||"cash"]||"")+'</td><td class="r" style="color:#1a7f37">'+(f>0?inr(f):"")+'</td><td class="r" style="color:#c62828">'+(f<0?inr(-f):"")+'</td><td class="r">'+inr(ca?c:bk)+'</td></tr>'}).join("");
+return'<div class="card">'+lgPerBar()+'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px">'+lgBox("शुरू में नकद",inr(b0.cash))+lgBox("शुरू में बैंक",inr(b0.bank))+lgBox("अब नकद",inr(c))+lgBox("अब बैंक/UPI",inr(bk))+'</div>'+
+(L.length?'<div class="tw" style="margin-top:10px"><table><thead><tr><th>तारीख</th><th>विवरण</th><th>माध्यम</th><th class="r">आया</th><th class="r">गया</th><th class="r">बैलेंस</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">बैलेंस कॉलम: नकद वाली एंट्री में नकद का, बाकी में बैंक का।</p>':'<p class="note">इस समय में कोई नकद/बैंक लेन-देन नहीं।</p>')+'</div>'}
+/* ---------- पार्टी ---------- */
+function lgPForm(p){p=p||{};return'<div class="g2"><div><label>नाम *</label><input id="lp_n" value="'+esc(p.name||"")+'"></div><div><label>प्रकार</label><select id="lp_t">'+Object.keys(LPT).map(function(k){return'<option value="'+k+'"'+(p.type==k?" selected":"")+'>'+LPT[k]+'</option>'}).join("")+'</select></div>'+
+'<div><label>मोबाइल</label><input id="lp_m" inputmode="tel" value="'+esc(p.mobile||"")+'"></div><div><label>शहर / पता</label><input id="lp_c" value="'+esc(p.city||"")+'"></div><div><label>GSTIN</label><input id="lp_g" maxlength="15" value="'+esc(p.gstin||"")+'"></div>'+
+'<div><label>पुराना बकाया (₹)</label><div class="row" style="gap:4px"><input id="lp_ob" type="number" inputmode="decimal" value="'+esc(Math.abs(N(p.ob))||"")+'"><select id="lp_obd" style="max-width:110px"><option value="1"'+(N(p.ob)>=0?" selected":"")+'>लेना है</option><option value="-1"'+(N(p.ob)<0?" selected":"")+'>देना है</option></select></div></div></div><div id="lp_err" class="note" style="color:var(--bad);min-height:18px"></div>'}
+function lgPRead(){return{name:$("#lp_n").value.trim(),type:$("#lp_t").value,mobile:$("#lp_m").value.trim(),city:$("#lp_c").value.trim(),gstin:$("#lp_g").value.trim().toUpperCase(),ob:R2(N($("#lp_ob").value)*N($("#lp_obd").value))}}
+A.lgpnew=function(){modal("👥 नई पार्टी",lgPForm()+'<button class="btn" data-a="lgpsave" type="button">💾 सेव</button> <button class="btn s" data-a="mclose" type="button">रद्द</button>')};
+A.lgpedit=function(t){var p=lgParty(t.getAttribute("data-id"));if(!p)return;modal("✏️ पार्टी बदलें",lgPForm(p)+'<button class="btn" data-a="lgpsave" data-id="'+p.id+'" type="button">💾 सेव</button> <button class="btn s" data-a="lgpst" data-id="'+p.id+'" type="button">← खाता</button>')};
+A.lgpsave=function(t){var d=lgPRead(),id=t.getAttribute("data-id")||("P"+rnd(10));if(!d.name){$("#lp_err").textContent="नाम भरें।";return}
+if(!t.getAttribute("data-id")&&(S.parties||[]).some(function(p){return p.name.toLowerCase()==d.name.toLowerCase()})){$("#lp_err").textContent="इस नाम की पार्टी पहले से है।";return}
+d.ts=Date.now();d.by=U.id;C.Fs.setDoc(ref("parties",id),d,{merge:true}).then(function(){toast("पार्टी सेव ✅");A.lgpst({getAttribute:function(){return id}},null,d)}).catch(function(x){$("#lp_err").textContent=mapErr(x)})};
+A.lgpst=function(t,ev,fresh){var id=t.getAttribute("data-id"),p=lgParty(id)||(fresh?Object.assign({id:id},fresh):null);if(!p)return;var run=N(p.ob),L=lgE().filter(function(e){return e.pid==id}).sort(function(a,c){return(a.date+a.ts)<(c.date+c.ts)?-1:1});
+var rows='<tr><td></td><td>पुराना बकाया</td><td></td><td></td><td class="r">'+lgBalTxt(run)+'</td></tr>'+L.map(function(e){var f=lgPB(e);run+=f;var t2=LT[e.type];
+ return'<tr data-a="lgview" data-id="'+e.id+'" style="cursor:pointer"><td>'+esc(e.date)+'</td><td>'+t2[0]+" "+t2[1]+(e.billNo?"<br><small>बिल "+esc(e.billNo)+"</small>":"")+((e.type=="pur"||e.type=="sale")?"<br><small>बिल "+inr(e.amt)+(N(e.paid)?" · तुरंत "+inr(e.paid):"")+"</small>":"")+(e.ph?" 📷":"")+'</td><td class="r">'+(f>0?inr(f):"")+'</td><td class="r">'+(f<0?inr(-f):"")+'</td><td class="r">'+lgBalTxt(run)+'</td></tr>'}).join("");
+var msg="नमस्ते "+p.name+" जी 🙏\nSK Jewellers में आपका खाता: "+(run>0?inr(run)+" बकाया है। कृपया जल्द भुगतान करें।":run<0?"हमें आपको "+inr(-run)+" देने हैं।":"बराबर है।")+"\nधन्यवाद — SK Jewellers",mob=String(p.mobile||"").replace(/\D/g,"").slice(-10);
+modal("👤 "+esc(p.name)+" — खाता",'<p class="note">'+(LPT[p.type]||"")+(p.mobile?" · 📱 "+esc(p.mobile):"")+(p.city?" · "+esc(p.city):"")+(p.gstin?" · GSTIN "+esc(p.gstin):"")+'</p><div style="font-size:22px;margin:6px 0">अभी: '+lgBalTxt(run)+'</div>'+
+'<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"><button class="btn sm" data-a="lgnew" data-t="'+(p.type=="customer"?"payin":"payout")+'" data-pid="'+id+'" type="button">'+(p.type=="customer"?"💰 भुगतान मिला":"💸 भुगतान दिया")+'</button><button class="btn s sm" data-a="lgnew" data-t="pur" data-pid="'+id+'" type="button">🛒 खरीद बिल</button><button class="btn s sm" data-a="lgnew" data-t="sale" data-pid="'+id+'" type="button">🧾 बिक्री</button>'+
+(mob.length==10?'<a class="btn s sm" target="_blank" rel="noopener" href="https://wa.me/91'+mob+'?text='+encodeURIComponent(msg)+'">💬 WhatsApp पर हिसाब</a>':"")+'<button class="btn s sm" data-a="lgpcsv" data-id="'+id+'" type="button">⬇ खाता CSV</button><button class="btn s sm" data-a="lgpedit" data-id="'+id+'" type="button">✏️ पार्टी बदलें</button></div>'+
+'<div class="tw"><table><thead><tr><th>तारीख</th><th>विवरण</th><th class="r">लेना बढ़ा</th><th class="r">देना बढ़ा</th><th class="r">बैलेंस</th></tr></thead><tbody>'+rows+'</tbody></table></div>',true)};
+A.lgpcsv=function(t){var id=t.getAttribute("data-id"),p=lgParty(id);if(!p)return;var run=N(p.ob),L=lgE().filter(function(e){return e.pid==id}).sort(function(a,c){return(a.date+a.ts)<(c.date+c.ts)?-1:1});
+var q=function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'},rows=[["तारीख","प्रकार","बिल नं.","बिल रकम","तुरंत भुगतान","लेना बढ़ा","देना बढ़ा","बैलेंस (+लेना/−देना)","टिप्पणी"],["","पुराना बकाया","","","","","",run,""]];
+L.forEach(function(e){var f=lgPB(e);run+=f;rows.push([e.date,LT[e.type][1],e.billNo||"",e.amt,e.paid||"",f>0?f:"",f<0?-f:"",R2(run),e.note||""])});
+dl(new Blob(["﻿"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),"Khata_"+p.name.replace(/\s+/g,"_")+".csv")};
+/* ---------- एंट्री फ़ॉर्म ---------- */
+function lgForm(type,e){e=e||{};var big=type=="pur"||type=="sale",pp=(S.parties||[]).slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+return'<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">'+Object.keys(LT).map(function(k){return'<button class="btn '+(k==type?"":"s ")+'sm" data-a="lgtype" data-t="'+k+'" type="button">'+LT[k][0]+" "+LT[k][1]+'</button>'}).join("")+'</div>'+
+'<div class="g2"><div><label>तारीख</label><input id="le_d" type="date" value="'+(e.date||today())+'"></div>'+
+(type=="exp"?'<div><label>खर्च किस में</label><select id="le_cat">'+LEXP.map(function(c){return"<option"+(e.cat==c?" selected":"")+">"+c+"</option>"}).join("")+'</select></div>':"")+
+'<div><label>पार्टी'+(type=="exp"||type=="inc"?" (वैकल्पिक)":" *")+'</label><select id="le_p"><option value="">— चुनें —</option><option value="__new">➕ नई पार्टी…</option>'+pp.map(function(p){return'<option value="'+p.id+'"'+(e.pid==p.id?" selected":"")+'>'+esc(p.name)+'</option>'}).join("")+'</select><input id="le_pn" placeholder="नई पार्टी का नाम" style="display:none;margin-top:4px"></div>'+
+(big||type=="payout"||type=="payin"?'<div><label>बिल / रसीद नं.</label><input id="le_bn" value="'+esc(e.billNo||"")+'"></div>':"")+
+'<div><label>'+(big?"बिल की कुल रकम ₹ *":"रकम ₹ *")+'</label><input id="le_a" type="number" inputmode="decimal" step="0.01" value="'+esc(e.amt||"")+'"></div>'+
+(big?'<div><label>'+(type=="pur"?"अभी दिया ₹ (बाकी उधार)":"अभी मिला ₹ (बाकी उधार)")+'</label><div class="row" style="gap:4px"><input id="le_pd" type="number" inputmode="decimal" step="0.01" value="'+esc(e.paid||"")+'" placeholder="0 = पूरा उधार"><button class="btn s sm" data-a="lgfull" type="button" style="flex:0 0 auto">पूरा</button></div></div>':"")+
+'<div><label>माध्यम</label><select id="le_m">'+Object.keys(LM).map(function(k){return'<option value="'+k+'"'+(e.mode==k?" selected":"")+'>'+LM[k]+'</option>'}).join("")+'</select></div>'+
+(big?'<div><label>वज़न (g)</label><input id="le_w" type="number" inputmode="decimal" step="0.001" value="'+esc(e.wt||"")+'"></div><div><label>शुद्धता</label><select id="le_pu">'+LPUR.map(function(p){return'<option value="'+p[0]+'"'+((e.pur||"")==p[0]?" selected":"")+'>'+p[1]+'</option>'}).join("")+'</select><div class="note" id="le_fine"></div></div>':"")+
+'</div><label>टिप्पणी</label><input id="le_n" value="'+esc(e.note||"")+'">'+
+'<div class="idet" style="margin-top:10px"><b>📷 बिल / रसीद की फ़ोटो</b><p class="note" style="margin:2px 0 6px">फ़ोटो खींचें — अपने-आप साफ़ (स्कैन जैसी) हो जाएगी।</p><input id="le_ph" type="file" accept="image/*" capture="environment"><div id="le_prev"></div></div>'+
+'<div id="le_err" class="note" style="color:var(--bad);min-height:18px"></div><div class="ibar"><div><button class="btn s" data-a="mclose" type="button">रद्द</button>'+(e.id?' <button class="btn d sm" data-a="lgdel" data-id="'+e.id+'" type="button">🗑️ हटाएँ</button>':"")+'</div><button class="btn" data-a="lgsave" data-t="'+type+'"'+(e.id?' data-id="'+e.id+'"':"")+' type="button">💾 सेव करें</button></div>'}
+function lgFormOpen(type,e,keepPh){var t=e&&e.id?"✏️ एंट्री बदलें":"➕ "+LT[type][1];if(!keepPh)LPH=null;modal(t,lgForm(type,e||{}),true);lgBind();if(LPH)lgPrev();
+else if(e&&e.id&&e.ph)C.Fs.getDoc(ref("ledgerph",e.id)).then(function(sn){if(sn.exists()&&$("#le_prev")&&!LPH){LPH={old:sn.data().img,show:"old"};lgPrev()}}).catch(function(){})}
+function lgBind(){var p=$("#le_p");p.onchange=function(){$("#le_pn").style.display=p.value=="__new"?"":"none";if(p.value=="__new")$("#le_pn").focus()};
+var fu=function(){var w=$("#le_w"),pu=$("#le_pu");if(!w||!pu)return;var f=lgFine({wt:w.value,pur:pu.value});$("#le_fine").textContent=f?"फ़ाइन: "+g3(f)+" g":""};if($("#le_w")){$("#le_w").oninput=fu;$("#le_pu").onchange=fu;fu()}
+$("#le_ph").onchange=function(){var f=this.files[0];if(!f)return;$("#le_prev").innerHTML='<p class="note">⏳ फ़ोटो साफ़ हो रही है…</p>';
+ fileCanvas(f,1700).then(function(c){LPH={src:c,show:"clean"};setTimeout(function(){LPH.clean=lgScan(c);lgPrev()},30)}).catch(function(){$("#le_prev").innerHTML='<p class="note" style="color:var(--bad)">फ़ोटो नहीं खुली</p>'})}}
+function lgPrev(){var b=$("#le_prev");if(!b||!LPH)return;var u=LPH.show=="old"?LPH.old:(LPH.show=="clean"?LPH.clean:LPH.src).toDataURL("image/jpeg",.7);
+b.innerHTML='<img src="'+u+'" style="width:100%;max-height:60vh;object-fit:contain;border-radius:8px;margin-top:8px;background:#fff;border:1px solid #ddd">'+(LPH.src?'<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn s sm" data-a="lgphv" type="button">'+(LPH.show=="clean"?"👁️ मूल फ़ोटो देखें":"✨ साफ़ वाली देखें")+'</button><button class="btn s sm" data-a="lgrot" type="button">🔄 घुमाएँ</button><button class="btn s sm" data-a="lgocr" type="button">🔍 रकम पढ़ें (बीटा)</button></div><p class="note">जो दिख रही है वही सेव होगी।</p><div id="le_ocr"></div>':'<p class="note">सेव फ़ोटो · नई खींचने पर बदल जाएगी</p>')}
+/* फ़ोटो साफ़ करना: परछाईं हटाकर कागज़ सफ़ेद, लिखावट गहरी (स्कैनर जैसा) */
+function lgScan(src){var w=src.width,h=src.height,d=src.getContext("2d").getImageData(0,0,w,h).data,n=w*h,g=new Float32Array(n),i,x,y,dx,dy,xx,yy;
+for(i=0;i<n;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+var B=8,bw=Math.ceil(w/B),bh=Math.ceil(h/B),m=new Float32Array(bw*bh),cn=new Float32Array(bw*bh);
+for(y=0;y<h;y++){var by=(y/B|0)*bw;for(x=0;x<w;x++){var k=by+(x/B|0);m[k]+=g[y*w+x];cn[k]++}}for(i=0;i<m.length;i++)m[i]/=cn[i];
+var R=3,mx=new Float32Array(m.length);for(y=0;y<bh;y++)for(x=0;x<bw;x++){var v=0;for(dy=-R;dy<=R;dy++){yy=y+dy;if(yy<0||yy>=bh)continue;for(dx=-R;dx<=R;dx++){xx=x+dx;if(xx<0||xx>=bw)continue;if(m[yy*bw+xx]>v)v=m[yy*bw+xx]}}mx[y*bw+x]=v}
+var bl=new Float32Array(m.length);R=2;for(y=0;y<bh;y++)for(x=0;x<bw;x++){var s=0,c=0;for(dy=-R;dy<=R;dy++){yy=y+dy;if(yy<0||yy>=bh)continue;for(dx=-R;dx<=R;dx++){xx=x+dx;if(xx<0||xx>=bw)continue;s+=mx[yy*bw+xx];c++}}bl[y*bw+x]=s/c}
+var out=document.createElement("canvas");out.width=w;out.height=h;var o=out.getContext("2d"),od=o.createImageData(w,h),p=od.data;
+for(y=0;y<h;y++){var fy=Math.min(bh-1,Math.max(0,y/B-.5)),y0=fy|0,y1=Math.min(bh-1,y0+1),ty=fy-y0;
+ for(x=0;x<w;x++){var fx=Math.min(bw-1,Math.max(0,x/B-.5)),x0=fx|0,x1=Math.min(bw-1,x0+1),tx=fx-x0,bg=(bl[y0*bw+x0]*(1-tx)+bl[y0*bw+x1]*tx)*(1-ty)+(bl[y1*bw+x0]*(1-tx)+bl[y1*bw+x1]*tx)*ty,r=g[y*w+x]/Math.max(25,bg),vv=r>=.9?255:255*Math.pow(Math.max(0,(r-.3)/.6),1.7);
+ i=(y*w+x)*4;p[i]=p[i+1]=p[i+2]=vv;p[i+3]=255}}
+o.putImageData(od,0,0);return out}
+A.lgphv=function(){if(!LPH||!LPH.src)return;LPH.show=LPH.show=="clean"?"src":"clean";lgPrev()};
+A.lgrot=function(){if(!LPH||!LPH.src)return;var s=LPH.src,c=document.createElement("canvas");c.width=s.height;c.height=s.width;var x=c.getContext("2d");x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(s,0,0);LPH.src=c;$("#le_prev").innerHTML='<p class="note">⏳…</p>';setTimeout(function(){LPH.clean=lgScan(c);lgPrev()},30)};
+A.lgocr=function(t){if(!LPH||!LPH.src)return;var c=LPH.show=="clean"?LPH.clean:LPH.src;t.disabled=true;t.textContent="⏳ पढ़ रहा है… (पहली बार ~30 सेकंड)";
+(window.Tesseract?Promise.resolve():loadJs("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js")).then(function(){return Tesseract.recognize(c,"eng")}).then(function(r){var txt=(r&&r.data&&r.data.text)||"",nums=[],best=0,mm;
+ txt.replace(/\d{1,3}(?:,\d{2,3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g,function(s){var v=+s.replace(/,/g,"");if(v>=10&&v<1e8&&nums.indexOf(v)<0)nums.push(v)});
+ var re=/(grand\s*total|net\s*amount|net\s*total|total|amount|payable)[^\d\n]{0,25}(\d[\d,]*(?:\.\d{1,2})?)/ig;while((mm=re.exec(txt)))best=+mm[2].replace(/,/g,"");
+ var bn=/(bill|invoice|inv|receipt)\s*(no|number|#)?\.?\s*[:\-#]?\s*([A-Z0-9][A-Z0-9\/\-]{0,15})/i.exec(txt);
+ if(best&&!$("#le_a").value)$("#le_a").value=best;if(bn&&$("#le_bn")&&!$("#le_bn").value)$("#le_bn").value=bn[3];
+ nums.sort(function(a,b){return b-a});t.disabled=false;t.textContent="🔍 रकम पढ़ें (बीटा)";
+ $("#le_ocr").innerHTML=nums.length?'<p class="note">बिल में ये रकमें मिलीं — सही वाली पर टैप करें:'+(best?" (कुल शायद "+inr(best)+")":"")+'</p><div class="row" style="gap:6px;flex-wrap:wrap">'+nums.slice(0,10).map(function(v){return'<button class="btn s sm" type="button" data-a="lgamt" data-v="'+v+'">'+v.toLocaleString("en-IN")+'</button>'}).join("")+'</div>':'<p class="note">कोई रकम नहीं पढ़ पाया — हाथ से भरें।</p>'}).catch(function(){t.disabled=false;t.textContent="🔍 रकम पढ़ें (बीटा)";toast("पढ़ नहीं पाया — इंटरनेट जाँचें या हाथ से भरें")})};
+A.lgamt=function(t){$("#le_a").value=t.getAttribute("data-v");toast("रकम भर दी")};
+A.lgfull=function(){$("#le_pd").value=$("#le_a").value};
+function lgRead(type){var g=function(id){var e=$("#"+id);return e?e.value:""};return{type:type,date:g("le_d")||today(),pid:g("le_p")=="__new"?"":g("le_p"),pn:g("le_p")=="__new"?g("le_pn").trim():"",cat:g("le_cat"),billNo:g("le_bn").trim(),amt:R2(g("le_a")),paid:R2(g("le_pd")),mode:g("le_m")||"cash",wt:N(g("le_w"))||0,pur:g("le_pu"),note:g("le_n").trim()}}
+A.lgtype=function(t){var ty=t.getAttribute("data-t"),btn=$('[data-a="lgsave"]'),id=btn&&btn.getAttribute("data-id"),cur=lgRead(btn?btn.getAttribute("data-t"):ty);if(cur.pn){cur.pid="";}cur.id=id;cur.ph=id?(lgE().find(function(x){return x.id==id})||{}).ph:false;lgFormOpen(ty,cur,true);if(cur.pn){$("#le_p").value="__new";$("#le_pn").style.display="";$("#le_pn").value=cur.pn}};
+A.lgnew=function(t){var ty=t.getAttribute("data-t")||"pur",pid=t.getAttribute("data-pid")||"";lgFormOpen(ty,{pid:pid})};
+A.lgview=function(t){var e=lgE().find(function(x){return x.id==t.getAttribute("data-id")});if(e)lgFormOpen(e.type,e)};
+function lgPhData(){if(!LPH||!LPH.src)return"";var c=LPH.show=="clean"?LPH.clean:LPH.src,k=1;for(var tries=0;tries<6;tries++){var cc=c;if(k<1){cc=document.createElement("canvas");cc.width=Math.round(c.width*k);cc.height=Math.round(c.height*k);cc.getContext("2d").drawImage(c,0,0,cc.width,cc.height)}
+ var u=cc.toDataURL("image/jpeg",LPH.show=="clean"?.7:.75);if(u.length<760000)return u;k*=.8}return u}
+A.lgsave=function(t){var type=t.getAttribute("data-t"),id=t.getAttribute("data-id")||("L"+Date.now().toString(36)+rnd(4)),d=lgRead(type),E=$("#le_err");
+if(!(d.amt>0)){E.textContent="रकम भरें।";return}if(d.paid>d.amt){E.textContent="तुरंत भुगतान बिल की रकम से ज़्यादा नहीं हो सकता।";return}
+if(type!="exp"&&type!="inc"&&!d.pid&&!d.pn){E.textContent="पार्टी चुनें या नई पार्टी का नाम लिखें।";return}
+var old=lgE().find(function(x){return x.id==t.getAttribute("data-id")}),ph=lgPhData();t.disabled=true;E.style.color="";E.textContent="⏳ सेव हो रहा है…";
+var pp=Promise.resolve(d.pid);if(d.pn){var ex=(S.parties||[]).find(function(p){return p.name.toLowerCase()==d.pn.toLowerCase()});pp=ex?Promise.resolve(ex.id):(function(){var pid="P"+rnd(10);return C.Fs.setDoc(ref("parties",pid),{name:d.pn,type:type=="sale"||type=="payin"?"customer":"supplier",ob:0,ts:Date.now(),by:U.id}).then(function(){return pid})})()}
+pp.then(function(pid){var doc={type:type,date:d.date,pid:pid||"",cat:type=="exp"?d.cat:"",billNo:d.billNo,amt:d.amt,paid:(type=="pur"||type=="sale")?d.paid:0,mode:d.mode,wt:d.wt,pur:d.pur||"",note:d.note,ph:!!(ph||(old&&old.ph)),ts:old?old.ts:Date.now(),by:U.id,upd:Date.now()};
+ return C.Fs.setDoc(ref("ledger",id),doc).then(function(){return ph?C.Fs.setDoc(ref("ledgerph",id),{img:ph,ts:Date.now()}):0})}).then(function(){LPH=null;closeModal();toast("📒 एंट्री सेव ✅")}).catch(function(x){t.disabled=false;E.style.color="var(--bad)";E.textContent=mapErr(x)})};
+A.lgdel=function(t){var id=t.getAttribute("data-id");if(!confirm("यह एंट्री हमेशा के लिए हटाएँ?"))return;C.Fs.deleteDoc(ref("ledger",id)).then(function(){return C.Fs.deleteDoc(ref("ledgerph",id)).catch(function(){})}).then(function(){closeModal();toast("हटा दी")}).catch(function(x){toast(mapErr(x))})};
+A.lgsub=function(t){LV.sub=t.getAttribute("data-s");LV.q="";render()};
+A.lgper=function(t){LV.per=t.getAttribute("data-p");render()};
+A.lgcfg=function(){C.Fs.setDoc(ref("ledger","_cfg"),{cash:R2($("#lg_c0").value),bank:R2($("#lg_b0").value),erp:$("#lg_erp").checked,type:"_cfg",date:"0000"},{merge:true}).then(function(){toast("सेटिंग सेव ✅")}).catch(function(x){toast(mapErr(x))})};
+A.lgcsv=function(){var r=lgRange(),q=function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'},rows=[["तारीख","प्रकार","पार्टी","खर्च श्रेणी","बिल नं.","रकम","तुरंत भुगतान","माध्यम","वज़न g","शुद्धता","फ़ाइन g","टिप्पणी"]];
+lgE().filter(function(e){return lgIn(e.date,r)}).sort(function(a,c){return a.date<c.date?-1:1}).forEach(function(e){rows.push([e.date,LT[e.type][1],lgPN(e.pid),e.cat||"",e.billNo||"",e.amt,e.paid||"",LM[e.mode]||"",e.wt||"",e.pur||"",lgFine(e)||"",e.note||""])});
+dl(new Blob(["﻿"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n")],{type:"text/csv;charset=utf-8"}),"SKJ_Ledger_"+r[0]+"_"+r[1]+".csv")};
+document.addEventListener("input",function(e){var t=e.target;if(!t.getAttribute)return;if(t.hasAttribute("data-lgq")){LV.q=t.value;clearTimeout(LV.t);LV.t=setTimeout(function(){var p=t.selectionStart;render();var n=$("[data-lgq]");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}},350)}});
+document.addEventListener("change",function(e){var t=e.target;if(!t.getAttribute)return;if(t.hasAttribute("data-lgty")){LV.ty=t.value;render()}if(t.hasAttribute("data-lgd")){LV[t.getAttribute("data-lgd")]=t.value;render()}});
 /* ---------- 🏆 हफ़्ते के टॉप 10 अचीवर्स (वेबसाइट पर पोस्टर) ---------- */
 var ACHD=null;
 function achWkLbl(){var d=new Date();d.setHours(0,0,0,0);var back=(d.getDay()+6)%7||7;var mon=new Date(d.getTime()-back*864e5),tue=new Date(mon.getTime()-6*864e5),M=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
