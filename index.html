@@ -1102,7 +1102,8 @@ setInterval(ahDraw,5000);
 if(matchMedia("(display-mode: standalone)").matches&&!sessionStorage.getItem("skj_sp")){try{sessionStorage.setItem("skj_sp",1)}catch(e){}var sp=$("splash");sp.style.display="flex";setTimeout(function(){sp.style.opacity=0;setTimeout(function(){sp.remove()},450)},900)}
 function toggleView(){var app=document.body.classList.contains("app");try{localStorage.setItem("skj_view",app?"pc":"app")}catch(e){}setMode();toast(app?L("PC व्यू चालू","PC view on"):L("ऐप व्यू चालू","App view on"))}
 $("viewBtn").onclick=toggleView;$("viewBtn2").onclick=toggleView;
-addEventListener("resize",function(){var v="";try{v=localStorage.getItem("skj_view")||""}catch(e){}if(!v){clearTimeout(setMode.t);setMode.t=setTimeout(setMode,250)}});
+/* कीबोर्ड खुलने पर भी "resize" आता है — तब पेज ऊपर न भागे: सिर्फ़ तभी बदलें जब ऐप/PC व्यू सच में बदलना हो, और कुछ लिखा न जा रहा हो */
+addEventListener("resize",function(){var v="";try{v=localStorage.getItem("skj_view")||""}catch(e){}if(v)return;clearTimeout(setMode.t);setMode.t=setTimeout(function(){var ae=document.activeElement;if(ae&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName))return;if(wantApp()!==document.body.classList.contains("app"))setMode()},250)});
 /* ---------- 📸 रोज़ का नया Status पोस्टर (4 डिज़ाइन, हर दिन बदलता है) ---------- */
 var PT=[["rate","📈 आज का भाव","📈 Today's rate"],["item","💍 आज का डिज़ाइन","💍 Design of the day"],["trust","🏅 हॉलमार्क भरोसा","🏅 Hallmark trust"],["opp","✨ अवसर","✨ Opportunity"]];
 function dayNo(){var d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)}
