@@ -418,6 +418,7 @@ body.app #tabbar button{min-height:52px;font-size:10.5px}
 <a class="ahBan ahTrk" href="credit.html" style="text-decoration:none"><div><b data-en="🟡 Gold Credit account">🟡 गोल्ड क्रेडिट खाता</b><small data-en="Login or request your ID-password">लॉगिन करें या ID-पासवर्ड माँगें</small></div><span>›</span></a>
 <div class="ahBan ahTrk" id="wvBan" role="button"><div><b data-en="🔊 Hear today's rate">🔊 आज का भाव सुनें</b><small data-en="Welcome message + today's gold rate in voice">स्वागत संदेश + आज का सोने का भाव, आवाज़ में</small></div><span>›</span></div>
 <div class="ahBan ahTrk" data-go="track"><div><b data-en="📦 Track my order">📦 मेरा ऑर्डर कहाँ तक पहुँचा?</b><small data-en="Being made or ready — see here">बन रहा है या तैयार — यहाँ देखें</small></div><span>›</span></div>
+<div class="ahBan" id="achBan" role="button" style="display:none"><div><b data-en="🏆 Top 10 achievers of the week">🏆 इस हफ़्ते के टॉप 10 अचीवर्स</b><small id="achWk"></small></div><span>›</span></div>
 <div class="ahBan" data-go="more:legal"><div><b data-en="📜 Our legal documents">📜 हमारे कानूनी दस्तावेज़</b><small data-en="GST, BIS Hallmark, PAN, TAN, UDYAM">GST · BIS हॉलमार्क · PAN · TAN · UDYAM</small></div><span>›</span></div>
 <div class="ahBan" data-go="poster"><div><b data-en="📸 Today's new status poster">📸 आज का नया Status पोस्टर</b><small data-en="Ready with your name — share on WhatsApp">आपके नाम के साथ तैयार — WhatsApp पर लगाएँ</small></div><span>›</span></div>
 <div class="ahH" data-en="Why SKJ">क्यों SKJ</div>
@@ -1150,6 +1151,54 @@ $("cdSh").onclick=function(){var f=new File([bl],"SKJ_status.png",{type:"image/p
 $$("[data-pt]",$("cardC")).forEach(function(b){b.onclick=function(){posterMake(b.getAttribute("data-pt"))}})},"image/png")}
 var go=function(){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){if(type=="item")pickItem(function(it){item=it;if(!it){type="rate";if(!g){toast(L("थोड़ी देर बाद","Try again"));return}}draw()});else draw()})};
 lg.onload=lg.onerror=go;lg.src="icon-512.png"}
+/* ---------- 🏆 हफ़्ते के टॉप 10 अचीवर्स (ERP से भरे जाते हैं) ---------- */
+var ACH=null,ACHI=[];
+function achLoad(){return fb().then(function(){return gd("public","achievers")}).then(function(sn){if(!sn.exists())return;var d=sn.data();if(d.hide||!d.list||!d.list.filter(function(r){return r&&r.n}).length)return;
+ACH=d;ACH.list=d.list.filter(function(r){return r&&r.n});var b=$("achBan");if(b){b.style.display="";$("achWk").textContent=ACH.wk||""}achAuto()}).catch(function(){})}
+function achAuto(){try{var k="skj_ach_"+(ACH.ts||0);if(sessionStorage.getItem(k))return;var t=0,iv=setInterval(function(){if($("gate").classList.contains("on")){if(++t>600)clearInterval(iv);return}clearInterval(iv);setTimeout(function(){if(!$("ovCard").classList.contains("on")){sessionStorage.setItem(k,"1");achOpen()}},1200)},500)}catch(e){}}
+function achImgs(){if(ACHI.length)return Promise.resolve(ACHI);return Promise.all([{ph:"icon-512.png"}].concat(ACH.list).map(function(r){return new Promise(function(res){if(!r.ph){res(null);return}var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src=r.ph})})).then(function(a){ACHI=a;return a})}
+function achRs(v){return"₹"+Math.round(N(v)).toLocaleString("en-IN")}
+function achFit(x,t,maxW,size,wt,fam){var f=size;do{x.font=(wt||"")+" "+f+"px "+fam;if(x.measureText(t).width<=maxW)break;f-=2}while(f>18);return t}
+function achBase(x){var gr=x.createLinearGradient(0,0,0,1920);gr.addColorStop(0,"#1a1206");gr.addColorStop(.5,"#0b0907");gr.addColorStop(1,"#241806");x.fillStyle=gr;x.fillRect(0,0,1080,1920);
+x.strokeStyle="#b8862b";x.lineWidth=6;x.strokeRect(30,30,1020,1860);x.strokeStyle="rgba(232,189,82,.35)";x.lineWidth=2;x.strokeRect(48,48,984,1824);x.textAlign="center"}
+function achLogo(x,lg,y,h){if(lg){x.save();x.beginPath();x.arc(540,y+h/2,h/2,0,7);x.clip();x.drawImage(lg,540-h/2,y,h,h);x.restore();x.beginPath();x.arc(540,y+h/2,h/2+3,0,7);x.strokeStyle="#e8bd52";x.lineWidth=6;x.stroke()}}
+function achFace(x,im,cx,cy,r,name){x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.closePath();x.fillStyle="#2c2010";x.fill();x.clip();
+if(im){var w=im.naturalWidth,h=im.naturalHeight,k=Math.max(2*r/w,2*r/h);x.drawImage(im,cx-w*k/2,cy-h*k/2,w*k,h*k)}else{x.fillStyle="#e8bd52";x.font="700 "+Math.round(r)+"px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(String(name||"?").trim().charAt(0).toUpperCase(),cx,cy+4);x.textBaseline="alphabetic"}
+x.restore();x.beginPath();x.arc(cx,cy,r+3,0,7);x.strokeStyle="#e8bd52";x.lineWidth=Math.max(4,r/14);x.stroke()}
+function achFoot(x){x.textAlign="center";x.fillStyle="#e8bd52";x.font="700 44px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.fillText(ADV?ADV.n+"  📞 "+ADV.w.slice(-10):"SK JEWELLERS",540,1745);
+x.fillStyle="#9a8a66";x.font="24px 'Tiro Devanagari Hindi', serif";x.fillText("* आय सदस्य की अपनी मेहनत व वास्तविक बिक्री पर आधारित; हर किसी के लिए अलग, कोई गारंटी नहीं।",540,1800);
+x.fillStyle="#cdbb92";x.font="26px Poppins, sans-serif";x.fillText(location.host+location.pathname.replace(/[^\/]*$/,""),540,1845)}
+function achAll(I){var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d"),L10=ACH.list.slice(0,10);achBase(x);achLogo(x,I[0],70,150);
+x.fillStyle="#e8bd52";x.font="800 76px 'Tiro Devanagari Hindi', Poppins, serif";x.fillText("🏆 टॉप "+L10.length+" अचीवर्स",540,320);x.fillStyle="#fff0b8";x.font="40px 'Tiro Devanagari Hindi', serif";x.fillText(ACH.wk?"हफ़्ता: "+ACH.wk:"इस हफ़्ते के",540,380);
+var rows=Math.ceil(L10.length/2),top=430,avail=1640-top,rh=Math.min(250,Math.floor(avail/rows)),ch=rh-22;
+L10.forEach(function(r,i){var col=L10.length==1?0.5:i%2,row=L10.length==1?0:Math.floor(i/2),X=L10.length==1?310:(col?552:68),Y=top+row*rh,W=460;
+ var bg=x.createLinearGradient(X,Y,X+W,Y+ch);bg.addColorStop(0,i==0?"#4a3510":"#2c2010");bg.addColorStop(1,"#17110a");x.fillStyle=bg;rr(x,X,Y,W,ch,26);x.fill();x.strokeStyle=i<3?"#e8bd52":"#8a6a2a";x.lineWidth=i<3?4:2;rr(x,X,Y,W,ch,26);x.stroke();
+ var rad=Math.min(78,ch/2-18),cx=X+22+rad,cy=Y+ch/2;achFace(x,I[i+1],cx,cy,rad,r.n);
+ x.beginPath();x.arc(cx-rad*.72,cy-rad*.72,26,0,7);x.fillStyle=["#f5c542","#d9d9d9","#cd7f32"][i]||"#b8862b";x.fill();x.fillStyle="#1a1206";x.font="800 28px Poppins, sans-serif";x.textAlign="center";x.fillText(i+1,cx-rad*.72,cy-rad*.72+10);
+ var tx=cx+rad+20,mw=X+W-tx-16;x.textAlign="left";x.fillStyle="#fff0b8";achFit(x,r.n,mw,40,"700","'Tiro Devanagari Hindi', Poppins, sans-serif");x.fillText(r.n,tx,cy-22);
+ if(r.c){x.fillStyle="#b3a27c";achFit(x,r.c,mw,26,"","'Tiro Devanagari Hindi', Poppins, sans-serif");x.fillText(r.c,tx,cy+16)}
+ x.fillStyle="#e8bd52";achFit(x,achRs(r.inc),mw,46,"800","Poppins, sans-serif");x.fillText(achRs(r.inc),tx,cy+(r.c?66:46))});
+x.textAlign="center";x.fillStyle="#fff0b8";x.font="40px 'Tiro Devanagari Hindi', serif";x.fillText("सभी विजेताओं को हार्दिक बधाई! 🎉",540,1690);achFoot(x);return c}
+function achOne(I,i){var r=ACH.list[i],c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");achBase(x);achLogo(x,I[0],70,170);
+x.fillStyle="#e8bd52";x.font="800 96px 'Tiro Devanagari Hindi', Poppins, serif";x.fillText("🎉 बधाई हो! 🎉",540,390);
+x.fillStyle="#fff0b8";x.font="42px 'Tiro Devanagari Hindi', serif";x.fillText(ACH.wk?"हफ़्ता: "+ACH.wk:"इस हफ़्ते",540,460);
+achFace(x,I[i+1],540,800,280,r.n);
+x.fillStyle=["#f5c542","#d9d9d9","#cd7f32"][i]||"#e8bd52";rr(x,330,1050,420,90,45);x.fill();x.fillStyle="#1a1206";x.font="800 50px Poppins, 'Tiro Devanagari Hindi', sans-serif";x.fillText("🏆 रैंक #"+(i+1),540,1112);
+x.fillStyle="#ffffff";achFit(x,r.n,900,84,"800","'Tiro Devanagari Hindi', Poppins, sans-serif");x.fillText(r.n,540,1250);
+if(r.c){x.fillStyle="#cdbb92";achFit(x,r.c,900,42,"","'Tiro Devanagari Hindi', Poppins, sans-serif");x.fillText(r.c,540,1315)}
+x.fillStyle="#fff0b8";x.font="46px 'Tiro Devanagari Hindi', serif";x.fillText("इस हफ़्ते की इनकम",540,1430);
+x.fillStyle="#e8bd52";achFit(x,achRs(r.inc),900,130,"800","Poppins, sans-serif");x.fillText(achRs(r.inc),540,1570);
+x.fillStyle="#fff0b8";x.font="38px 'Tiro Devanagari Hindi', serif";x.fillText("SK Jewellers परिवार की ओर से शुभकामनाएँ 💛",540,1665);achFoot(x);return c}
+function achShow(I,i){var one=i!=null,c=one?achOne(I,i):achAll(I);c.toBlob(function(bl){var u=URL.createObjectURL(bl),nm=one?("SKJ_Achiever_"+(i+1)+".png"):"SKJ_Top10_Achievers.png";
+$("cardC").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'+(one?'<button class="btn o sm" id="achBk" type="button">← '+L("सभी","All")+'</button>':"")+'<b class="gt" style="font-size:18px">🏆 '+(one?esc(ACH.list[i].n):L("टॉप 10 अचीवर्स","Top 10 achievers"))+'</b><button class="btn o sm" data-close type="button">✕</button></div>'+
+'<img src="'+u+'" style="width:100%;max-height:'+(one?56:46)+'vh;object-fit:contain;border-radius:12px"><div class="cta" style="justify-content:center"><button class="btn" id="achSh" type="button">📤 '+L("WhatsApp / शेयर","Share")+'</button><a class="btn o" href="'+u+'" download="'+nm+'">⬇ '+L("डाउनलोड","Download")+'</a></div>'+
+(one?"":'<p class="note" style="margin:6px 0">'+L("किसी के नाम पर टैप करें — उसका अलग पोस्टर बनेगा","Tap a name for their own poster")+'</p><div style="display:grid;gap:6px;text-align:left;max-height:30vh;overflow:auto">'+ACH.list.slice(0,10).map(function(r,k){return'<button type="button" class="btn o" data-achi="'+k+'" style="justify-content:space-between;display:flex;width:100%"><span>'+(k+1)+'. '+esc(r.n)+(r.c?' <small class="note">· '+esc(r.c)+'</small>':"")+'</span><b>'+achRs(r.inc)+'</b></button>'}).join("")+'</div>');
+openOv("ovCard");
+$("achSh").onclick=function(){var f=new File([bl],nm,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"🏆 SK Jewellers — "+location.origin+location.pathname.replace(/[^\/]*$/,"")}).catch(function(){});else toast(L("डाउनलोड करके शेयर करें","Download and share"))};
+if(one)$("achBk").onclick=function(){achShow(I)};$$("[data-achi]",$("cardC")).forEach(function(b){b.onclick=function(){achShow(I,+b.getAttribute("data-achi"))}})},"image/png")}
+function achOpen(i){if(!ACH){toast(L("अभी कोई सूची नहीं","No list yet"));return}(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(achImgs).then(function(I){achShow(I,i)})}
+document.addEventListener("click",function(e){if(e.target.closest("#achBan"))achOpen()});
+setTimeout(achLoad,600);
 function rateCard(){posterMake()}
 $("cardBtn").onclick=rateCard;
 if(new URLSearchParams(location.search).get("card"))setTimeout(function(){var t=0,iv=setInterval(function(){if(g24()||++t>20){clearInterval(iv);rateCard()}},500)},800);
