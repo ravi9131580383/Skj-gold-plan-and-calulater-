@@ -256,6 +256,7 @@ html[data-theme="blue"] .gt,html[data-theme="green"] .gt{background-image:linear
 .sit{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .sit:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .sit .im{aspect-ratio:1/1;background:#fff center/cover no-repeat;position:relative}.sit .im .noimg{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;background:var(--in)}
+.sit .lc{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sit .lc.tr{background:rgba(196,110,0,.92)}.sit .cf{position:absolute;right:6px;top:6px;background:rgba(255,255,255,.92);color:#7a5a12;font-size:10px;padding:2px 6px;border-radius:8px}
 .sit .hu{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.72);color:#ffe9a0;font-size:11px;padding:2px 8px;border-radius:10px}
 .sit .bd{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}.sit .bd b{color:var(--gold3)}.sit .pr{font:700 18px Poppins;color:var(--gold)}
 .sit .bd .btn{margin-top:auto}
@@ -498,7 +499,7 @@ body.app #tabbar button{min-height:52px;font-size:10.5px}
 
 <section id="shop" data-sec="shop"><div class="wrap">
 <div class="sh rv"><small>In Stock</small><h2 class="gt" data-en="Available Jewellery">उपलब्ध गहने</h2><p data-en="Ready stock from our showroom — with HUID, weight and today's estimated price. Tap “Request bill” and our team will contact you.">हमारे शोरूम का तैयार स्टॉक — HUID, वज़न और आज के रेट से अनुमानित दाम के साथ। "बिल की रिक्वेस्ट" भेजें, हमारी टीम संपर्क करेगी।</p><div id="advBox"></div></div>
-<div class="chips" id="shChips"></div>
+<div class="chips" id="shChips"></div><div class="chips" id="shLoc"></div>
 <div class="shg" id="shGrid"><p class="note" style="text-align:center;grid-column:1/-1">⏳ स्टॉक लोड हो रहा है…</p></div>
 <p class="note" style="text-align:center;margin-top:14px" data-en="* Estimated price = today's rate + making + GST. Final price as per showroom bill.">* अनुमानित दाम = आज का रेट + मेकिंग + GST। अंतिम दाम शोरूम के बिल अनुसार।</p>
 </div></section>
@@ -880,12 +881,37 @@ var SHOP=null,shF="सभी";
 function itemPrice(it){var G=SITE.gold,ag=it.metal=="silver"||/^\d{3}$/.test(String(it.purity||""));var base=ag?ag_():g24();if(!base)return 0;
 var pu=ag?N(String(it.purity).replace(/\D/g,""))/10:N(G.pu[String(it.purity||"22K").replace(/\D/g,"")]||G.pu["22"]),g=N(it.net)*base*pu/100,m=g*N(ag?G.smk:G.mk)/100;return Math.round((g+m)*(1+N(G.gst)/100))}
 function ag_(){return ag()}
+var shL="all";
+function shLocN(it){return it.locN||L("SK Jewellers शोरूम","SK Jewellers showroom")}
 function drawShop(){var g=$("shGrid");if(!g)return;if(SHOP===null)return;
-if(!SHOP.length){g.innerHTML='<div class="card" style="grid-column:1/-1;text-align:center"><div style="font-size:40px">💎</div><p>'+L("अभी वेबसाइट पर स्टॉक नहीं डाला गया। ऊपर कलेक्शन देखें या WhatsApp पर पूछें।","No stock listed yet. See the collection above or ask on WhatsApp.")+'</p><button class="btn sm" type="button" id="shAsk">💬 '+L("पूछें","Ask")+'</button></div>';$("shChips").innerHTML="";$("shAsk").onclick=function(){waSend("नमस्ते, मुझे SK ज्वेलर्स के उपलब्ध स्टॉक की जानकारी चाहिए।")};return}
+if(!SHOP.length){g.innerHTML='<div class="card" style="grid-column:1/-1;text-align:center"><div style="font-size:40px">💎</div><p>'+L("अभी वेबसाइट पर स्टॉक नहीं डाला गया। ऊपर कलेक्शन देखें या WhatsApp पर पूछें।","No stock listed yet. See the collection above or ask on WhatsApp.")+'</p><button class="btn sm" type="button" id="shAsk">💬 '+L("पूछें","Ask")+'</button></div>';$("shChips").innerHTML="";$("shLoc").innerHTML="";$("shAsk").onclick=function(){waSend("नमस्ते, मुझे SK ज्वेलर्स के उपलब्ध स्टॉक की जानकारी चाहिए।")};return}
 var cats=["सभी"].concat(SHOP.map(function(x){return x.cat}).filter(function(v,i,a){return v&&a.indexOf(v)==i}));if(cats.indexOf(shF)<0)shF="सभी";
 $("shChips").innerHTML=cats.length>2?cats.map(function(c){return'<button type="button" data-sc="'+esc(c)+'" class="'+(c==shF?"on":"")+'">'+esc(cN(c))+'</button>'}).join(""):"";
-g.innerHTML=SHOP.filter(function(x){return shF=="सभी"||x.cat==shF}).sort(function(a,b){return(b.ts||0)-(a.ts||0)}).map(function(it){var pr=itemPrice(it);
-return'<div class="sit"><div class="im"'+(it.thumb?' data-ph="'+esc(it.id)+'" style="background-image:url('+it.thumb+');cursor:zoom-in"':"")+'>'+(it.thumb?'<span class="zm">🔍</span>':'<span class="noimg">💍</span>')+(it.huid?'<span class="hu">HUID '+esc(it.huid)+'</span>':"")+'</div><div class="bd"><b>'+esc(it.name)+'</b><span class="note">'+esc(it.purity||"")+' · Net '+(+it.net).toFixed(3).replace(/\.?0+$/,"")+' g'+(N(it.qty)>1?' · '+it.qty+' '+L("नग","pcs"):"")+(it.stone?' · '+esc(it.stone):"")+'</span>'+(pr?'<span class="pr">≈ '+inr(pr)+'</span>':"")+'<button class="btn sm" type="button" data-rq="'+esc(it.id)+'">🧾 '+L("बिल की रिक्वेस्ट","Request bill")+'</button></div></div>'}).join("")}
+var locs=[];SHOP.forEach(function(x){var k=x.loc||"HO";if(!locs.some(function(l){return l[0]==k}))locs.push([k,shLocN(x)])});var hasT=SHOP.some(function(x){return x.st=="transit"});
+if(shL!="all"&&shL!="transit"&&!locs.some(function(l){return l[0]==shL}))shL="all";
+$("shLoc").innerHTML=locs.length>1||hasT?['<button type="button" data-sl="all" class="'+(shL=="all"?"on":"")+'">📍 '+L("सभी जगह","All locations")+'</button>'].concat(locs.map(function(l){return'<button type="button" data-sl="'+esc(l[0])+'" class="'+(shL==l[0]?"on":"")+'">'+(l[0]=="HO"?"🏬 ":"🏪 ")+esc(l[1])+'</button>'})).concat(hasT?['<button type="button" data-sl="transit" class="'+(shL=="transit"?"on":"")+'">🚚 '+L("रास्ते में","On the way")+'</button>']:[]).join(""):"";
+g.innerHTML=SHOP.filter(function(x){return(shF=="सभी"||x.cat==shF)&&(shL=="all"||(shL=="transit"?x.st=="transit":(x.loc||"HO")==shL))}).sort(function(a,b){return(a.st=="transit")-(b.st=="transit")||(b.ts||0)-(a.ts||0)}).map(function(it){var pr=itemPrice(it),tr2=it.st=="transit";
+return'<div class="sit"><div class="im"'+(it.thumb?' data-ph="'+esc(it.id)+'" style="background-image:url('+it.thumb+');cursor:zoom-in"':' data-cf="'+esc(it.id)+'"')+'>'+(it.thumb?'<span class="zm">🔍</span>':'<span class="noimg">💍</span>')+(it.huid?'<span class="hu">HUID '+esc(it.huid)+'</span>':"")+
+'<span class="lc'+(tr2?" tr":"")+'">'+(tr2?"🚚 "+L("रास्ते में → ","On the way → "):((it.loc||"HO")=="HO"?"🏬 ":"🏪 "))+esc(shLocN(it))+(it.city?", "+esc(it.city):"")+'</span></div><div class="bd"><b>'+esc(it.name)+'</b><span class="note">'+esc(it.purity||"")+' · Net '+(+it.net).toFixed(3).replace(/\.?0+$/,"")+' g'+(N(it.qty)>1?' · '+it.qty+' '+L("नग","pcs"):"")+(it.stone?' · '+esc(it.stone):"")+'</span>'+(pr?'<span class="pr">≈ '+inr(pr)+'</span>':"")+'<button class="btn sm" type="button" data-rq="'+esc(it.id)+'">🧾 '+L("बिल की रिक्वेस्ट","Request bill")+'</button></div></div>'}).join("");
+cfFill()}
+/* फ़ोटो नहीं है तो कैटलॉग से उसी तरह (श्रेणी) का डिज़ाइन — साफ़ लिखा रहता है कि यह कैटलॉग की फ़ोटो है */
+var CFC={},CFT=0;
+function cfNorm(c){return String(c||"").replace(/\s+/g,"").toLowerCase()}
+function cfBox(it){if(!CB.h)return null;var want=cfNorm(it.cat),parts=String(it.cat||"").split(/[\/,]/).map(cfNorm).filter(Boolean),all=[];
+Object.keys(CB.h.items).forEach(function(p){(CB.h.items[p].b||[]).forEach(function(b){all.push([+p,b])})});
+var m=all.filter(function(x){return cfNorm(x[1][4])==want});
+if(!m.length)m=all.filter(function(x){var c=cfNorm(x[1][4]),cp=String(x[1][4]||"").split(/[\/,]/).map(cfNorm);return parts.some(function(p){return p&&(c.indexOf(p)>=0||cp.indexOf(p)>=0)})||(want&&c&&(c.indexOf(want)>=0||want.indexOf(c)>=0))});
+if(!m.length)return null;var h=0,id=String(it.id);for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return m[h%m.length]}
+function cfCrop(pg,b,cb){var k=pg+":"+b.slice(0,4).join(",");if(CFC[k]){cb(CFC[k]);return}var u=CB.url[pg-1];if(!u){cb(null);return}var im=new Image();im.onload=function(){var W=im.naturalWidth,H=im.naturalHeight,p=.02,sx=Math.max(0,b[0]-p)*W,sy=Math.max(0,b[1]-p)*H,sw=Math.min(1-b[0]+p,b[2]+2*p)*W,sh=Math.min(1-b[1]+p,b[3]+2*p)*H,z=Math.max(sw,sh),c=document.createElement("canvas");c.width=c.height=360;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,360,360);var k2=340/z;x.drawImage(im,sx,sy,sw,sh,180-sw*k2/2,180-sh*k2/2,sw*k2,sh*k2);CFC[k]=c.toDataURL("image/jpeg",.82);cb(CFC[k])};im.onerror=function(){cb(null)};im.src=u}
+var CFV=false,CFO=null;
+function cfFill(){var els=$$("[data-cf]",$("shGrid"));if(!els.length)return;
+/* कैटलॉग (~5MB) तभी डाउनलोड हो जब ग्राहक स्टॉक वाला हिस्सा देखे */
+if(!CFV&&!CB.started){if(!CFO&&"IntersectionObserver" in window){CFO=new IntersectionObserver(function(en){if(en.some(function(e){return e.isIntersecting})){CFV=true;CFO.disconnect();cfFill()}});CFO.observe($("shGrid"))}else if(!CFO){CFV=true}else return;if(!CFV)return}
+fbLoad();clearTimeout(CFT);var left=0;
+els.forEach(function(el){if(el.getAttribute("data-cfd"))return;var it=(SHOP||[]).find(function(x){return x.id==el.getAttribute("data-cf")});if(!it)return;if(!CB.h){left++;return}var bx=cfBox(it);if(!bx){el.setAttribute("data-cfd","1");return}
+ if(!CB.url[bx[0]-1]){left++;return}el.setAttribute("data-cfd","1");cfCrop(bx[0],bx[1],function(u){if(!u)return;el.style.backgroundImage="url("+u+")";var n=el.querySelector(".noimg");if(n)n.remove();var t=document.createElement("span");t.className="cf";t.textContent=L("📖 कैटलॉग फ़ोटो","📖 Catalogue photo");t.title=L("असली आइटम की फ़ोटो नहीं — कैटलॉग से इसी तरह का डिज़ाइन","Not the actual item — a similar design from the catalogue");el.appendChild(t)})});
+if(left&&(CFT=setTimeout(cfFill,1500)))return}
+document.addEventListener("click",function(e){var c=e.target.closest("[data-sl]");if(c){shL=c.getAttribute("data-sl");drawShop()}});
 document.addEventListener("click",function(e){var c=e.target.closest("[data-sc]");if(c){shF=c.getAttribute("data-sc");drawShop();return}var r=e.target.closest("[data-rq]");if(r)rqOpen(r.getAttribute("data-rq"))});
 function rqOpen(id){var it=(SHOP||[]).find(function(x){return x.id==id});if(!it)return;var pr=itemPrice(it),mem={};try{mem=JSON.parse(localStorage.getItem("skj_me")||"{}")}catch(e){}
 $("rqCard").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><h3 class="gt" style="margin:0;font-size:20px">🧾 '+L("बिल की रिक्वेस्ट","Bill request")+'</h3><button class="btn o sm" data-close type="button">✕</button></div>'+
