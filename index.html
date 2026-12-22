@@ -1035,7 +1035,8 @@ fbShow();
 var TABS=[["home","🏠","होम","Home",["apphome","truth","about"]],["cat","📖","कैटलॉग","Catalog",["catalog","shop"]],["calc","🧮","कैलकुलेटर","Calculator",["gold"]],["plan","💰","प्लान","Plan",["plan","earn","video","team"]],["more","☰","और","More",["legal","contact","appMore"]]];
 var CURTAB="home";
 function wantApp(){var v="";try{v=localStorage.getItem("skj_view")||""}catch(e){}if(v=="pc")return false;if(v=="app")return true;return innerWidth<=820||matchMedia("(display-mode: standalone)").matches}
-function drawTabs(){$("tabbar").innerHTML=TABS.map(function(t){return'<button type="button" data-tab="'+t[0]+'" class="'+(t[0]==CURTAB?"on":"")+'"><span>'+t[1]+'</span>'+(LANG=="en"?t[3]:t[2])+'</button>'}).join("")}
+/* नीचे की पट्टी: कैटलॉग की जगह 🎬 वीडियो (कैटलॉग होम के बटनों से खुलता रहेगा) */
+function drawTabs(){$("tabbar").innerHTML=TABS.map(function(t){return t[0]=="cat"?["reels","🎬","वीडियो","Videos"]:t}).map(function(t){return'<button type="button" data-tab="'+t[0]+'" class="'+(t[0]==CURTAB?"on":"")+'"><span>'+t[1]+'</span>'+(LANG=="en"?t[3]:t[2])+'</button>'}).join("")}
 function appTab(id,noHist){CURTAB=id;var t=TABS.find(function(x){return x[0]==id})||TABS[0],show={};t[4].forEach(function(s){show[s]=1});
 $$("[data-sec]").forEach(function(el){el.classList.toggle("tabon",!!show[el.getAttribute("data-sec")])});
 drawTabs();$("appTitle").textContent=id=="home"?"SK Jewellers":(LANG=="en"?t[3]:t[2]);scrollTo(0,0);
@@ -1043,7 +1044,7 @@ if(id=="cat"){fbLoad();setTimeout(fbShow,50)}if(id=="calc")gCalc();if(id=="plan"
 $$(".rv").forEach(function(el){el.classList.add("in")});if(!noHist)try{history.pushState({tab:id},"","#"+id)}catch(e){}}
 function setMode(){var app=wantApp();document.body.classList.toggle("app",app);$("viewBtn").textContent=app?"🖥️":"📱";$("viewBtn").title=app?L("PC व्यू","PC view"):L("ऐप व्यू","App view");$("viewBtn2").textContent=app?L("🖥️ PC व्यू","🖥️ PC view"):L("📱 ऐप व्यू","📱 App view");
 if(app){var h=(location.hash||"").slice(1);appTab(TABS.some(function(t){return t[0]==h})?h:CURTAB,true)}else{$$("[data-sec]").forEach(function(el){el.classList.remove("tabon")})}setTimeout(fbShow,60)}
-$("tabbar").onclick=function(e){var b=e.target.closest("[data-tab]");if(b)appTab(b.getAttribute("data-tab"))};
+$("tabbar").onclick=function(e){var b=e.target.closest("[data-tab]");if(!b)return;var k=b.getAttribute("data-tab");if(k=="reels"){rlsOpen();return}appTab(k)};
 addEventListener("popstate",function(e){if(document.body.classList.contains("app")){var id=(e.state&&e.state.tab)||(location.hash||"").slice(1)||"home";if(TABS.some(function(t){return t[0]==id}))appTab(id,true)}});
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a||!document.body.classList.contains("app"))return;var id=a.getAttribute("href").slice(1),t=TABS.find(function(x){return x[4].indexOf(id)>=0});if(t){e.preventDefault();appTab(t[0]);setTimeout(function(){var el=document.getElementById(id);if(el&&id!=t[4][0])el.scrollIntoView()},80)}});
 /* ---------- 🔊 बोलकर स्वागत (नाम + प्लान + आज का भाव) ---------- */
