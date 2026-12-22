@@ -1247,9 +1247,15 @@ setTimeout(achLoad,600);
 /* ---------- 🎬 डिज़ाइन वीडियो — रील प्लेयर ---------- */
 var RLS={doc:null,list:[],cat:"सभी",i:0,muted:true,io:null,loading:null};
 function rlsBase(){return String((RLS.doc&&RLS.doc.base)||"").replace(/\/+$/,"")}
-function rlsLoad(){if(RLS.loading)return RLS.loading;RLS.loading=fb().then(function(){return gd("public","reels")}).then(function(sn){RLS.doc=sn.exists()?sn.data():{list:[]};
- RLS.all=(RLS.doc.list||[]).filter(function(r){return!r.hide&&(r.k||r.yt)}).sort(function(a,b){return(b.ts||0)-(a.ts||0)});var b=$("rlBan");if(b&&RLS.all.length){b.style.display="";$("rlCnt").textContent=RLS.all.length+" "+L("वीडियो","videos")}return RLS.all}).catch(function(){RLS.loading=null;return[]});return RLS.loading}
-function rlsPoster(r){return r.yt?"https://i.ytimg.com/vi/"+r.yt+"/hqdefault.jpg":(r.p?rlsBase()+"/"+r.p:"")}
+function rlsLoad(){if(RLS.loading)return RLS.loading;
+var fs=fb().then(function(){return gd("public","reels")}).then(function(sn){return sn.exists()?sn.data():{}}).catch(function(){return{}}),
+gh=fetch("reels/reels.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{list:[]}}).catch(function(){return{list:[]}});
+RLS.loading=Promise.all([fs,gh]).then(function(a){var d=a[0]||{},o=d.gho||{};RLS.doc=d;
+ var G=(a[1].list||[]).filter(function(x){return!(o[x.id]&&o[x.id].del)}).map(function(x){return Object.assign({},x,o[x.id]||{})});
+ RLS.all=G.concat(d.list||[]).filter(function(r){return!r.hide&&(r.k||r.yt)}).sort(function(x,y){return(y.ts||0)-(x.ts||0)});
+ var b=$("rlBan");if(b&&RLS.all.length){b.style.display="";$("rlCnt").textContent=RLS.all.length+" "+L("वीडियो","videos")}return RLS.all});return RLS.loading}
+function rlsU(r,k){return r.gh?k:rlsBase()+"/"+k}
+function rlsPoster(r){return r.yt?"https://i.ytimg.com/vi/"+r.yt+"/hqdefault.jpg":(r.p?rlsU(r,r.p):"")}
 function ytCmd(f,fn,a){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:a||[]}),"*")}catch(e){}}
 function rlsBrand(r,X,Y,W,H){var x=X+r[0]*W,y=Y+r[1]*H,w=r[2]*W,h=r[3]*H,fs=Math.max(9,Math.min(h*.5,w/7.5));
 return'<div class="rlb" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;font-size:'+fs+'px">💎 SK Jewellers</div>'}
@@ -1270,12 +1276,16 @@ function rlsOpen(id){rlsLoad().then(function(all){if(!all.length){toast(L("अ�
  setTimeout(function(){fd.scrollTop=start*fd.clientHeight;rlsGo(start)},30);
  try{history.pushState({rl:1},"",location.pathname+location.search.replace(/([?&])reel=[^&]*&?/,"$1").replace(/[?&]$/,"")+"#reels")}catch(e){}})}
 function rlsGo(i){RLS.i=i;var fd=$("rlFeed");if(!fd)return;$$(".rlSl",fd).forEach(function(s){var k=+s.getAttribute("data-i"),r=RLS.list[k],box=s.querySelector(".rlv"),v=box.querySelector("video,iframe");
- if(Math.abs(k-i)<=1){if(!v){if(r.yt){v=document.createElement("iframe");v.src="https://www.youtube-nocookie.com/embed/"+r.yt+"?playsinline=1&rel=0&modestbranding=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&loop=1&playlist="+r.yt+"&mute=1&enablejsapi=1&autoplay="+(k==i?1:0)+"&origin="+encodeURIComponent(location.origin);
-   v.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");v.setAttribute("frameborder","0");v.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none";v.onload=function(){var f=v;setTimeout(function(){if(+s.getAttribute("data-i")==RLS.i){ytCmd(f,"playVideo");ytCmd(f,RLS.muted?"mute":"unMute")}},400)};box.appendChild(v)}
-  else{v=document.createElement("video");v.src=rlsBase()+"/"+r.k;v.playsInline=true;v.setAttribute("playsinline","");v.loop=true;v.muted=RLS.muted;v.preload=k==i?"auto":"metadata";if(r.p)v.poster=rlsBase()+"/"+r.p;box.appendChild(v)}}
+ if(Math.abs(k-i)<=1){if(!v){if(r.yt){v=document.createElement("iframe");v.src="https://www.youtube-nocookie.com/embed/"+r.yt+"?playsinline=1&rel=0&modestbranding=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&mute=1&enablejsapi=1&autoplay="+(k==i?1:0)+"&origin="+encodeURIComponent(location.origin);
+   v.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");v.setAttribute("frameborder","0");v.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none";v.onload=function(){var f=v;try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:k,channel:"widget"}),"*")}catch(e){}setTimeout(function(){if(+s.getAttribute("data-i")==RLS.i){ytCmd(f,"playVideo");ytCmd(f,RLS.muted?"mute":"unMute")}},400)};box.appendChild(v)}
+  else{v=document.createElement("video");v.src=rlsU(r,r.k);v.playsInline=true;v.setAttribute("playsinline","");v.loop=RLS.list.length<2;v.muted=RLS.muted;v.preload=k==i?"auto":"metadata";if(r.p)v.poster=rlsU(r,r.p);v.addEventListener("ended",function(){if(+s.getAttribute("data-i")==RLS.i)rlsNext()});box.appendChild(v)}}
   if(v.tagName=="IFRAME"){if(k==i){ytCmd(v,"playVideo");ytCmd(v,RLS.muted?"mute":"unMute");v.dataset.pl="1"}else{ytCmd(v,"pauseVideo");v.dataset.pl=""}}
   else if(k==i){v.muted=RLS.muted;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;RLS.muted=true;rlsSnd();v.play().catch(function(){})})}else{v.pause();try{v.currentTime=0}catch(e){}}}
  else if(v){if(v.tagName=="VIDEO"){v.pause();v.removeAttribute("src");v.load()}v.remove()}})}
+/* एक वीडियो ख़त्म → अगला; आख़िरी के बाद फिर पहला (लगातार) */
+function rlsNext(){var fd=$("rlFeed");if(!fd)return;var n=RLS.i+1>=RLS.list.length?0:RLS.i+1;if(n==0&&RLS.list.length>1){fd.scrollTop=0;rlsGo(0)}else fd.scrollTo({top:n*fd.clientHeight,behavior:"smooth"})}
+addEventListener("message",function(e){if(!/youtube/.test(e.origin||""))return;var d=e.data;try{d=typeof d=="string"?JSON.parse(d):d}catch(x){return}
+ if(d&&d.event=="onStateChange"&&d.info===0||d&&d.info&&d.info.playerState===0){var cur=$$(".rlSl")[RLS.i],f=cur&&cur.querySelector("iframe");if(f&&e.source===f.contentWindow)rlsNext()}});
 function rlsSnd(){$$('[data-rla="snd"]').forEach(function(b){b.textContent=RLS.muted?"🔇":"🔊"})}
 function rlsClose(){var ov=$("rlOv");if(!ov)return;$$("video",ov).forEach(function(v){v.pause();v.removeAttribute("src");v.load()});$$("iframe",ov).forEach(function(f){f.remove()});ov.classList.remove("on");ov.innerHTML="";document.body.style.overflow="";if(RLS.io)RLS.io.disconnect();if(location.hash=="#reels")try{history.back()}catch(e){}}
 addEventListener("popstate",function(){var ov=$("rlOv");if(ov&&ov.classList.contains("on")&&location.hash!="#reels"){$$("video",ov).forEach(function(v){v.pause();v.removeAttribute("src");v.load()});ov.classList.remove("on");ov.innerHTML="";document.body.style.overflow=""}});
