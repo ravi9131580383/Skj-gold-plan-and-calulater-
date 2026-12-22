@@ -590,6 +590,7 @@ body.app #tabbar button{min-height:52px;font-size:10.5px}
 <div class="rw"><span>GST (<span id="gGs">3</span>%)</span><b id="gO3">—</b></div>
 <div class="rw t"><span data-en="Estimated total price">कुल अनुमानित कीमत</span><b id="gO4">—</b></div>
 <p class="note" data-en="Final price depends on design, weight and the showroom bill.">अंतिम कीमत डिज़ाइन, वज़न और शोरूम में बने बिल के अनुसार होगी।</p>
+<div class="cta" style="justify-content:center;margin-top:10px"><button class="btn" type="button" id="estSh" data-en="📤 Send estimate">📤 एस्टीमेट भेजें</button><button class="btn o" type="button" id="estTx" data-en="💬 As text">💬 टेक्स्ट में</button></div>
 </div>
 </div>
 <div class="card rv" style="margin-top:20px">
@@ -1285,6 +1286,32 @@ document.addEventListener("click",function(e){var t=e.target;
   return}
  var sl=t.closest(".rlSl");if(sl&&!t.closest(".rlSide")){var vv=sl.querySelector("video");if(vv){if(vv.paused)vv.play().catch(function(){});else vv.pause()}}});
 setTimeout(function(){rlsLoad().then(function(){var m=/[?&]reel=([^&#]+)/.exec(location.search);if(m)setTimeout(function(){rlsOpen(decodeURIComponent(m[1]))},900)})},900);
+/* ---------- 📤 कैलकुलेटर से एस्टीमेट (मेकिंग % नहीं, सिर्फ़ ₹) ---------- */
+function estData(){var G=SITE.gold,w=N($("gW").value),base=N($("gR").value),gold=gMet=="g",pu=gold?N(G.pu[gKt]):N(G.spu[gKt])/99.9*100,r=base*pu/100,g=w*r,mk=gold?N(G.mk):N(G.smk),m=g*mk/100,gs=(g+m)*N(G.gst)/100;
+return{gold:gold,kt:gold?gKt+"K":gKt,w:w,r:r,g:g,m:m,gst:N(G.gst),gs:gs,t:g+m+gs}}
+function estWho(){return ADV&&ADV.n?ADV.n+(ADV.w?" · 📞 "+String(ADV.w).slice(-10):""):"SK Jewellers"}
+function estText(d){var mt=d.gold?L("सोना","Gold"):L("चाँदी","Silver"),dt=new Date().toLocaleDateString(LANG=="en"?"en-IN":"hi-IN",{day:"numeric",month:"short",year:"numeric"});
+return"💎 *SK Jewellers — "+L("अनुमानित कीमत","Price estimate")+"*\n📅 "+dt+"\n\n"+mt+" "+d.kt+" · "+L("वज़न","Weight")+" "+g3(d.w)+" g\n"+L("रेट","Rate")+": "+inr(d.r,2)+"/g\n"+L(d.gold?"सोने की कीमत":"चाँदी की कीमत",mt+" value")+": "+inr(d.g)+"\n"+L("मेकिंग चार्ज","Making charges")+": "+inr(d.m)+"\nGST ("+d.gst+"%): "+inr(d.gs)+"\n*"+L("कुल अनुमानित","Estimated total")+": "+inr(d.t)+"*\n\n_"+L("* आज के भाव पर अनुमान; अंतिम कीमत डिज़ाइन व बिल के अनुसार।","* Estimate at today's rate; final price as per design & bill.")+"_\n— "+estWho()+"\n"+location.origin+location.pathname.replace(/index\.html$/,"")}
+function g3(v){return(+v||0).toFixed(3).replace(/\.?0+$/,"")}
+function estCanvas(d){return new Promise(function(res){var lg=new Image();lg.onload=lg.onerror=function(){var c=document.createElement("canvas");c.width=1080;c.height=1350;var x=c.getContext("2d"),F="'Tiro Devanagari Hindi', Poppins, sans-serif";
+ var gr=x.createLinearGradient(0,0,0,1350);gr.addColorStop(0,"#1a1206");gr.addColorStop(1,"#0b0907");x.fillStyle=gr;x.fillRect(0,0,1080,1350);x.strokeStyle="#b8862b";x.lineWidth=6;x.strokeRect(30,30,1020,1290);x.textAlign="center";
+ if(lg.naturalWidth){x.save();x.beginPath();x.arc(540,140,80,0,7);x.clip();x.drawImage(lg,460,60,160,160);x.restore()}
+ x.fillStyle="#e8bd52";x.font="800 64px "+F;x.fillText(L("अनुमानित कीमत","Price Estimate"),540,300);
+ x.fillStyle="#cdbb92";x.font="32px "+F;x.fillText(new Date().toLocaleString(LANG=="en"?"en-IN":"hi-IN",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}),540,350);
+ var mt=d.gold?L("सोना","Gold"):L("चाँदी","Silver"),rows=[[mt+" "+d.kt,g3(d.w)+" g"],[L("रेट (प्रति ग्राम)","Rate (per gram)"),inr(d.r,2)],[L(d.gold?"सोने की कीमत":"चाँदी की कीमत",mt+" value"),inr(d.g)],[L("मेकिंग चार्ज","Making charges"),inr(d.m)],["GST ("+d.gst+"%)",inr(d.gs)]];
+ x.fillStyle="rgba(255,255,255,.05)";x.fillRect(90,410,900,rows.length*96+20);
+ rows.forEach(function(r,i){var y=480+i*96;x.textAlign="left";x.fillStyle="#fff0b8";x.font="40px "+F;x.fillText(r[0],130,y);x.textAlign="right";x.fillStyle="#ffffff";x.font="700 42px Poppins, "+F;x.fillText(r[1],950,y);
+  if(i<rows.length-1){x.strokeStyle="rgba(232,189,82,.25)";x.lineWidth=2;x.beginPath();x.moveTo(130,y+36);x.lineTo(950,y+36);x.stroke()}});
+ var ty=410+rows.length*96+60;x.fillStyle="#e8bd52";x.fillRect(90,ty,900,130);x.textAlign="left";x.fillStyle="#1a1206";x.font="800 46px "+F;x.fillText(L("कुल अनुमानित","Estimated total"),130,ty+82);x.textAlign="right";x.font="800 60px Poppins, "+F;x.fillText(inr(d.t),950,ty+86);
+ x.textAlign="center";x.fillStyle="#9a8a66";x.font="28px "+F;x.fillText(L("* आज के भाव पर अनुमान; अंतिम कीमत डिज़ाइन, वज़न व बिल के अनुसार।","* Estimate at today's rate; final price as per design, weight & bill."),540,1160);
+ x.fillStyle="#e8bd52";x.font="700 42px "+F;x.fillText(estWho(),540,1230);x.fillStyle="#cdbb92";x.font="28px Poppins, sans-serif";x.fillText(location.host+location.pathname.replace(/[^\/]*$/,""),540,1285);
+ c.toBlob(function(b){res(b)},"image/png")};lg.src="icon-512.png"})}
+document.addEventListener("click",function(e){var t=e.target;
+ if(t.closest("#estTx")){var d=estData();if(!(d.t>0)){toast(L("पहले वज़न और रेट भरें","Enter weight and rate first"));return}var tx=estText(d);if(navigator.share)navigator.share({text:tx}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(tx),"_blank");return}
+ if(t.closest("#estSh")){var d2=estData();if(!(d2.t>0)){toast(L("पहले वज़न और रेट भरें","Enter weight and rate first"));return}var b=t.closest("#estSh");b.disabled=true;
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return estCanvas(d2)}).then(function(bl){b.disabled=false;var f=new File([bl],"SKJ_Estimate.png",{type:"image/png"}),tx=estText(d2);
+   if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:tx}).catch(function(){});
+   else{var u=URL.createObjectURL(bl);$("cardC").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b class="gt">📤 '+L("एस्टीमेट","Estimate")+'</b><button class="btn o sm" data-close type="button">✕</button></div><img src="'+u+'" style="width:100%;border-radius:12px"><div class="cta" style="justify-content:center"><a class="btn" href="'+u+'" download="SKJ_Estimate.png">⬇ '+L("डाउनलोड","Download")+'</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(tx)+'">💬 WhatsApp</a></div>';openOv("ovCard")}}).catch(function(){b.disabled=false})}});
 function rateCard(){posterMake()}
 $("cardBtn").onclick=rateCard;
 if(new URLSearchParams(location.search).get("card"))setTimeout(function(){var t=0,iv=setInterval(function(){if(g24()||++t>20){clearInterval(iv);rateCard()}},500)},800);
