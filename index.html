@@ -1326,7 +1326,7 @@ document.addEventListener("click",function(e){var t=e.target;
   else if(k=="share"){var tx="💎 SK Jewellers — "+(r.t||L("डिज़ाइन वीडियो","Design video"));if(navigator.share)navigator.share({title:tx,text:tx,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(u);toast(L("लिंक कॉपी हुआ","Link copied"))}catch(x){}}}
   return}
  var sl=t.closest(".rlSl");if(sl&&!t.closest(".rlSide")){var nowT=Date.now();if(nowT-RLS.tapT<320){clearTimeout(RLS.tapTm);RLS.tapT=0;rlsLike(true);return}RLS.tapT=nowT;clearTimeout(RLS.tapTm);RLS.tapTm=setTimeout(function(){var vv=sl.querySelector("video,iframe");if(vv){if(vv.tagName=="IFRAME"){var on=vv.dataset.pl=="1";ytCmd(vv,on?"pauseVideo":"playVideo");vv.dataset.pl=on?"":"1"}else if(vv.paused)vv.play().catch(function(){});else vv.pause()}},300)}});
-setTimeout(function(){rlsLoad().then(function(){var m=/[?&]reel=([^&#]+)/.exec(location.search);if(m)setTimeout(function(){rlsOpen(decodeURIComponent(m[1]))},900)})},900);
+setTimeout(function(){rlsLoad().then(function(){var m=/[?&]reel=([^&#]+)/.exec(location.search);if(m)setTimeout(function(){rlsOpen(decodeURIComponent(m[1]))},900);else if(/[?&]reels\b/.test(location.search)||location.hash=="#reels")setTimeout(function(){if(!$("gate").classList.contains("on"))rlsOpen()},900)})},900);
 /* ---------- 📤 कैलकुलेटर से एस्टीमेट (मेकिंग % नहीं, सिर्फ़ ₹) ---------- */
 function estData(){var G=SITE.gold,w=N($("gW").value),base=N($("gR").value),gold=gMet=="g",pu=gold?N(G.pu[gKt]):N(G.spu[gKt])/99.9*100,r=base*pu/100,g=w*r,mk=gold?N(G.mk):N(G.smk),m=g*mk/100,gs=(g+m)*N(G.gst)/100;
 return{gold:gold,kt:gold?gKt+"K":gKt,w:w,r:r,g:g,m:m,gst:N(G.gst),gs:gs,t:g+m+gs}}
