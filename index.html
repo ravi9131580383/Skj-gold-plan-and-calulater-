@@ -1107,7 +1107,7 @@ $("g_go").onclick=function(){var n=$("g_n").value.trim(),m=$("g_m").value.replac
 if(n.length<2){$("g_e").textContent=e?"Please enter your name":"कृपया अपना नाम लिखें";$("g_n").focus();return}
 if(!/^[6-9]\d{9}$/.test(m)||/^(\d)\1{9}$/.test(m)||m=="9876543210"||m=="1234567890"){$("g_e").textContent=e?"Enter a correct 10-digit mobile number":"सही 10 अंकों का मोबाइल नंबर लिखें";$("g_m").focus();return}
 var me2=Object.assign({},me,{n:n,m:m,c:c,reg:1,ts:Date.now(),pend:1});try{localStorage.setItem("skj_me",JSON.stringify(me2))}catch(x){}
-visSave(me2,true);wvSay(n);G.classList.remove("on");document.body.classList.remove("gated");toast((e?"Welcome, ":"स्वागत है, ")+n+" 🙏")}})();
+visSave(me2,true);wvSay(n);G.classList.remove("on");if(/[?&]reels\b/.test(location.search)||location.hash=="#reels")setTimeout(function(){rlsOpen()},1200);document.body.classList.remove("gated");toast((e?"Welcome, ":"स्वागत है, ")+n+" 🙏")}})();
 /* ---------- 🔍 स्टॉक की HD फ़ोटो ---------- */
 function phView(id){var it=(SHOP||[]).find(function(x){return x.id==id});if(!it)return;var pr=itemPrice(it);
  $("cardC").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b class="gt" style="font-size:17px;text-align:left">'+esc(it.name)+'</b><button class="btn o sm" data-close type="button">✕</button></div><div id="phBox" style="overflow:auto;max-height:68vh;border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch"><img id="phImg" src="'+it.thumb+'" alt="" style="width:100%;max-width:none;display:block;cursor:zoom-in"></div><p class="note" id="phSt" style="margin:6px 0">⏳ '+L("HD फ़ोटो आ रही है…","Loading HD photo…")+'</p>'+
