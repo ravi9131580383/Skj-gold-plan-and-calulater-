@@ -257,7 +257,7 @@ html[data-theme="blue"] .gt,html[data-theme="green"] .gt{background-image:linear
 .sit:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .sit .im{aspect-ratio:1/1;background:#fff center/cover no-repeat;position:relative}.sit .im .noimg{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;background:var(--in)}
 #rlOv{position:fixed;inset:0;z-index:200;background:#000;display:none}#rlOv.on{display:block}
-.rlFeed{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}.rlFeed::-webkit-scrollbar{display:none}
+.rlFeed{position:absolute;inset:0;overflow:hidden;touch-action:none;overscroll-behavior:none;scrollbar-width:none}.rlFeed::-webkit-scrollbar{display:none}
 .rlSl{position:relative;height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000 center/contain no-repeat;overflow:hidden}
 .rlv,.rlv video,.rlv iframe{position:absolute;inset:0;width:100%;height:100%}.rlv iframe{pointer-events:none;border:0}.rlv video{object-fit:contain;background:transparent}.rlSl.fill{background-size:cover}.rlSl.fill .rlv video{object-fit:cover}
 .rlc{position:absolute;inset:0;pointer-events:none}.rlb{position:absolute;background:linear-gradient(135deg,#1a1206,#3b2a0d 55%,#1a1206);display:flex;align-items:center;justify-content:center;color:#f3cf6b;font-weight:800;letter-spacing:.5px;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden}
@@ -1322,8 +1322,8 @@ function rlsOpen(id){rlsLoad().then(function(all){if(!all.length){toast(L("अ�
  var cats=["सभी"].concat(all.map(function(r){return r.c}).filter(function(v,i,a){return v&&a.indexOf(v)==i}));
  ov.innerHTML='<div class="rlTop"><button type="button" class="rlX" id="rlX">✕</button><div class="rlCh">'+(cats.length>2?cats.map(function(c){return'<button type="button" data-rlc="'+esc(c)+'" class="'+(c==RLS.cat?"on":"")+'">'+esc(c=="सभी"?L("सभी","All"):cN(c))+'</button>'}).join(""):'<b style="color:#f3cf6b">🎬 SK Jewellers</b>')+'</div></div><div class="rlFeed" id="rlFeed">'+
  RLS.list.map(rlsSlide).join("")+'</div>';
- ov.classList.add("on");document.body.style.overflow="hidden";var fd=$("rlFeed");
- if(RLS.io)RLS.io.disconnect();RLS.io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6)rlsGo(+e.target.getAttribute("data-i"))})},{root:fd,threshold:[.6]});
+ ov.classList.add("on");document.body.style.overflow="hidden";var fd=$("rlFeed");rlsSwipe(fd);
+ if(RLS.io)RLS.io.disconnect();RLS.io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6&&!RLS.drag&&!RLS.anim)rlsGo(+e.target.getAttribute("data-i"))})},{root:fd,threshold:[.6]});
  $$(".rlSl",fd).forEach(function(s){RLS.io.observe(s);rlsCover(s)});
  setTimeout(function(){fd.scrollTop=start*fd.clientHeight;rlsGo(start)},30);
  try{history.pushState({rl:1},"",location.pathname+location.search.replace(/([?&])reel=[^&]*&?/,"$1").replace(/[?&]$/,"")+"#reels")}catch(e){}})}
@@ -1335,8 +1335,19 @@ function rlsGo(i){RLS.i=i;RLS.userPause=false;var fd=$("rlFeed");if(!fd)return;i
   else if(k==i){v.muted=RLS.muted;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;RLS.muted=true;rlsSnd();v.play().catch(function(){})})}else{v.pause();try{v.currentTime=0}catch(e){}}}
  else if(v){if(v.tagName=="VIDEO"){v.pause();v.removeAttribute("src");v.load()}v.remove()}})}
 /* एक वीडियो ख़त्म → अगला; आख़िरी के बाद फिर पहला (लगातार) */
-function rlsNext(){var fd=$("rlFeed");if(!fd)return;if(RLS.adv===RLS.i)return;RLS.adv=RLS.i;if(RLS.i+1>=RLS.list.length)rlsMore();var n=RLS.i+1;fd.scrollTo({top:n*fd.clientHeight,behavior:"smooth"});
- setTimeout(function(){if(RLS.i!=n){fd.scrollTop=n*fd.clientHeight;rlsGo(n)}},900)}
+/* एक स्वाइप = ठीक एक वीडियो (अपना स्वाइप, ब्राउज़र का स्क्रॉल नहीं) */
+function rlsTo(n,instant){var fd=$("rlFeed");if(!fd)return;if(n<0)n=0;if(n>=RLS.list.length-1)rlsMore();n=Math.min(n,RLS.list.length-1);var H=fd.clientHeight;
+ if(RLS.anim)cancelAnimationFrame(RLS.anim);var from=fd.scrollTop,to=n*H,t0=performance.now(),D=instant?0:280;
+ var step=function(now){var k=D?Math.min(1,(now-t0)/D):1,e=1-Math.pow(1-k,3);fd.scrollTop=from+(to-from)*e;if(k<1)RLS.anim=requestAnimationFrame(step);else{RLS.anim=0;if(RLS.i!=n)rlsGo(n)}};RLS.anim=requestAnimationFrame(step)}
+function rlsSwipe(fd){var y0=0,t0=0,base=0,moved=false,on=false;
+ fd.addEventListener("touchstart",function(e){if(e.touches.length!=1)return;on=true;moved=false;RLS.drag=true;RLS.si=RLS.i;y0=e.touches[0].clientY;t0=Date.now();base=RLS.si*fd.clientHeight;if(RLS.anim){cancelAnimationFrame(RLS.anim);RLS.anim=0}},{passive:true});
+ fd.addEventListener("touchmove",function(e){if(!on)return;var dy=e.touches[0].clientY-y0;if(Math.abs(dy)>8)moved=true;if(moved){e.preventDefault();var lim=RLS.i==0&&dy>0?dy*.3:dy;fd.scrollTop=base-lim}},{passive:false});
+ var end=function(e){if(!on)return;on=false;RLS.drag=false;if(!moved)return;var ch=e.changedTouches&&e.changedTouches[0],dy=ch?ch.clientY-y0:0,v=Math.abs(dy)/Math.max(1,Date.now()-t0),H=fd.clientHeight,n=RLS.si;
+  if(dy<-H*.12||(dy<-25&&v>.2))n=RLS.si+1;else if(dy>H*.12||(dy>25&&v>.2))n=RLS.si-1;rlsTo(n)};fd.addEventListener("touchend",end,{passive:true});fd.addEventListener("touchcancel",end,{passive:true});
+ fd.addEventListener("wheel",function(e){e.preventDefault();var nowT=Date.now();if(nowT-(RLS.wh||0)<450||Math.abs(e.deltaY)<15)return;RLS.wh=nowT;rlsTo(RLS.i+(e.deltaY>0?1:-1))},{passive:false})}
+addEventListener("keydown",function(e){var ov=$("rlOv");if(!ov||!ov.classList.contains("on"))return;if(e.key=="ArrowDown"||e.key=="PageDown"){e.preventDefault();rlsTo(RLS.i+1)}else if(e.key=="ArrowUp"||e.key=="PageUp"){e.preventDefault();rlsTo(RLS.i-1)}else if(e.key=="Escape")rlsClose()});
+addEventListener("resize",function(){var fd=$("rlFeed");if(fd&&!RLS.anim)fd.scrollTop=RLS.i*fd.clientHeight});
+function rlsNext(){if(RLS.adv===RLS.i)return;RLS.adv=RLS.i;rlsTo(RLS.i+1)}
 /* निगरानी: वीडियो ख़त्म/अटका तो आगे बढ़ाओ */
 setInterval(function(){var ov=$("rlOv");if(!ov||!ov.classList.contains("on"))return;var s=$$(".rlSl")[RLS.i],v=s&&s.querySelector("video");if(!v)return;
  if(v.ended||(v.duration&&v.currentTime>=v.duration-0.3&&!v.loop)){rlsNext();return}
