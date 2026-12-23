@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 calc(90px + env(safe-area
 .ov .card{width:min(440px,100%);max-height:90vh;overflow:auto}
 .lgo a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--tx);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;transition:.2s;background:var(--in)}.lgo a:hover{border-color:var(--gold)}
 .lgo a b{color:var(--gold);display:block}.lgo .i{font-size:30px}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#1a1204;padding:10px 18px;border-radius:24px;font-weight:600;z-index:99}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#1a1204;padding:10px 18px;border-radius:24px;font-weight:600;z-index:400}
 
 .hero{color:#f6ecd2}.hero .note{color:#cdbb92}
 .hbt{background:transparent;border:1px solid var(--gold2);color:var(--gold);border-radius:20px;height:36px;min-width:42px;padding:0 10px;font:700 13px Poppins;cursor:pointer}
@@ -265,6 +265,7 @@ html[data-theme="blue"] .gt,html[data-theme="green"] .gt{background-image:linear
 .rlX{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px}
 .rlCh{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.rlCh::-webkit-scrollbar{display:none}.rlCh button{flex:0 0 auto;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;border-radius:16px;padding:5px 12px;font-size:13px}.rlCh button.on{background:#f3cf6b;color:#1a1206;border-color:#f3cf6b}
 .rlSide{position:absolute;right:10px;bottom:calc(110px + env(safe-area-inset-bottom,0px));z-index:2;display:flex;flex-direction:column;gap:14px}.rlSide button{width:50px;height:50px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.rlSide small{font-size:10px;margin-top:2px}
+.rlLk.on{background:rgba(220,30,60,.35)!important}.rlBig{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) scale(.4);font-size:110px;z-index:4;pointer-events:none;animation:rlB .9s ease forwards}@keyframes rlB{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
 .rlInfo{position:absolute;left:0;right:70px;bottom:0;z-index:2;padding:40px 14px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;display:flex;flex-direction:column;gap:3px}.rlInfo b{font-size:16px}.rlInfo small{opacity:.8}.rlTap{font-size:11px;opacity:.6}
 .sit .lc{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sit .lc.tr{background:rgba(196,110,0,.92)}.sit .cf{position:absolute;right:6px;top:6px;background:rgba(255,255,255,.92);color:#7a5a12;font-size:10px;padding:2px 6px;border-radius:8px}
 .sit .hu{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.72);color:#ffe9a0;font-size:11px;padding:2px 8px;border-radius:10px}
@@ -886,7 +887,7 @@ if(n&&w.length>=10){q.delete("r");ADV={n:n.slice(0,40),w:w.slice(-12),ts:Date.no
 else{try{var c=JSON.parse(localStorage.getItem("skj_adv")||"null");if(c&&Date.now()-c.ts<90*864e5)ADV=c}catch(e){}}})();
 function adminWa(){var w=String(SITE.wa||"").replace(/\D/g,"");if(!w){var ph=PROF.find(function(x){return/whats|व्हाट्स|मोबाइल|फोन|phone|mobile/i.test(x.l)&&/\d{10}/.test(String(x.v).replace(/\D/g,""))});if(ph)w=String(ph.v).replace(/\D/g,"")}return w}
 function waTo(){var w=ADV?ADV.w:adminWa();if(w&&w.length==10)w="91"+w;return w}
-function waSend(t){var w=waTo();if(!w){toast(L("WhatsApp नंबर सेट नहीं है — Admin सेटिंग में डालें","WhatsApp number not set"));return}open("https://wa.me/"+w+"?text="+encodeURIComponent(t),"_blank")}
+function waSend(t){var w=waTo(),u="https://wa.me/"+(w||"")+"?text="+encodeURIComponent(t);var o=null;try{o=open(u,"_blank")}catch(e){}if(!o)location.href=u}
 function L(h,e){return LANG=="en"?e:h}
 function drawAdv(){var b=$("advBox");if(!b)return;b.innerHTML=ADV?'<span class="adv">🤝 '+L("आपके सलाहकार","Your advisor")+': <b>'+esc(ADV.n)+'</b></span>':""}
 /* ---------- उपलब्ध गहने (स्टॉक) ---------- */
@@ -1248,7 +1249,22 @@ function achOpen(i){if(!ACH){toast(L("अभी कोई सूची नही
 document.addEventListener("click",function(e){if(e.target.closest("#achBan"))achOpen()});
 setTimeout(achLoad,600);
 /* ---------- 🎬 डिज़ाइन वीडियो — रील प्लेयर ---------- */
-var RLS={doc:null,list:[],cat:"सभी",i:0,muted:true,io:null,loading:null};
+var RLS={doc:null,list:[],cat:"सभी",i:0,muted:true,io:null,loading:null,cnt:{},tapT:0,tapTm:0};
+/* ❤️ लाइक: गिनती सबको (बिना निजी जानकारी), किसने किया — सिर्फ़ ERP में */
+function rlsMe(){try{return JSON.parse(localStorage.getItem("skj_me")||"{}")}catch(e){return{}}}
+function rlsLikes(){try{return JSON.parse(localStorage.getItem("skj_likes")||"{}")}catch(e){return{}}}
+function rlsLiked(id){return!!rlsLikes()[id]}
+function rlsH(m){var h=5381;m=String(m);for(var i=0;i<m.length;i++)h=((h*33)^m.charCodeAt(i))>>>0;return h.toString(36)+"sk"}
+function rlsCount(id){if(RLS.cnt[id]!=null){rlsCntDraw(id);return}fb().then(function(){var F=C.Fs;return F.getCountFromServer(F.query(F.collection(C.db,"reellikes"),F.where("r","==",id),F.where("on","==",true)))}).then(function(s){RLS.cnt[id]=s.data().count;rlsCntDraw(id)}).catch(function(){})}
+function rlsCntDraw(id){$$('[data-lc="'+id+'"]').forEach(function(e){var n=RLS.cnt[id]||0;e.textContent=n?n:""})}
+function rlsLike(force){var r=RLS.list[RLS.i];if(!r)return;var me=rlsMe(),m=String(me.m||"").replace(/\D/g,"").slice(-10),L0=rlsLikes(),on=force===true?true:!L0[r.id];if(force===true&&L0[r.id])return rlsHeart();
+ if(on)L0[r.id]=1;else delete L0[r.id];try{localStorage.setItem("skj_likes",JSON.stringify(L0))}catch(e){}
+ RLS.cnt[r.id]=Math.max(0,(RLS.cnt[r.id]||0)+(on?1:-1));rlsCntDraw(r.id);
+ $$(".rlSl")[RLS.i].querySelectorAll(".rlLk").forEach(function(b){b.classList.toggle("on",on);b.querySelector(".hz").textContent=on?"❤️":"🤍"});if(on)rlsHeart();
+ var sid=String(r.id).replace(/[^A-Za-z0-9_]/g,"_").slice(0,40),now=Date.now();
+ fb().then(function(){var F=C.Fs,w=[F.setDoc(F.doc(C.db,"reellikes",sid+"_"+rlsH(m||me.n||"anon")),{r:r.id,on:on,ts:now})];
+  if(/^[6-9]\d{9}$/.test(m))w.push(F.setDoc(F.doc(C.db,"likers",sid+"_"+m),{r:r.id,t:String(r.t||"").slice(0,60),c:String(r.c||"").slice(0,30),n:String(me.n||"").slice(0,60),m:m,on:on,ts:now}));return Promise.all(w)}).catch(function(){})}
+function rlsHeart(){var s=$$(".rlSl")[RLS.i];if(!s)return;var h=document.createElement("div");h.className="rlBig";h.textContent="❤️";s.appendChild(h);setTimeout(function(){h.remove()},900)}
 function rlsBase(){return String((RLS.doc&&RLS.doc.base)||"").replace(/\/+$/,"")}
 function rlsLoad(){if(RLS.loading)return RLS.loading;
 var fs=fb().then(function(){return gd("public","reels")}).then(function(sn){return sn.exists()?sn.data():{}}).catch(function(){return{}}),
@@ -1272,13 +1288,13 @@ function rlsOpen(id){rlsLoad().then(function(all){if(!all.length){toast(L("अ�
  var ov=$("rlOv");if(!ov){ov=document.createElement("div");ov.id="rlOv";document.body.appendChild(ov)}
  var cats=["सभी"].concat(all.map(function(r){return r.c}).filter(function(v,i,a){return v&&a.indexOf(v)==i}));
  ov.innerHTML='<div class="rlTop"><button type="button" class="rlX" id="rlX">✕</button><div class="rlCh">'+(cats.length>2?cats.map(function(c){return'<button type="button" data-rlc="'+esc(c)+'" class="'+(c==RLS.cat?"on":"")+'">'+esc(c=="सभी"?L("सभी","All"):cN(c))+'</button>'}).join(""):'<b style="color:#f3cf6b">🎬 SK Jewellers</b>')+'</div></div><div class="rlFeed" id="rlFeed">'+
- RLS.list.map(function(r,i){return'<section class="rlSl" data-i="'+i+'" style="background-image:url('+esc(rlsPoster(r))+')"><div class="rlv"></div><div class="rlc"></div><div class="rlSide"><button type="button" data-rla="snd">'+(RLS.muted?"🔇":"🔊")+'</button><button type="button" data-rla="ask">💬<small>'+L("पूछें","Ask")+'</small></button><button type="button" data-rla="share">📤<small>'+L("शेयर","Share")+'</small></button></div><div class="rlInfo"><b>'+esc(r.t||L("डिज़ाइन","Design"))+'</b><small>'+(r.c?esc(cN(r.c))+" · ":"")+(i+1)+" / "+RLS.list.length+'</small><span class="rlTap">'+L("ऊपर स्वाइप करें — अगला वीडियो","Swipe up for next")+'</span></div></section>'}).join("")+'</div>';
+ RLS.list.map(function(r,i){return'<section class="rlSl" data-i="'+i+'" style="background-image:url('+esc(rlsPoster(r))+')"><div class="rlv"></div><div class="rlc"></div><div class="rlSide"><button type="button" data-rla="like" class="rlLk'+(rlsLiked(r.id)?" on":"")+'"><span class="hz">'+(rlsLiked(r.id)?"❤️":"🤍")+'</span><small class="lkc" data-lc="'+esc(r.id)+'">'+(RLS.cnt[r.id]!=null?RLS.cnt[r.id]:"")+'</small></button><button type="button" data-rla="snd">'+(RLS.muted?"🔇":"🔊")+'</button><button type="button" data-rla="ask">💬<small>'+L("पूछें","Ask")+'</small></button><button type="button" data-rla="share">📤<small>'+L("शेयर","Share")+'</small></button></div><div class="rlInfo"><b>'+esc(r.t||L("डिज़ाइन","Design"))+'</b><small>'+(r.c?esc(cN(r.c))+" · ":"")+(i+1)+" / "+RLS.list.length+'</small><span class="rlTap">'+L("ऊपर स्वाइप करें — अगला वीडियो","Swipe up for next")+'</span></div></section>'}).join("")+'</div>';
  ov.classList.add("on");document.body.style.overflow="hidden";var fd=$("rlFeed");
  if(RLS.io)RLS.io.disconnect();RLS.io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6)rlsGo(+e.target.getAttribute("data-i"))})},{root:fd,threshold:[.6]});
  $$(".rlSl",fd).forEach(function(s){RLS.io.observe(s);rlsCover(s)});
  setTimeout(function(){fd.scrollTop=start*fd.clientHeight;rlsGo(start)},30);
  try{history.pushState({rl:1},"",location.pathname+location.search.replace(/([?&])reel=[^&]*&?/,"$1").replace(/[?&]$/,"")+"#reels")}catch(e){}})}
-function rlsGo(i){RLS.i=i;var fd=$("rlFeed");if(!fd)return;$$(".rlSl",fd).forEach(function(s){var k=+s.getAttribute("data-i"),r=RLS.list[k],box=s.querySelector(".rlv"),v=box.querySelector("video,iframe");
+function rlsGo(i){RLS.i=i;var fd=$("rlFeed");if(!fd)return;if(RLS.list[i])rlsCount(RLS.list[i].id);$$(".rlSl",fd).forEach(function(s){var k=+s.getAttribute("data-i"),r=RLS.list[k],box=s.querySelector(".rlv"),v=box.querySelector("video,iframe");
  if(Math.abs(k-i)<=1){if(!v){if(r.yt){v=document.createElement("iframe");v.src="https://www.youtube-nocookie.com/embed/"+r.yt+"?playsinline=1&rel=0&modestbranding=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&mute=1&enablejsapi=1&autoplay="+(k==i?1:0)+"&origin="+encodeURIComponent(location.origin);
    v.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");v.setAttribute("frameborder","0");v.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none";v.onload=function(){var f=v;try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:k,channel:"widget"}),"*")}catch(e){}setTimeout(function(){if(+s.getAttribute("data-i")==RLS.i){ytCmd(f,"playVideo");ytCmd(f,RLS.muted?"mute":"unMute")}},400)};box.appendChild(v)}
   else{v=document.createElement("video");v.src=rlsU(r,r.k);v.playsInline=true;v.setAttribute("playsinline","");v.loop=RLS.list.length<2;v.muted=RLS.muted;v.preload=k==i?"auto":"metadata";if(r.p)v.poster=rlsU(r,r.p);v.addEventListener("ended",function(){if(+s.getAttribute("data-i")==RLS.i)rlsNext()});box.appendChild(v)}}
@@ -1298,11 +1314,12 @@ document.addEventListener("click",function(e){var t=e.target;
  if(t.closest("#rlX")){rlsClose();return}
  var c=t.closest("[data-rlc]");if(c){RLS.cat=c.getAttribute("data-rlc");rlsOpen();return}
  var a=t.closest("[data-rla]");if(a){var r=RLS.list[RLS.i],k=a.getAttribute("data-rla"),u=location.origin+location.pathname+"?reel="+encodeURIComponent(r.id)+(ADV&&ADV.w?"&r="+(+String(ADV.w).slice(-10)).toString(36):"");
+  if(k=="like"){rlsLike();return}
   if(k=="snd"){RLS.muted=!RLS.muted;var v=$$(".rlSl")[RLS.i];v=v&&v.querySelector("video,iframe");if(v){if(v.tagName=="IFRAME"){ytCmd(v,RLS.muted?"mute":"unMute");ytCmd(v,"playVideo")}else{v.muted=RLS.muted;if(v.paused)v.play().catch(function(){})}}rlsSnd()}
   else if(k=="ask")waSend(L("नमस्ते, मुझे यह डिज़ाइन चाहिए: ","Hello, I want this design: ")+(r.t||"")+(r.c?" ("+r.c+")":"")+"\n"+u);
   else if(k=="share"){var tx="💎 SK Jewellers — "+(r.t||L("डिज़ाइन वीडियो","Design video"));if(navigator.share)navigator.share({title:tx,text:tx,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(u);toast(L("लिंक कॉपी हुआ","Link copied"))}catch(x){}}}
   return}
- var sl=t.closest(".rlSl");if(sl&&!t.closest(".rlSide")){var vv=sl.querySelector("video,iframe");if(vv){if(vv.tagName=="IFRAME"){var on=vv.dataset.pl=="1";ytCmd(vv,on?"pauseVideo":"playVideo");vv.dataset.pl=on?"":"1"}else if(vv.paused)vv.play().catch(function(){});else vv.pause()}}});
+ var sl=t.closest(".rlSl");if(sl&&!t.closest(".rlSide")){var nowT=Date.now();if(nowT-RLS.tapT<320){clearTimeout(RLS.tapTm);RLS.tapT=0;rlsLike(true);return}RLS.tapT=nowT;clearTimeout(RLS.tapTm);RLS.tapTm=setTimeout(function(){var vv=sl.querySelector("video,iframe");if(vv){if(vv.tagName=="IFRAME"){var on=vv.dataset.pl=="1";ytCmd(vv,on?"pauseVideo":"playVideo");vv.dataset.pl=on?"":"1"}else if(vv.paused)vv.play().catch(function(){});else vv.pause()}},300)}});
 setTimeout(function(){rlsLoad().then(function(){var m=/[?&]reel=([^&#]+)/.exec(location.search);if(m)setTimeout(function(){rlsOpen(decodeURIComponent(m[1]))},900)})},900);
 /* ---------- 📤 कैलकुलेटर से एस्टीमेट (मेकिंग % नहीं, सिर्फ़ ₹) ---------- */
 function estData(){var G=SITE.gold,w=N($("gW").value),base=N($("gR").value),gold=gMet=="g",pu=gold?N(G.pu[gKt]):N(G.spu[gKt])/99.9*100,r=base*pu/100,g=w*r,mk=gold?N(G.mk):N(G.smk),m=g*mk/100,gs=(g+m)*N(G.gst)/100;
