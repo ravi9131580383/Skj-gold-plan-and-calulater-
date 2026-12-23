@@ -1068,7 +1068,7 @@ var hi=vs.find(function(x){return /^hi/i.test(x.lang)&&/google|lekha|swara|kalpa
 if(en){parts=wvText(n);v=ein}else if(hi||!vs.length){parts=wvText(n);v=hi}else{parts=wvLat(n);v=ein||vs.find(function(x){return /^en/i.test(x.lang)})}
 var lang=v?v.lang:(en||(!hi&&vs.length)?"en-IN":"hi-IN");
 /* आवाज़ "SK" को "सक" न पढ़े — अक्षर अलग-अलग बोलें */
-var devn=/^hi/i.test(lang);parts=parts.map(function(t){return String(t).replace(/SK Jewellers/g,devn?"एस के ज्वेलर्स":"S. K. Jewellers").replace(/\bSK\b/g,devn?"एस के":"S. K.").replace(/HUID/g,devn?"एच यू आई डी":"H. U. I. D.")});
+var devn=/^hi/i.test(lang);parts=parts.map(function(t){return String(t).replace(/SK Jewellers/g,devn?"एस. के. ज्वेलर्स":"S. K. Jewellers").replace(/\bSK\b/g,devn?"एस. के.":"S. K.").replace(/HUID/g,devn?"एच यू आई डी":"H. U. I. D.")});
 WV.st=0;var go=function(){WVQ=parts.map(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang=lang;if(v)u.voice=v;u.rate=1;u.pitch=1;u.volume=1;
  u.onstart=function(){if(!WV.st){WV.st=1;try{sessionStorage.setItem("skj_wv","1")}catch(e){}}wvPill(1)};
  if(i==parts.length-1)u.onend=function(){clearInterval(WVK);wvPill(0)};
@@ -1388,6 +1388,8 @@ function drawAll(){drawPlan();solve();if(!drawAll.d){drawAll.d=1;$("tgt").value=
 tgtChips();drawAll();reveal(document);gFill();if(LANG=="en")applyLang();else drawTh();
 liveRefresh();setInterval(function(){if(!document.hidden)liveRefresh()},600000);
 loadCloud();loadShop();drawAdv();drawTeam();xCalc();setMode();
-if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update()}catch(e){}}).catch(function(){})});
+/* नया वर्ज़न आते ही (खुलने के पहले 15 सेकंड में) एक बार अपने-आप रीफ़्रेश, ताकि पुरानी फ़ाइल न चले */
+var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",function(){try{if(hadSW&&performance.now()<15000&&!sessionStorage.getItem("skj_swrl")){sessionStorage.setItem("skj_swrl","1");location.reload()}}catch(e){}})}
 })();
 </script></body></html>
