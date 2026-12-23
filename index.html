@@ -615,7 +615,16 @@ body.app #tabbar button{min-height:52px;font-size:10.5px}
 <div class="rv">
 <h3 class="gt" style="font-size:24px" data-en="In this video">इस वीडियो में</h3>
 <ul class="chk"><li data-en="Benefits of buying gold">सोना खरीदने के फ़ायदे</li><li data-en="The carat trick and your loss">कैरेट का धोखा और नुकसान का हिसाब</li><li data-en="BIS Hallmark + HUID guideline">BIS Hallmark + HUID की गाइडलाइन</li><li>Gold Packages: 1.5g · 3g · 7.5g · 15g</li><li data-en="4 income types with examples">4 तरह की इनकम और उदाहरण</li><li data-en="Tour and stage recognition">Tour और Stage Recognition</li></ul>
-<div class="cta"><a class="btn" href="#earn" data-en="💰 Calculate yours">💰 अपना हिसाब लगाएँ</a><button class="btn o" id="shareSite" type="button" data-en="📤 Share site">📤 साइट शेयर करें</button></div>
+<div class="cta"><a class="btn" href="#earn" data-en="💰 Calculate yours">💰 अपना हिसाब लगाएँ</a><button class="btn o" type="button" data-vshare="plan" data-vname="SKJ_Plan_Video.mp4" data-en="📤 Send video">📤 वीडियो भेजें</button><button class="btn o" id="shareSite" type="button" data-en="📤 Share site">📤 साइट शेयर करें</button></div>
+</div>
+</div>
+<div class="vg" style="margin-top:34px">
+<div class="vid rv vid916" style="max-width:300px;margin:0 auto;aspect-ratio:9/16;padding:0;height:auto"><video id="vid2" controls playsinline preload="none" poster="kharidar.jpg" style="position:static;width:100%;height:100%;object-fit:cover;display:block"><source src="kharidar.mp4" type="video/mp4"></video></div>
+<div class="rv">
+<h3 class="gt" style="font-size:24px" data-en="Buyer benefits — 52 sec">ख़रीदार के फ़ायदे — 52 सेकंड</h3>
+<ul class="chk"><li data-en="Pure hallmarked gold — package from 1.5 g">शुद्ध हॉलमार्क सोना — पैकेज 1.5 ग्राम से</li><li data-en="50% gold coupon on next purchase*">50% गोल्ड कूपन — अगली ख़रीद पर*</li><li data-en="Accident insurance up to ₹5 lakh*">₹5 लाख तक दुर्घटना बीमा*</li><li data-en="Why SK Jewellers — HUID, live rate, QR bills">SK Jewellers ही क्यों — HUID, लाइव भाव, QR बिल</li></ul>
+<div class="cta"><button class="btn" type="button" data-vshare="kharidar.mp4" data-vname="SKJ_Kharidar_Ke_Fayde.mp4" data-en="📤 Send video">📤 वीडियो भेजें</button><a class="btn o" href="kharidar.mp4" download="SKJ_Kharidar_Ke_Fayde.mp4" data-en="⬇ Download">⬇ डाउनलोड</a></div>
+<p class="note" data-en="'Send video' sends the video file itself on WhatsApp — no link needed.">"वीडियो भेजें" से वीडियो फ़ाइल ख़ुद WhatsApp पर जाती है — कोई लिंक नहीं।</p>
 </div>
 </div>
 <div id="docsW" style="display:none;margin-top:34px"><h3 class="gt" style="font-size:22px" data-en="📄 Plan &amp; design files">📄 प्लान और डिज़ाइन फ़ाइलें</h3><div class="docs" id="docs"></div></div>
@@ -1353,6 +1362,17 @@ document.addEventListener("click",function(e){var t=e.target;
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){return estCanvas(d2)}).then(function(bl){b.disabled=false;var f=new File([bl],"SKJ_Estimate.png",{type:"image/png"}),tx=estText(d2);
    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:tx}).catch(function(){});
    else{var u=URL.createObjectURL(bl);$("cardC").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b class="gt">📤 '+L("एस्टीमेट","Estimate")+'</b><button class="btn o sm" data-close type="button">✕</button></div><img src="'+u+'" style="width:100%;border-radius:12px"><div class="cta" style="justify-content:center"><a class="btn" href="'+u+'" download="SKJ_Estimate.png">⬇ '+L("डाउनलोड","Download")+'</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(tx)+'">💬 WhatsApp</a></div>';openOv("ovCard")}}).catch(function(){b.disabled=false})}});
+/* 📤 वीडियो फ़ाइल ख़ुद भेजें (लिंक नहीं) */
+var VSH={};
+function vshSrc(k){if(k!="plan")return k;var v=$("vidEl"),so=v&&v.querySelector("source");return so&&so.getAttribute("src")||""}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-vshare]");if(!b)return;var u=vshSrc(b.getAttribute("data-vshare")),nm=b.getAttribute("data-vname")||"SKJ_Video.mp4";
+ if(!u||!/\.mp4(\?|$)/i.test(u)){var lk=$("vidBox").querySelector("iframe");var url=lk?lk.src.replace("/embed/","/watch?v=").split("?")[0]:location.href;if(navigator.share)navigator.share({url:url}).catch(function(){});return}
+ var share=function(bl){var f=new File([bl],nm,{type:"video/mp4"});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});
+  var a=document.createElement("a"),o=URL.createObjectURL(bl);a.href=o;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(o)},20000);toast(L("वीडियो डाउनलोड हुआ — WhatsApp में 📎 से भेजें","Downloaded — send it from WhatsApp 📎"));return Promise.resolve()};
+ if(VSH[u]&&VSH[u].bl){share(VSH[u].bl).catch(function(){});return}
+ var t0=b.innerHTML;b.disabled=true;b.innerHTML="⏳ "+L("वीडियो तैयार हो रहा है…","Preparing video…");
+ VSH[u]=VSH[u]||{};fetch(u).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){VSH[u].bl=bl;b.disabled=false;
+  share(bl).then(function(){b.innerHTML=t0}).catch(function(){b.innerHTML="📤 "+L("तैयार — अब भेजें","Ready — tap to send");b.classList.add("pulse")})}).catch(function(){b.disabled=false;b.innerHTML=t0;toast(L("वीडियो नहीं मिला — इंटरनेट जाँचें","Couldn't load video"))})});
 function rateCard(){posterMake()}
 $("cardBtn").onclick=rateCard;
 if(new URLSearchParams(location.search).get("card"))setTimeout(function(){var t=0,iv=setInterval(function(){if(g24()||++t>20){clearInterval(iv);rateCard()}},500)},800);
