@@ -259,7 +259,7 @@ html[data-theme="blue"] .gt,html[data-theme="green"] .gt{background-image:linear
 #rlOv{position:fixed;inset:0;z-index:200;background:#000;display:none}#rlOv.on{display:block}
 .rlFeed{position:absolute;inset:0;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}.rlFeed::-webkit-scrollbar{display:none}
 .rlSl{position:relative;height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000 center/contain no-repeat;overflow:hidden}
-.rlv,.rlv video,.rlv iframe{position:absolute;inset:0;width:100%;height:100%}.rlv iframe{pointer-events:none;border:0}.rlv video{object-fit:contain;background:transparent}
+.rlv,.rlv video,.rlv iframe{position:absolute;inset:0;width:100%;height:100%}.rlv iframe{pointer-events:none;border:0}.rlv video{object-fit:contain;background:transparent}.rlSl.fill{background-size:cover}.rlSl.fill .rlv video{object-fit:cover}
 .rlc{position:absolute;inset:0;pointer-events:none}.rlb{position:absolute;background:linear-gradient(135deg,#1a1206,#3b2a0d 55%,#1a1206);display:flex;align-items:center;justify-content:center;color:#f3cf6b;font-weight:800;letter-spacing:.5px;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden}
 .rlTop{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px;background:linear-gradient(rgba(0,0,0,.65),transparent)}
 .rlX{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px}
@@ -1285,9 +1285,27 @@ RLS.loading=Promise.all([fs,gh]).then(function(a){var d=a[0]||{},o=d.gho||{};RLS
 function rlsU(r,k){return r.gh?k:rlsBase()+"/"+k}
 function rlsPoster(r){return r.yt?"https://i.ytimg.com/vi/"+r.yt+"/hqdefault.jpg":(r.p?rlsU(r,r.p):"")}
 function ytCmd(f,fn,a){try{f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:a||[]}),"*")}catch(e){}}
+function rlsFill(r){return!r.yt&&(r.h||16)/(r.w||9)>=1.6}
+function rlsSlide(r,i){return'<section class="rlSl'+(rlsFill(r)?" fill":"")+'" data-i="'+i+'" style="background-image:url('+esc(rlsPoster(r))+')"><div class="rlv"></div><div class="rlc"></div><div class="rlSide"><button type="button" data-rla="like" class="rlLk'+(rlsLiked(r.id)?" on":"")+'"><span class="hz">'+(rlsLiked(r.id)?"❤️":"🤍")+'</span><small class="lkc" data-lc="'+esc(r.id)+'">'+(RLS.cnt[r.id]!=null?RLS.cnt[r.id]:"")+'</small></button><button type="button" data-rla="snd">'+(RLS.muted?"🔇":"🔊")+'</button><button type="button" data-rla="ask">💬<small>'+L("पूछें","Ask")+'</small></button><button type="button" data-rla="share">📤<small>'+L("शेयर","Share")+'</small></button></div><div class="rlInfo"><b>'+esc(r.t||L("डिज़ाइन","Design"))+'</b><small>'+(r.c?esc(cN(r.c)):"")+' <span class="rlVw" data-vw="'+esc(r.id)+'">'+rlsVwTxt(r.id)+'</span></small><span class="rlTap">'+L("ऊपर स्वाइप करें — अगला वीडियो","Swipe up for next")+'</span></div></section>'}
+/* 👁 व्यू: हर फ़ोन से एक वीडियो कितनी बार चला (n) और कितने लोगों ने देखा (u) */
+RLS.vw={};RLS.seen={};
+function rlsK(n){n=+n||0;return n>=1e5?(n/1e5).toFixed(1).replace(/\.0$/,"")+"L":n>=1000?(n/1000).toFixed(1).replace(/\.0$/,"")+"K":String(n)}
+function rlsVwTxt(id){var v=RLS.vw[id];return v&&v.n?"· 👁 "+rlsK(v.n)+" "+L("बार देखा","views"):""}
+function rlsVwDraw(id){$$('[data-vw="'+id+'"]').forEach(function(e){e.textContent=rlsVwTxt(id)})}
+function rlsSid(id){return String(id).replace(/[^A-Za-z0-9_]/g,"_").slice(0,40)}
+function rlsVwGet(id){if(RLS.vw[id])return;RLS.vw[id]={n:0,u:0};fb().then(function(){return C.Fs.getDoc(C.Fs.doc(C.db,"reelviews",rlsSid(id)))}).then(function(sn){if(sn.exists()){var d=sn.data();RLS.vw[id].n=Math.max(RLS.vw[id].n,+d.n||0);RLS.vw[id].u=+d.u||0;rlsVwDraw(id)}}).catch(function(){})}
+function rlsView(id){if(RLS.seen[id])return;RLS.seen[id]=1;var dv=rlsLS("skj_rlseen")||{},first=!dv[id];if(first){dv[id]=1;rlsLS("skj_rlseen",dv)}
+ RLS.vw[id]=RLS.vw[id]||{n:0,u:0};RLS.vw[id].n++;rlsVwDraw(id);
+ fb().then(function(){var F=C.Fs;return F.setDoc(F.doc(C.db,"reelviews",rlsSid(id)),{r:String(id).slice(0,40),n:F.increment(1),u:F.increment(first?1:0)},{merge:true})}).catch(function(){})}
+/* अंतहीन रील: सूची ख़त्म होने से पहले नया रैंडम क्रम नीचे जुड़ता है */
+function rlsMore(){var fd=$("rlFeed");if(!fd||!RLS.base||!RLS.base.length)return;var last=RLS.list[RLS.list.length-1],nw=RLS.base.slice();
+ for(var i=nw.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=nw[i];nw[i]=nw[j];nw[j]=t}
+ if(nw.length>1&&last&&nw[0].id==last.id)nw.push(nw.shift());var st=RLS.list.length;RLS.list=RLS.list.concat(nw);
+ fd.insertAdjacentHTML("beforeend",nw.map(function(r,k){return rlsSlide(r,st+k)}).join(""));
+ $$(".rlSl",fd).slice(st).forEach(function(s){RLS.io.observe(s);rlsCover(s)})}
 function rlsBrand(r,X,Y,W,H){var x=X+r[0]*W,y=Y+r[1]*H,w=r[2]*W,h=r[3]*H,fs=Math.max(9,Math.min(h*.5,w/7.5));
 return'<div class="rlb" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px;font-size:'+fs+'px">💎 SK Jewellers</div>'}
-function rlsFit(el,r){var W=el.clientWidth,H=el.clientHeight,a=(r.w||9)/(r.h||16),dw,dh;if(W/H>a){dh=H;dw=H*a}else{dw=W;dh=W/a}return{x:(W-dw)/2,y:(H-dh)/2,w:dw,h:dh}}
+function rlsFit(el,r){var W=el.clientWidth,H=el.clientHeight,a=(r.w||9)/(r.h||16),dw,dh,fill=rlsFill(r);if((W/H>a)!=fill){dh=H;dw=H*a}else{dw=W;dh=W/a}return{x:(W-dw)/2,y:(H-dh)/2,w:dw,h:dh}}
 function rlsCover(sl){var r=RLS.list[+sl.getAttribute("data-i")];if(!r)return;var f=rlsFit(sl,r),c=sl.querySelector(".rlc");c.innerHTML=(r.r||[]).map(function(x){return rlsBrand(x,f.x,f.y,f.w,f.h)}).join("");
 /* नीचे की पट्टी हो तो नाम और बटन उसके ऊपर */
 var top=sl.clientHeight;(r.r||[]).forEach(function(x){if(x[1]+x[3]>.75)top=Math.min(top,f.y+x[1]*f.h)});var gap=sl.clientHeight-top,inf=sl.querySelector(".rlInfo"),sd=sl.querySelector(".rlSide");if(inf)inf.style.bottom=gap>0?gap+"px":"";if(sd)sd.style.bottom=gap>0?(gap+90)+"px":""}
@@ -1300,24 +1318,29 @@ function rlsOrder(all){var ids=all.map(function(r){return r.id}),ord=(rlsLS("skj
 function rlsOpen(id){rlsLoad().then(function(all){if(!all.length){toast(L("अभी कोई वीडियो नहीं","No videos yet"));return}all=rlsOrder(all);var saved=!id;if(!id)id=rlsLS("skj_rllast")||"";
  RLS.list=all.filter(function(r){return RLS.cat=="सभी"||r.c==RLS.cat});if(!RLS.list.length){RLS.cat="सभी";RLS.list=all}
  var start=0;if(id){var k=RLS.list.findIndex(function(r){return r.id==id});if(k<0&&!saved){RLS.cat="सभी";RLS.list=all;k=all.findIndex(function(r){return r.id==id})}start=Math.max(0,k)}
- var ov=$("rlOv");if(!ov){ov=document.createElement("div");ov.id="rlOv";document.body.appendChild(ov)}
+ RLS.base=RLS.list.slice();var ov=$("rlOv");if(!ov){ov=document.createElement("div");ov.id="rlOv";document.body.appendChild(ov)}
  var cats=["सभी"].concat(all.map(function(r){return r.c}).filter(function(v,i,a){return v&&a.indexOf(v)==i}));
  ov.innerHTML='<div class="rlTop"><button type="button" class="rlX" id="rlX">✕</button><div class="rlCh">'+(cats.length>2?cats.map(function(c){return'<button type="button" data-rlc="'+esc(c)+'" class="'+(c==RLS.cat?"on":"")+'">'+esc(c=="सभी"?L("सभी","All"):cN(c))+'</button>'}).join(""):'<b style="color:#f3cf6b">🎬 SK Jewellers</b>')+'</div></div><div class="rlFeed" id="rlFeed">'+
- RLS.list.map(function(r,i){return'<section class="rlSl" data-i="'+i+'" style="background-image:url('+esc(rlsPoster(r))+')"><div class="rlv"></div><div class="rlc"></div><div class="rlSide"><button type="button" data-rla="like" class="rlLk'+(rlsLiked(r.id)?" on":"")+'"><span class="hz">'+(rlsLiked(r.id)?"❤️":"🤍")+'</span><small class="lkc" data-lc="'+esc(r.id)+'">'+(RLS.cnt[r.id]!=null?RLS.cnt[r.id]:"")+'</small></button><button type="button" data-rla="snd">'+(RLS.muted?"🔇":"🔊")+'</button><button type="button" data-rla="ask">💬<small>'+L("पूछें","Ask")+'</small></button><button type="button" data-rla="share">📤<small>'+L("शेयर","Share")+'</small></button></div><div class="rlInfo"><b>'+esc(r.t||L("डिज़ाइन","Design"))+'</b><small>'+(r.c?esc(cN(r.c))+" · ":"")+(i+1)+" / "+RLS.list.length+'</small><span class="rlTap">'+L("ऊपर स्वाइप करें — अगला वीडियो","Swipe up for next")+'</span></div></section>'}).join("")+'</div>';
+ RLS.list.map(rlsSlide).join("")+'</div>';
  ov.classList.add("on");document.body.style.overflow="hidden";var fd=$("rlFeed");
  if(RLS.io)RLS.io.disconnect();RLS.io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6)rlsGo(+e.target.getAttribute("data-i"))})},{root:fd,threshold:[.6]});
  $$(".rlSl",fd).forEach(function(s){RLS.io.observe(s);rlsCover(s)});
  setTimeout(function(){fd.scrollTop=start*fd.clientHeight;rlsGo(start)},30);
  try{history.pushState({rl:1},"",location.pathname+location.search.replace(/([?&])reel=[^&]*&?/,"$1").replace(/[?&]$/,"")+"#reels")}catch(e){}})}
-function rlsGo(i){RLS.i=i;var fd=$("rlFeed");if(!fd)return;if(RLS.list[i])rlsLS("skj_rllast",RLS.list[i].id);if(RLS.list[i])rlsCount(RLS.list[i].id);$$(".rlSl",fd).forEach(function(s){var k=+s.getAttribute("data-i"),r=RLS.list[k],box=s.querySelector(".rlv"),v=box.querySelector("video,iframe");
+function rlsGo(i){RLS.i=i;RLS.userPause=false;var fd=$("rlFeed");if(!fd)return;if(i>=RLS.list.length-3)rlsMore();var cur=RLS.list[i];if(cur){rlsLS("skj_rllast",cur.id);rlsCount(cur.id);rlsVwGet(cur.id);clearTimeout(RLS.vwT);RLS.vwT=setTimeout(function(){if(RLS.i==i)rlsView(cur.id)},2000)}$$(".rlSl",fd).forEach(function(s){var k=+s.getAttribute("data-i"),r=RLS.list[k],box=s.querySelector(".rlv"),v=box.querySelector("video,iframe");
  if(Math.abs(k-i)<=1){if(!v){if(r.yt){v=document.createElement("iframe");v.src="https://www.youtube-nocookie.com/embed/"+r.yt+"?playsinline=1&rel=0&modestbranding=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&mute=1&enablejsapi=1&autoplay="+(k==i?1:0)+"&origin="+encodeURIComponent(location.origin);
    v.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");v.setAttribute("frameborder","0");v.style.cssText="position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none";v.onload=function(){var f=v;try{f.contentWindow.postMessage(JSON.stringify({event:"listening",id:k,channel:"widget"}),"*")}catch(e){}setTimeout(function(){if(+s.getAttribute("data-i")==RLS.i){ytCmd(f,"playVideo");ytCmd(f,RLS.muted?"mute":"unMute")}},400)};box.appendChild(v)}
-  else{v=document.createElement("video");v.src=rlsU(r,r.k);v.playsInline=true;v.setAttribute("playsinline","");v.loop=RLS.list.length<2;v.muted=RLS.muted;v.preload=k==i?"auto":"metadata";if(r.p)v.poster=rlsU(r,r.p);v.addEventListener("ended",function(){if(+s.getAttribute("data-i")==RLS.i)rlsNext()});box.appendChild(v)}}
+  else{v=document.createElement("video");v.src=rlsU(r,r.k);v.playsInline=true;v.setAttribute("playsinline","");v.loop=false;v.muted=RLS.muted;v.preload=k==i?"auto":"metadata";if(r.p)v.poster=rlsU(r,r.p);v.addEventListener("ended",function(){if(+s.getAttribute("data-i")==RLS.i)rlsNext()});box.appendChild(v)}}
   if(v.tagName=="IFRAME"){if(k==i){ytCmd(v,"playVideo");ytCmd(v,RLS.muted?"mute":"unMute");v.dataset.pl="1"}else{ytCmd(v,"pauseVideo");v.dataset.pl=""}}
   else if(k==i){v.muted=RLS.muted;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;RLS.muted=true;rlsSnd();v.play().catch(function(){})})}else{v.pause();try{v.currentTime=0}catch(e){}}}
  else if(v){if(v.tagName=="VIDEO"){v.pause();v.removeAttribute("src");v.load()}v.remove()}})}
 /* एक वीडियो ख़त्म → अगला; आख़िरी के बाद फिर पहला (लगातार) */
-function rlsNext(){var fd=$("rlFeed");if(!fd)return;var n=RLS.i+1>=RLS.list.length?0:RLS.i+1;if(n==0&&RLS.list.length>1){fd.scrollTop=0;rlsGo(0)}else fd.scrollTo({top:n*fd.clientHeight,behavior:"smooth"})}
+function rlsNext(){var fd=$("rlFeed");if(!fd)return;if(RLS.adv===RLS.i)return;RLS.adv=RLS.i;if(RLS.i+1>=RLS.list.length)rlsMore();var n=RLS.i+1;fd.scrollTo({top:n*fd.clientHeight,behavior:"smooth"});
+ setTimeout(function(){if(RLS.i!=n){fd.scrollTop=n*fd.clientHeight;rlsGo(n)}},900)}
+/* निगरानी: वीडियो ख़त्म/अटका तो आगे बढ़ाओ */
+setInterval(function(){var ov=$("rlOv");if(!ov||!ov.classList.contains("on"))return;var s=$$(".rlSl")[RLS.i],v=s&&s.querySelector("video");if(!v)return;
+ if(v.ended||(v.duration&&v.currentTime>=v.duration-0.3&&!v.loop)){rlsNext();return}
+ if(v.paused&&!RLS.userPause&&v.readyState>=2&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;RLS.muted=true;rlsSnd();v.play().catch(function(){})})}},700);
 addEventListener("message",function(e){if(!/youtube/.test(e.origin||""))return;var d=e.data;try{d=typeof d=="string"?JSON.parse(d):d}catch(x){return}
  if(d&&d.event=="onStateChange"&&d.info===0||d&&d.info&&d.info.playerState===0){var cur=$$(".rlSl")[RLS.i],f=cur&&cur.querySelector("iframe");if(f&&e.source===f.contentWindow)rlsNext()}});
 function rlsSnd(){$$('[data-rla="snd"]').forEach(function(b){b.textContent=RLS.muted?"🔇":"🔊"})}
@@ -1334,7 +1357,7 @@ document.addEventListener("click",function(e){var t=e.target;
   else if(k=="ask")waSend(L("नमस्ते, मुझे यह डिज़ाइन चाहिए: ","Hello, I want this design: ")+(r.t||"")+(r.c?" ("+r.c+")":"")+"\n"+u);
   else if(k=="share"){var tx="💎 SK Jewellers — "+(r.t||L("डिज़ाइन वीडियो","Design video"));if(navigator.share)navigator.share({title:tx,text:tx,url:u}).catch(function(){});else{try{navigator.clipboard.writeText(u);toast(L("लिंक कॉपी हुआ","Link copied"))}catch(x){}}}
   return}
- var sl=t.closest(".rlSl");if(sl&&!t.closest(".rlSide")){var nowT=Date.now();if(nowT-RLS.tapT<320){clearTimeout(RLS.tapTm);RLS.tapT=0;rlsLike(true);return}RLS.tapT=nowT;clearTimeout(RLS.tapTm);RLS.tapTm=setTimeout(function(){var vv=sl.querySelector("video,iframe");if(vv){if(vv.tagName=="IFRAME"){var on=vv.dataset.pl=="1";ytCmd(vv,on?"pauseVideo":"playVideo");vv.dataset.pl=on?"":"1"}else if(vv.paused)vv.play().catch(function(){});else vv.pause()}},300)}});
+ var sl=t.closest(".rlSl");if(sl&&!t.closest(".rlSide")){var nowT=Date.now();if(nowT-RLS.tapT<320){clearTimeout(RLS.tapTm);RLS.tapT=0;rlsLike(true);return}RLS.tapT=nowT;clearTimeout(RLS.tapTm);RLS.tapTm=setTimeout(function(){var vv=sl.querySelector("video,iframe");if(vv){if(vv.tagName=="IFRAME"){var on=vv.dataset.pl=="1";ytCmd(vv,on?"pauseVideo":"playVideo");vv.dataset.pl=on?"":"1"}else if(vv.paused){RLS.userPause=false;vv.play().catch(function(){})}else{RLS.userPause=true;vv.pause()}}},300)}});
 setTimeout(function(){rlsLoad().then(function(){var m=/[?&]reel=([^&#]+)/.exec(location.search);if(m)setTimeout(function(){rlsOpen(decodeURIComponent(m[1]))},900);else if(/[?&]reels\b/.test(location.search)||location.hash=="#reels")setTimeout(function(){if(!$("gate").classList.contains("on"))rlsOpen()},900)})},900);
 /* ---------- 📤 कैलकुलेटर से एस्टीमेट (मेकिंग % नहीं, सिर्फ़ ₹) ---------- */
 function estData(){var G=SITE.gold,w=N($("gW").value),base=N($("gR").value),gold=gMet=="g",pu=gold?N(G.pu[gKt]):N(G.spu[gKt])/99.9*100,r=base*pu/100,g=w*r,mk=gold?N(G.mk):N(G.smk),m=g*mk/100,gs=(g+m)*N(G.gst)/100;
