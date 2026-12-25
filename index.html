@@ -1463,7 +1463,7 @@ if(isIOS&&!isStand){$("footApp").style.display="";setTimeout(function(){instShow
 /* ---------- start ---------- */
 function drawAll(){drawPlan();solve();if(!drawAll.d){drawAll.d=1;$("tgt").value=P().target||100000;solve();applySol()}else calc();gKts();gCalc();drawRates();drawContact();drawVideo()}
 tgtChips();drawAll();reveal(document);gFill();if(LANG=="en")applyLang();else drawTh();
-liveRefresh();setInterval(function(){if(!document.hidden)liveRefresh()},600000);
+liveRefresh();setInterval(function(){if(!document.hidden)liveRefresh()},60000);document.addEventListener("visibilitychange",function(){if(!document.hidden)liveRefresh()});
 loadCloud();loadShop();drawAdv();drawTeam();xCalc();setMode();
 if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){try{r.update()}catch(e){}}).catch(function(){})});
 /* नया वर्ज़न आते ही (खुलने के पहले 15 सेकंड में) एक बार अपने-आप रीफ़्रेश, ताकि पुरानी फ़ाइल न चले */

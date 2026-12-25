@@ -188,7 +188,7 @@ UNS.push(Fs.onSnapshot(ref("franchises",F),function(sn){ME=sn.exists()?Object.as
 onS(Fs.query(col("transfers"),w("fid","==",F)),function(a){S.trs=a});onS(Fs.query(col("invoices"),w("fid","==",F)),function(a){S.invs=a});onS(Fs.query(col("payments"),w("fid","==",F)),function(a){S.pays=a});onS(Fs.query(col("kycdocs"),w("fid","==",F)),function(a){S.kyc=a})}
 if(isHO())C.Fs.getDoc(ref("config","seal")).then(function(sn){if(sn.exists())SEALIMG=sn.data().img||"";sched()}).catch(function(){});
 if(isAdmin()){C.Fs.getDoc(ref("public","site")).then(function(sn){PSITE=sn.exists()?sn.data():{};sched()}).catch(function(){PSITE={}});C.Fs.getDoc(ref("public","rate")).then(function(sn){PRATE=sn.exists()?sn.data():{};sched()}).catch(function(){PRATE={}});C.Fs.getDoc(ref("public","team")).then(function(sn){PTEAM=sn.exists()?sn.data():{};sched()}).catch(function(){PTEAM={}})}
-liveRefresh();clearInterval(LIVE_T);LIVE_T=setInterval(liveRefresh,600000);
+liveRefresh();clearInterval(LIVE_T);LIVE_T=setInterval(function(){if(!document.hidden)liveRefresh()},60000);
 return new Promise(function(r){setTimeout(r,500)})}
 /* ---------- shell / router ---------- */
 var TABS_HO=[["dash","📊 डैशबोर्ड"],["req","📨 रिक्वेस्ट"],["vis","👥 विज़िटर · 📢 रेट"],["stock","💎 स्टॉक"],["huid","🔎 HUID ट्रैक"],["xfer","🚚 डिस्पैच / वापसी"],["sales","🧾 GST बिल"],["fran","🏪 फ्रेंचाइज़ी"],["pay","💰 खाता / भुगतान"],["ledger","📒 लेजर बुक"],["reels","🎬 वीडियो"],["comm","🎯 कमीशन"],["rep","📑 रिपोर्ट"],["set","⚙️ सेटिंग"]];
