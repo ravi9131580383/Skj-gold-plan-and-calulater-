@@ -46,5 +46,16 @@ function hold(v,sh){var now=Date.now(),m=state(now);v=v||{};
 function label(r,en){if(ALWAYS)return"";if(!r||r.open!==false)return"";var n=new Date(r.next),tm=new Date(r.next+IST),td=new Date(Date.now()+IST),tom=new Date(Date.now()+IST+DAY),
  day=tm.getUTCDate()==td.getUTCDate()?(en?"today":"आज"):tm.getUTCDate()==tom.getUTCDate()?(en?"tomorrow":"कल"):n.toLocaleDateString(en?"en-IN":"hi-IN",{weekday:"long",timeZone:"Asia/Kolkata"});
  return en?"🔴 Market closed · opens "+day+" 9 AM":"🔴 बाज़ार बंद · "+day+" सुबह 9 बजे खुलेगा"}
-window.SKJ_MKT={state:state,hold:hold,label:label};
+/* 24×7 सोना (USD/औंस): gold-api का भाव; वह रुका हो (छुट्टी/शनि-रवि) तो Coinbase PAXG (सोने से जुड़ा, 24×7 चलता) की चाल से आगे बढ़ाएँ।
+   एंकर = gold-api के आख़िरी अपडेट के समय का PAXG भाव — हर फ़ोन पर एक जैसा, इसलिए सब जगह एक ही भाव */
+function xau(){var now=Date.now();
+ return jg("https://api.gold-api.com/price/XAU").catch(function(){return null}).then(function(j){var p=j&&+j.price,ut=j&&Date.parse(j.updatedAt||"");
+  var pax=function(){return jg("https://api.coinbase.com/v2/prices/PAXG-USD/spot").then(function(x){return+x.data.amount}).catch(function(){return 0})};
+  if(!(p>0))return pax();
+  if(!(ut>0)||now-ut<20*MIN)return p;
+  var ak="skj_pxa",a=ls(ak);
+  var anc=a&&a.ut==ut&&a.px>0?Promise.resolve(a.px):jg("https://api.exchange.coinbase.com/products/PAXG-USD/candles?granularity=60&start="+new Date(ut-10*MIN).toISOString()+"&end="+new Date(ut+MIN).toISOString()).then(function(c){
+    var k=(c||[]).filter(function(x){return x[0]*1000<=ut+MIN}).sort(function(x,y){return y[0]-x[0]})[0];var px=k?+k[4]:0;if(px>0)ls(ak,{ut:ut,px:px});return px}).catch(function(){return 0});
+  return Promise.all([anc,pax()]).then(function(r){var k=r[0]>0&&r[1]>0?r[1]/r[0]:1;if(k<.9||k>1.1)k=1;return p*k})})}
+window.SKJ_MKT={state:state,hold:hold,label:label,xau:xau};
 })();

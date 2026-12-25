@@ -1134,7 +1134,7 @@ A.bkp=function(){var o={v:1,at:new Date().toISOString(),items:S.items,franchises
 function jget(u){return fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("http");return r.json()})}
 async function goldpriceOrg(){try{var j=await jget("https://data-asg.goldprice.org/dbXRates/INR"),it=j.items[0];return{g:(+it.xauPrice/31.1034768)||0,s:(+it.xagPrice/31.1034768)||0}}catch(e){LIVE.log.push("goldprice.org ✗");return{g:0,s:0}}}
 async function fetchIntl(){LIVE.log=[];var g=async function(n,f){try{var v=await f();if(v>0)return v}catch(e){}LIVE.log.push(n+" ✗");return 0};
-var xau=await g("gold-api",async function(){return+(await jget("https://api.gold-api.com/price/XAU")).price});
+var xau=await g("gold-api",async function(){if(window.SKJ_MKT&&SKJ_MKT.xau)return+(await SKJ_MKT.xau());return+(await jget("https://api.gold-api.com/price/XAU")).price});
 var xag=await g("gold-api-silver",async function(){return+(await jget("https://api.gold-api.com/price/XAG")).price});
 if(!xau)xau=await g("coinbase-PAXG",async function(){return+(await jget("https://api.coinbase.com/v2/prices/PAXG-USD/spot")).data.amount});
 var inr=0;if(xau>0||xag>0){inr=await g("frankfurter",async function(){return+(await jget("https://api.frankfurter.dev/v1/latest?base=USD&symbols=INR")).rates.INR});
