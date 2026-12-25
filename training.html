@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SK Jewellers — लीडर ट्रेनिंग</title>
+<meta name="theme-color" content="#0b0907">
+<link rel="icon" href="skj-192.png"><link rel="apple-touch-icon" href="skj-apple.png">
+<meta property="og:title" content="SK Jewellers लीडर ट्रेनिंग — 10 पाठ · सर्टिफ़िकेट">
+<meta property="og:image" content="https://ravi9131580383.github.io/Skj-gold-plan-and-calulater-/og.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Tiro+Devanagari+Hindi&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0907;--card:#17110a;--line:#33280f;--gold:#e8bd52;--gold2:#b8862b;--gold3:#fff0b8;--tx:#f6ecd2;--mut:#b3a27c;--ok:#5fd08a;--bad:#ff7a7a}
+*{box-sizing:border-box}html{background:#0b0907}body{margin:0;background:radial-gradient(circle at 50% -10%,#2a1d08,var(--bg) 60%) fixed;color:var(--tx);font:15px/1.6 Poppins,"Tiro Devanagari Hindi",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Tiro Devanagari Hindi",Poppins,serif;margin:0 0 .3em;line-height:1.25}
+.gt{background:linear-gradient(100deg,#b8862b,#ffe9a0 30%,#e8bd52 50%,#fff6d0 60%,#c8972f 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:900px;margin:0 auto;padding:14px 14px 90px}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}.top img{width:44px;height:44px;border-radius:12px}
+.top a{margin-left:auto;color:var(--gold);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px}
+.btn{appearance:none;border:0;border-radius:12px;padding:11px 16px;font:600 15px Poppins,sans-serif;cursor:pointer;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204}
+.btn.o{background:transparent;color:var(--gold);border:1px solid var(--gold2)}.btn:disabled{opacity:.45;cursor:not-allowed}
+input{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#0f0b06;color:var(--tx);font:15px Poppins,sans-serif;margin:4px 0 10px}
+label{font-size:13px;color:var(--mut)}.note{font-size:13px;color:var(--mut)}
+.bar{height:8px;background:#2a2112;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold3));width:0;transition:width .3s}
+.ls{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:8px 0;background:#120d07;cursor:pointer}
+.ls .ic{font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#21180b;flex:none}
+.ls .t{flex:1;min-width:0}.ls b{display:block;font-family:"Tiro Devanagari Hindi",serif;font-size:17px;font-weight:400}
+.ls .st{font-size:22px}.ls.lock{opacity:.5;cursor:not-allowed}.ls.cur{border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2) inset}
+/* player */
+#pl{position:fixed;inset:0;background:#000;z-index:50;display:none;flex-direction:column}
+#pl.on{display:flex}
+.ph{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));color:var(--tx);background:#0b0907}
+.ph b{flex:1;font-family:"Tiro Devanagari Hindi",serif;font-weight:400;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph button{background:none;border:1px solid var(--line);color:var(--gold);border-radius:10px;padding:6px 10px;font-size:15px;cursor:pointer}
+#stg{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2b1e08,#0b0907 70%);display:flex;align-items:center;justify-content:center}
+#stg:before{content:"";position:absolute;inset:0;background:url(logo.png) no-repeat right 14px bottom 14px/70px;opacity:.18;pointer-events:none}
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vmin 7vmin;animation:sin .6s ease both}
+@keyframes sin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sl h2{font-size:clamp(24px,5.4vmin,48px);margin-bottom:3vmin}
+.sl.ti{align-items:center;text-align:center}.sl.ti h1{font-size:clamp(34px,9vmin,84px)}.sl.ti p{font-size:clamp(17px,3.6vmin,30px);color:var(--gold3);margin:0}
+.sl ul{list-style:none;margin:0;padding:0}.sl li{font-size:clamp(17px,3.5vmin,32px);margin:1.4vmin 0;padding-left:1.6em;position:relative;opacity:0;transform:translateX(-14px);transition:.5s}
+.sl li:before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:.7em;top:.35em}.sl li.in{opacity:1;transform:none}
+.sl.nm{align-items:center;text-align:center}.sl.nm .big{font:800 clamp(70px,22vmin,200px)/1 Poppins,sans-serif}.sl.nm p{font-size:clamp(18px,4vmin,34px);margin:1vmin 0 0}
+.sl.qt{align-items:center;text-align:center}.sl.qt blockquote{margin:0;font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(22px,5vmin,46px);line-height:1.45;color:var(--gold3)}.sl.qt cite{margin-top:2vmin;color:var(--mut);font-size:clamp(14px,2.8vmin,24px)}
+.sl table{border-collapse:collapse;width:100%;max-width:900px;font-size:clamp(15px,3.1vmin,28px)}
+.sl td{padding:1.2vmin 1.6vmin;border-bottom:1px solid #3a2c10;opacity:0;transition:.5s}.sl td:last-child{text-align:right;color:var(--gold3);font-weight:600;white-space:nowrap}
+.sl tr.in td{opacity:1}.sl tr.tot td{border-top:2px solid var(--gold2);border-bottom:0;font-weight:800;color:var(--gold)}
+.sl.tk{align-items:center;text-align:center}.sl.tk h2{margin-bottom:1vmin}.sl.tk .ln{font-size:clamp(17px,3.6vmin,32px);margin:.6vmin 0}
+.ring{margin-top:3vmin;width:clamp(90px,20vmin,170px);height:clamp(90px,20vmin,170px);border-radius:50%;display:grid;place-items:center;font:800 clamp(28px,7vmin,60px) Poppins;background:conic-gradient(var(--gold) var(--p,0%),#2a2112 0);position:relative}
+.ring:after{content:"";position:absolute;inset:10%;border-radius:50%;background:#140f07}.ring span{position:relative;z-index:1}
+.pf{padding:10px 12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:#0b0907}
+.pc{display:flex;align-items:center;gap:8px;white-space:nowrap;margin-top:8px;color:var(--mut);font-size:13px}
+.pc button{background:none;border:1px solid var(--line);color:var(--gold);border-radius:12px;padding:8px 12px;font-size:17px;cursor:pointer;min-width:46px}
+.pc .pp{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;border:0;font-size:20px;min-width:56px}
+#seek{position:relative;height:10px;background:#2a2112;border-radius:99px;cursor:pointer}#seek i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--gold2),var(--gold3));border-radius:99px}#seek s{position:absolute;left:0;top:0;bottom:0;background:#4a3a18;border-radius:99px}
+#seek.lock{cursor:not-allowed}
+.lk{font-size:11px;color:var(--gold);margin-left:auto;white-space:normal;text-align:right;line-height:1.3}
+#big{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:5;cursor:pointer}#big.on{display:flex}#big div{font-size:64px;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#241a0a;border:1px solid var(--gold2);color:var(--tx);padding:9px 16px;border-radius:12px;z-index:90;display:none;max-width:90%;text-align:center}
+canvas{max-width:100%;border-radius:10px;display:block;margin:10px auto}
+</style></head><body>
+<div class="wrap">
+ <div class="top"><img src="skj-192.png" alt=""><div><h1 class="gt" style="font-size:22px;margin:0">🎓 लीडर ट्रेनिंग</h1><div class="note">SK Jewellers · 10 पाठ · लगभग 1 घंटा</div></div><a href="./">← ऐप</a></div>
+ <div id="who" class="card" style="display:none"></div>
+ <div id="main"></div>
+</div>
+<div id="pl">
+ <div class="ph"><button id="pX" type="button">✕</button><b id="pT"></b><span class="note" id="pN"></span></div>
+ <div id="stg"><div id="big"><div>▶</div></div></div>
+ <div class="pf">
+  <div id="seek"><s></s><i></i></div>
+  <div class="pc"><button id="pB" type="button" title="10 सेकंड पीछे">⏪</button><button id="pP" class="pp" type="button">▶</button><button id="pF" type="button" title="10 सेकंड आगे">⏩</button><span id="pTm">0:00 / 0:00</span><button id="pR" type="button" style="font-size:13px">1x</button><span class="lk" id="pLk"></span></div>
+ </div>
+</div>
+<div id="toast"></div>
+<audio id="au" preload="auto" playsinline></audio>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},D=null,ST={},ME={},au=$("au"),CUR=null,SI=-1,maxT=0,TASK=null,RATE=1,C=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},2600)}
+function mmss(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function save(){ls("skj_tr",ST);cloud()}
+ST=ls("skj_tr")||{};ST.done=ST.done||{};ST.pos=ST.pos||{};ST.tk=ST.tk||{};
+ME=ls("skj_me")||{};
+/* ---- Firebase (सिर्फ़ प्रगति भेजने के लिए; न चले तो भी ट्रेनिंग चलती है) ---- */
+function fb(){var CF=window.SKJ_FB||{};if(C)return Promise.resolve(C);if(!CF.projectId)return Promise.reject(0);var B="https://www.gstatic.com/firebasejs/10.12.2/";
+ return Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js")]).then(function(m){var app;try{app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(CF)}catch(e){app=m[0].initializeApp(CF)}C={Fs:m[1],db:m[1].getFirestore(app)};return C})}
+var cT=0;function cloud(){var m=String(ME.m||"").replace(/\D/g,"").slice(-10);if(m.length!=10)return;clearTimeout(cT);cT=setTimeout(function(){fb().then(function(c){var n=Object.keys(ST.done).length;
+ return c.Fs.setDoc(c.Fs.doc(c.db,"training",m),{n:String(ME.n||"").slice(0,60),m:m,c:n,d:ST.done,cert:ST.cert||"",ts:Date.now()},{merge:true})}).catch(function(){})},1500)}
+function allDone(){return D&&D.lessons.every(function(l){return ST.done[l.id]})}
+function unlocked(i){return i==0||!!ST.done[D.lessons[i-1].id]}
+/* ---- पहचान ---- */
+function whoDraw(){var w=$("who");if(ME.n&&String(ME.m||"").replace(/\D/g,"").length>=10){w.style.display="none";return}
+ w.style.display="block";w.innerHTML='<h3>👋 पहले अपना नाम लिखें</h3><p class="note">सर्टिफ़िकेट पर यही नाम छपेगा।</p><label>पूरा नाम *</label><input id="wN" maxlength="50" value="'+esc(ME.n||"")+'"><label>मोबाइल नंबर *</label><input id="wM" inputmode="numeric" maxlength="10" value="'+esc(ME.m||"")+'"><button class="btn" id="wOk" type="button">✅ आगे बढ़ें</button>';
+ $("wOk").onclick=function(){var n=$("wN").value.trim(),m=$("wM").value.replace(/\D/g,"");if(n.length<2){toast("नाम लिखें");return}if(!/^[6-9]\d{9}$/.test(m)){toast("सही 10 अंकों का मोबाइल नंबर लिखें");return}
+  var o=ls("skj_me")||{};o.n=n;o.m=m;ls("skj_me",o);ME=o;whoDraw();draw();cloud()}}
+/* ---- सूची ---- */
+function draw(){if(!D)return;var n=Object.keys(ST.done).filter(function(k){return D.lessons.some(function(l){return l.id==k})}).length,tot=D.lessons.length,need=!(ME.n&&String(ME.m||"").length>=10);
+ var h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">'+(n==tot?"🎉 ट्रेनिंग पूरी!":"आपकी प्रगति")+'</h3><b class="gt" style="font-size:20px">'+n+' / '+tot+'</b></div><div class="bar" style="margin-top:8px"><i style="width:'+(n/tot*100)+'%"></i></div>'+
+ '<p class="note" style="margin:8px 0 0">'+(n==tot?"अब आप कोई भी पाठ कभी भी, आगे-पीछे करके सुन सकते हैं।":"हर पाठ पूरा सुनने पर ही अगला खुलेगा। पहली बार आगे नहीं बढ़ा सकते, पर ⏪ से पीछे सुन सकते हैं। सारे पाठ पूरे होने पर सर्टिफ़िकेट मिलेगा।")+'</p></div>';
+ if(n==tot)h+='<div class="card" style="border-color:var(--gold2)"><h3>🎓 आपका सर्टिफ़िकेट</h3><canvas id="cv" width="1600" height="1130"></canvas><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" id="cDl" type="button">⬇️ डाउनलोड</button><button class="btn o" id="cSh" type="button">📤 शेयर / Status</button></div></div>';
+ h+='<div class="card"><h3>📚 पाठ</h3>';var curSet=false;
+ D.lessons.forEach(function(l,i){var dn=!!ST.done[l.id],ul=unlocked(i)&&!need,cur=ul&&!dn&&!curSet;if(cur)curSet=true;var p=ST.pos[l.id]||0;
+  h+='<div class="ls'+(ul?"":" lock")+(cur?" cur":"")+'" data-l="'+i+'"><div class="ic">'+l.ic+'</div><div class="t"><b>'+(i+1)+'. '+esc(l.t)+'</b><span class="note">⏱ '+Math.round(l.dur/60)+' मिनट'+(cur&&p>5?' · '+mmss(p)+' से जारी':'')+'</span></div><div class="st">'+(dn?"✅":ul?"▶️":"🔒")+'</div></div>'});
+ $("main").innerHTML=h+'</div>';
+ [].forEach.call(document.querySelectorAll("[data-l]"),function(e){e.onclick=function(){var i=+e.getAttribute("data-l");if(need){toast("पहले ऊपर अपना नाम और मोबाइल भरें");return}if(!unlocked(i)){toast("🔒 पहले पिछला पाठ पूरा करें");return}open(i)}});
+ if(n==tot)cert()}
+/* ---- प्लेयर ---- */
+function free(){return !!ST.done[CUR.id]}
+function open(i){CUR=D.lessons[i];CUR.i=i;SI=-1;TASK=null;$("pl").classList.add("on");$("pT").textContent=(i+1)+". "+CUR.t;document.body.style.overflow="hidden";
+ maxT=free()?CUR.dur:(ST.pos[CUR.id]||0);RATE=1;$("pR").textContent="1x";$("pR").style.display=free()?"":"none";$("pF").style.display=free()?"":"none";
+ $("pLk").textContent=free()?"✅ पूरा — आगे-पीछे कर सकते हैं":"🔒 पहली बार — आगे नहीं बढ़ा सकते";$("seek").className=free()?"":"lock";
+ au.src="training/"+CUR.id+".m4a";au.load();var st=free()?0:Math.max(0,(ST.pos[CUR.id]||0)-3);
+ var go=function(){au.removeEventListener("loadedmetadata",go);try{au.currentTime=st}catch(e){}render(au.currentTime)};au.addEventListener("loadedmetadata",go);
+ render(st);$("big").classList.add("on");setPP()}
+function close(){au.pause();$("pl").classList.remove("on");document.body.style.overflow="";if(CUR&&!free()){ST.pos[CUR.id]=Math.max(ST.pos[CUR.id]||0,maxT);save()}CUR=null;draw()}
+function slideAt(t){var c=CUR.cues,i=0;for(var k=0;k<c.length;k++)if(t>=c[k]-.05)i=k;return i}
+function slEnd(i){return i+1<CUR.cues.length?CUR.cues[i+1]:CUR.dur}
+function render(t){var i=slideAt(t),s=CUR.s[i];$("pN").textContent=(i+1)+"/"+CUR.s.length;
+ if(i!=SI){SI=i;var o=document.querySelector("#stg .sl");if(o)o.remove();var e=document.createElement("div"),x=s[1],h="";
+  if(s[0]=="title"){e.className="sl ti";h='<h1 class="gt">'+esc(x[0])+'</h1><p>'+esc(x[1]||"")+'</p>'}
+  else if(s[0]=="bul"){e.className="sl";h='<h2 class="gt">'+esc(x[0])+'</h2><ul>'+x.slice(1).map(function(b){return'<li>'+esc(b)+'</li>'}).join("")+'</ul>'}
+  else if(s[0]=="num"){e.className="sl nm";h='<div class="big gt">'+esc(x[0])+'</div><p>'+esc(x[1])+'</p><p class="note" style="font-size:clamp(14px,3vmin,24px)">'+esc(x[2]||"")+'</p>'}
+  else if(s[0]=="quote"){e.className="sl qt";h='<blockquote>'+esc(x[0])+'</blockquote><cite>'+esc(x[1]||"")+'</cite>'}
+  else if(s[0]=="calc"){e.className="sl";h='<h2 class="gt">'+esc(x[0])+'</h2><table>'+x.slice(1).map(function(r,k,a){var p=r.split("|");return'<tr'+(k==a.length-1&&/कुल|जवाब|₹1,00,000 ÷/.test(p[0])?' class="tot"':'')+'><td>'+esc(p[0])+'</td><td>'+esc(p[1]||"")+'</td></tr>'}).join("")+'</table>'}
+  else if(s[0]=="task"){e.className="sl tk";h='<h2 class="gt">'+esc(x[0])+'</h2>'+x.slice(1).map(function(b){return'<div class="ln">'+esc(b)+'</div>'}).join("")+'<div class="ring" id="rg"><span>'+(s[3]||"")+'</span></div>'}
+  e.innerHTML=h;$("stg").appendChild(e)}
+ var it=document.querySelectorAll("#stg li, #stg tr");if(it.length){var a=CUR.cues[i],b=slEnd(i),f=(t-a)/Math.max(1,(b-a)*.82);[].forEach.call(it,function(el,k){if(free()&&t>=b-.2||f>=(k+.3)/it.length*.95||k==0&&t-a>.8)el.classList.add("in")})}
+ $("seek").querySelector("i").style.width=(t/CUR.dur*100)+"%";$("seek").querySelector("s").style.width=(maxT/CUR.dur*100)+"%";$("pTm").textContent=mmss(t)+" / "+mmss(CUR.dur)}
+function setPP(){$("pP").textContent=au.paused&&!TASK?"▶":"⏸"}
+function task(i){var s=CUR.s[i],n=s[3],key=CUR.id+":"+i;if(TASK||free()||ST.tk[key])return false;au.pause();TASK={k:key,n:n,left:n};var rg=$("rg");
+ var tick=function(){if(!TASK)return;if(!document.hidden&&$("pl").classList.contains("on"))TASK.left-=.25;var p=Math.max(0,TASK.left);rg=$("rg");if(rg){rg.style.setProperty("--p",(100-p/TASK.n*100)+"%");rg.querySelector("span").textContent=Math.ceil(p)}
+  if(p<=0){ST.tk[TASK.k]=1;TASK=null;save();au.play().catch(function(){});setPP();return}TASK.t=setTimeout(tick,250)};tick();setPP();return true}
+au.addEventListener("timeupdate",function(){if(!CUR)return;var t=au.currentTime;
+ if(!free()){if(t>maxT+1.2){au.currentTime=maxT;return}if(t>maxT)maxT=t;if(Math.floor(t)%5==0){ST.pos[CUR.id]=maxT;ls("skj_tr",ST)}}
+ var i=slideAt(t);if(SI>=0&&i!=SI&&CUR.s[SI][0]=="task"&&CUR.s[SI][3]&&i==SI+1){if(task(SI)){au.currentTime=Math.max(CUR.cues[i]-.35,CUR.cues[SI]);return}}
+ if(!TASK)render(t)});
+au.addEventListener("ratechange",function(){if(CUR&&!free()&&au.playbackRate!=1)au.playbackRate=1});
+au.addEventListener("play",setPP);au.addEventListener("pause",setPP);
+au.addEventListener("ended",function(){if(!CUR)return;var li=CUR.s.length-1;if(CUR.s[li][0]=="task"&&CUR.s[li][3]&&task(li)){var w=setInterval(function(){if(!TASK){clearInterval(w);fin()}},300);return}fin()});
+function fin(){if(!CUR)return;if(!free()&&maxT<CUR.dur-3){au.currentTime=maxT;return}var first=!ST.done[CUR.id];ST.done[CUR.id]=Date.now();ST.pos[CUR.id]=0;
+ if(allDone()&&!ST.cert){ST.cert="SKJ-TR-"+new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+String(ME.m||"0000").slice(-4)+Math.floor(10+Math.random()*90);ST.certAt=Date.now()}save();
+ var i=CUR.i;close();if(first){if(allDone())toast("🎓 बधाई! ट्रेनिंग पूरी — नीचे आपका सर्टिफ़िकेट");else{toast("✅ पाठ "+(i+1)+" पूरा! अगला पाठ खुल गया");setTimeout(function(){open(i+1)},1600)}}
+ if(allDone())setTimeout(function(){var c=$("cv");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})},400)}
+$("pP").onclick=function(){if(TASK){toast("✍️ अभ्यास का समय पूरा होने दें");return}$("big").classList.remove("on");if(au.paused)au.play().catch(function(){toast("▶ फिर से दबाएँ")});else au.pause()};
+$("big").onclick=function(){$("big").classList.remove("on");$("pP").onclick()};
+$("pB").onclick=function(){if(TASK)return;au.currentTime=Math.max(0,au.currentTime-10);render(au.currentTime)};
+$("pF").onclick=function(){if(free()){au.currentTime=Math.min(CUR.dur-.5,au.currentTime+10);render(au.currentTime)}};
+$("pR").onclick=function(){if(!free())return;RATE=RATE==1?1.25:RATE==1.25?1.5:1;au.playbackRate=RATE;$("pR").textContent=RATE+"x"};
+$("seek").onclick=function(e){if(!CUR)return;var r=this.getBoundingClientRect(),t=(e.clientX-r.left)/r.width*CUR.dur;if(!free()){if(t>maxT){toast("🔒 पहली बार आगे नहीं बढ़ा सकते — पूरा सुनें");return}}au.currentTime=t;render(t)};
+$("pX").onclick=close;
+document.addEventListener("visibilitychange",function(){if(document.hidden&&CUR&&!free()&&!au.paused){au.pause();$("big").classList.add("on")}});
+window.addEventListener("keydown",function(e){if(!CUR)return;if(e.key==" "){e.preventDefault();$("pP").onclick()}if(e.key=="Escape")close();if(e.key=="ArrowLeft")$("pB").onclick();if(e.key=="ArrowRight")$("pF").onclick()});
+/* ---- सर्टिफ़िकेट ---- */
+function cert(){var c=$("cv");if(!c)return;var x=c.getContext("2d"),W=1600,H=1130,lg=new Image();
+ var paint=function(){var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#fffaf0");g.addColorStop(1,"#f6e7c4");x.fillStyle=g;x.fillRect(0,0,W,H);
+  var gd=x.createLinearGradient(0,0,W,0);gd.addColorStop(0,"#9c6f1e");gd.addColorStop(.5,"#e8bd52");gd.addColorStop(1,"#9c6f1e");
+  x.strokeStyle=gd;x.lineWidth=26;x.strokeRect(30,30,W-60,H-60);x.lineWidth=3;x.strokeRect(62,62,W-124,H-124);
+  [[90,90],[W-90,90],[90,H-90],[W-90,H-90]].forEach(function(p){x.fillStyle="#b8862b";x.beginPath();x.moveTo(p[0],p[1]-18);x.lineTo(p[0]+18,p[1]);x.lineTo(p[0],p[1]+18);x.lineTo(p[0]-18,p[1]);x.fill()});
+  if(lg.complete&&lg.naturalWidth){var lh=140,lw=lh*lg.naturalWidth/lg.naturalHeight;x.drawImage(lg,W/2-lw/2,100,lw,lh)}
+  x.textAlign="center";x.fillStyle="#7a5410";x.font="800 40px Cinzel, serif";x.fillText("SUVARNA KALA JEWELLERS PVT. LTD.",W/2,300);
+  x.fillStyle="#3a2a0a";x.font="64px 'Tiro Devanagari Hindi', serif";x.fillText("प्रमाण-पत्र",W/2,395);
+  x.font="600 30px Cinzel, serif";x.fillStyle="#9c6f1e";x.fillText("CERTIFICATE OF COMPLETION",W/2,445);
+  x.fillStyle="#5a4518";x.font="32px 'Tiro Devanagari Hindi', serif";x.fillText("यह प्रमाणित किया जाता है कि",W/2,520);
+  var nm=String(ME.n||"").trim()||"—",fs=84;x.font="88px 'Tiro Devanagari Hindi', serif";while(x.measureText(nm).width>1150&&fs>40){fs-=4;x.font=fs+"px 'Tiro Devanagari Hindi', serif"}
+  var gn=x.createLinearGradient(0,540,0,640);gn.addColorStop(0,"#b8862b");gn.addColorStop(1,"#7a5410");x.fillStyle=gn;x.fillText(nm,W/2,625);x.strokeStyle="#b8862b";x.lineWidth=2;x.beginPath();x.moveTo(W/2-420,650);x.lineTo(W/2+420,650);x.stroke();
+  x.fillStyle="#3a2a0a";x.font="34px 'Tiro Devanagari Hindi', serif";x.fillText("ने SK Jewellers लीडर ट्रेनिंग (10 पाठ · लगभग 1 घंटा)",W/2,725);x.fillText("सफलतापूर्वक पूरी की है।",W/2,775);
+  x.font="26px Poppins, sans-serif";x.fillStyle="#6b5320";x.fillText("माइंडसेट · सपने · गोल्ड ज्ञान · SKJ प्लान · टीम बिल्डिंग · ऐप · कम्युनिकेशन · नैतिकता",W/2,835);
+  var dt=new Date(ST.certAt||Date.now()).toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
+  x.textAlign="left";x.fillStyle="#3a2a0a";x.font="28px 'Tiro Devanagari Hindi', serif";x.fillText("दिनांक: "+dt,150,960);x.font="24px Poppins, sans-serif";x.fillText("प्रमाण-पत्र नं.: "+(ST.cert||""),150,1005);
+  x.textAlign="center";x.strokeStyle="#7a5410";x.beginPath();x.moveTo(W-470,965);x.lineTo(W-150,965);x.stroke();x.font="26px Poppins, sans-serif";x.fillStyle="#3a2a0a";x.fillText("Authorised Signatory",W-310,1000);x.font="22px Poppins, sans-serif";x.fillStyle="#6b5320";x.fillText("SK Jewellers",W-310,1032);
+  x.beginPath();x.arc(W/2,975,72,0,6.29);x.fillStyle=gd;x.fill();x.fillStyle="#fffaf0";x.font="800 34px Cinzel, serif";x.fillText("SKJ",W/2,972);x.font="600 13px Poppins";x.fillText("TRAINED LEADER",W/2,1000)};
+ lg.onload=paint;lg.onerror=paint;lg.src="logo.png";paint();(document.fonts&&document.fonts.ready||Promise.resolve()).then(paint);
+ var blob=function(cb){c.toBlob(function(b){cb(b)},"image/jpeg",.92)},fn="SKJ_Certificate_"+String(ME.n||"").replace(/\s+/g,"_")+".jpg";
+ $("cDl").onclick=function(){blob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove()})};
+ $("cSh").onclick=function(){blob(function(b){var f=new File([b],fn,{type:"image/jpeg"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:"🎓 मैंने SK Jewellers लीडर ट्रेनिंग पूरी कर ली है!"}).catch(function(){});else $("cDl").onclick()})}}
+/* ---- शुरू ---- */
+fetch("training/lessons.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){D=j;whoDraw();draw();cloud()}).catch(function(){$("main").innerHTML='<div class="card">⚠️ ट्रेनिंग लोड नहीं हुई — इंटरनेट जाँचकर फिर खोलें।</div>'});
+})();
+</script>
+</body></html>

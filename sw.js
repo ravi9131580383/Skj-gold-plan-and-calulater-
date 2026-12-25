@@ -1,4 +1,4 @@
-const V='skj-v40';
+const V='skj-v41';
 const CORE=['./','index.html','app.html','manifest.json','skj-192.png','skj-512.png','skj-apple.png','logo.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -9,7 +9,8 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);const same=u.origin===self.location.origin;
   if(!same&&!OK_HOSTS.includes(u.hostname))return;
   if(same&&/close\.json$/i.test(u.pathname))return; // रात का भाव हमेशा ताज़ा
-  if(same&&/\.mp4$/i.test(u.pathname))return; // वीडियो ब्राउज़र खुद संभाले
+  if(same&&/\.(mp4|m4a|mp3)$/i.test(u.pathname))return; // वीडियो/ऑडियो ब्राउज़र खुद संभाले
+  if(same&&/lessons\.json$/i.test(u.pathname))return; // ट्रेनिंग डेटा हमेशा ताज़ा
   if(r.mode==='navigate'){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(h=>h||caches.match('./'))));
     return;
