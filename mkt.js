@@ -2,6 +2,8 @@
    खुला: सोम–शुक्र सुबह 9:00 से रात 11:30 (अमेरिका गर्मी-समय में 11:55) IST
    बंद: बंद होने के समय का भाव अगले कारोबारी दिन सुबह 9:00 तक एक ही रहता है */
 (function(){
+/* ALWAYS=true: अंतरराष्ट्रीय बाज़ार की तरह 24×7 लाइव भाव (रात/छुट्टी में भी)। MCX समय वाला रुका भाव चाहिए तो false करें */
+var ALWAYS=true;
 var IST=19800000,DAY=864e5,MIN=6e4;
 function dst(t){var y=new Date(t).getUTCFullYear();function sun(m,n){var x=new Date(Date.UTC(y,m,1)).getUTCDay();return Date.UTC(y,m,1+(7-x)%7+7*(n-1))}
  return t>=sun(2,2)+7*36e5&&t<sun(10,1)+6*36e5}
@@ -21,6 +23,7 @@ function closeGold(m,igNow){var s=new Date(m.close-45*MIN).toISOString(),e=new D
   return igNow*(+c[4])/a[1]}).catch(function(){return 0})}
 /* v = अभी का भाव {g,s} (₹/ग्राम, अंतरराष्ट्रीय); sh = ERP से सेव आख़िरी भाव {ig,is,ts} */
 function hold(v,sh){var now=Date.now(),m=state(now);v=v||{};
+ if(ALWAYS){var o2=ls("skj_msnap")||{};if(v.g>0||v.s>0){ls("skj_msnap",{ig:v.g>0?v.g:o2.ig,is:v.s>0?v.s:o2.is,ts:now});return Promise.resolve({ig:v.g>0?v.g:o2.ig,is:v.s>0?v.s:o2.is,ts:now,open:true})}return Promise.resolve({ig:o2.ig||0,is:o2.is||0,ts:o2.ts||0,open:true})}
  if(m.open){if(v.g>0||v.s>0){var o=ls("skj_msnap")||{};ls("skj_msnap",{ig:v.g>0?v.g:o.ig,is:v.s>0?v.s:o.is,ts:now})}return Promise.resolve({ig:v.g,is:v.s,ts:now,open:true})}
  var fz=ls("skj_mfz");if(fz&&fz.k==m.key&&fz.ig>0&&fz.src=="gh")return Promise.resolve(out(fz));
  /* सबसे पहले: GitHub पर रोज़ रात बनी close.json — हर फ़ोन/ERP पर एक ही भाव */
@@ -40,7 +43,7 @@ function hold(v,sh){var now=Date.now(),m=state(now);v=v||{};
   else return{ig:0,is:0,ts:0,open:false,next:m.next};
   f.k=m.key;ls("skj_mfz",f);return out(f)})}
  function out(f){return{ig:f.ig,is:f.is||v.s,ts:f.ts,open:false,next:m.next,close:m.close}}}
-function label(r,en){if(!r||r.open!==false)return"";var n=new Date(r.next),tm=new Date(r.next+IST),td=new Date(Date.now()+IST),tom=new Date(Date.now()+IST+DAY),
+function label(r,en){if(ALWAYS)return"";if(!r||r.open!==false)return"";var n=new Date(r.next),tm=new Date(r.next+IST),td=new Date(Date.now()+IST),tom=new Date(Date.now()+IST+DAY),
  day=tm.getUTCDate()==td.getUTCDate()?(en?"today":"आज"):tm.getUTCDate()==tom.getUTCDate()?(en?"tomorrow":"कल"):n.toLocaleDateString(en?"en-IN":"hi-IN",{weekday:"long",timeZone:"Asia/Kolkata"});
  return en?"🔴 Market closed · opens "+day+" 9 AM":"🔴 बाज़ार बंद · "+day+" सुबह 9 बजे खुलेगा"}
 window.SKJ_MKT={state:state,hold:hold,label:label};
